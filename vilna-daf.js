@@ -723,7 +723,11 @@
       // measurement and viewer read this one table; keep it in step with the CSS when a face changes.
       def: { gem: "'VilnaExtra', 'VilnaCyrFrank', 'FrankRuhl', 'RashiScript'", comm: "'VilnaExtra', 'VilnaCyrRashi', 'RashiScript', 'FrankRuhl'" },
       ko: { gem: "'VilnaKR', 'VilnaExtra', 'FrankRuhl'", comm: "'VilnaKR', 'VilnaExtra', 'RashiScript'" },
-      yi: { gem: "'VilnaExtra', 'FrankRuhl'", comm: "'VilnaExtra', 'FrankRuhl'" },
+      yi: { gem: "'VilnaExtra', 'FrankRuhl'", comm: "'VilnaExtra', 'VilnaYiRashi', 'RashiScript'" },
+      // en/fr/es commentary: Alegreya (VilnaLatinComm, size-adjusted to the advance of the face it replaced)
+      en: { gem: "'VilnaExtra', 'VilnaCyrFrank', 'FrankRuhl', 'RashiScript'", comm: "'VilnaLatinComm', 'VilnaExtra', 'VilnaCyrRashi', 'RashiScript', 'FrankRuhl'" },
+      fr: { gem: "'VilnaExtra', 'VilnaCyrFrank', 'FrankRuhl', 'RashiScript'", comm: "'VilnaLatinComm', 'VilnaExtra', 'VilnaCyrRashi', 'RashiScript', 'FrankRuhl'" },
+      es: { gem: "'VilnaExtra', 'VilnaCyrFrank', 'FrankRuhl', 'RashiScript'", comm: "'VilnaLatinComm', 'VilnaExtra', 'VilnaCyrRashi', 'RashiScript', 'FrankRuhl'" },
     },
   };
 
@@ -4031,7 +4035,9 @@
       need = Math.max(maxEnd, margH);
       scale = sc;
     };
-    const fits = () => need <= targetCoreH + 0.5 * ctx.lhGem;
+    // fitStrict (full-width pages): no half-line tolerance, so a page that "fits" is never cut afterwards
+    // for a last line that hangs below the core (cutSheet cuts at +0.5 px).
+    const fits = () => need <= targetCoreH + (L.fitStrict ? 0 : 0.5 * ctx.lhGem);
     const probes = [];
     const search = startScale => {
       if (opt.fixedScale) { probeAt(opt.fixedScale); return; }
@@ -4040,8 +4046,8 @@
         probeAt(scale);
         probes.push({ scale, need, target: targetCoreH, fits: fits(), slackK });
         if (Math.abs(need - targetCoreH) <= ctx.lhGem && fits()) break;
-        const next = Math.min(LAYOUT.scaleMax,
-          Math.max(LAYOUT.scaleMin, scale * Math.sqrt(targetCoreH / Math.max(1, need))));
+        const next = Math.min(L.scaleMax,
+          Math.max(L.scaleMin, scale * Math.sqrt(targetCoreH / Math.max(1, need))));
         if (Math.abs(next - scale) < 0.004) break;
         scale = next;
       }
@@ -4051,8 +4057,8 @@
       if (!fits()) {
         const ok = probes.filter(p => p.fits && p.slackK === slackK).sort((x, y) => y.scale - x.scale)[0];
         if (ok) probeAt(ok.scale);
-        else if (scale > LAYOUT.scaleMin + 1e-6) {
-          probeAt(LAYOUT.scaleMin);
+        else if (scale > L.scaleMin + 1e-6) {
+          probeAt(L.scaleMin);
           probes.push({ scale, need, target: targetCoreH, fits: fits(), slackK });
         }
       }
@@ -4213,8 +4219,22 @@
     return sheet;
   }
 
+  /**
+   * Full-width page (Shekalim): a page whose commentary columns hold other works (page.columnLabels) and
+   * that has no apparatus or margin commentary at all. The empty margin tracks are dropped so the two
+   * commentaries wrap the Gemara across the whole sheet width. Every other page keeps its margins.
+   */
+  const FULL_WIDTH_SCALE_MIN = 0.75;
+  const FULL_WIDTH_LH_COMM = 1.22;
+
+  function isFullWidthPage(model, keyIdx) {
+    if (!model || !model.columnLabels) return false;
+    if (model.extras && (model.extras.hagahotHaBach || model.extras.gilyonHaShas)) return false;
+    return ['mesoretHaShas', 'einMishpat', 'torahOr'].every(k => !(keyIdx[k] && keyIdx[k].entries.length));
+  }
+
   function buildBody(model, inner, outer) {
-    const body = el('div', 'sheet-body');
+    const body = el('div', model.fullWidth ? 'sheet-body no-margins' : 'sheet-body');
     const coreWrap = el('div', 'core-wrap');
     const core = el('div', 'core');
     coreWrap.appendChild(core);
@@ -6507,6 +6527,18 @@
       sheet.appendChild(note);
     }
     const keyIdx = buildKeyIndex(model);
+    if (isFullWidthPage(model, keyIdx)) {
+      model.fullWidth = true;
+      // No margins to share the sheet with: the commentaries may go down to the smallest size of the printed
+      // Vilna commentary (0.75 × 16 × 0.8 = 9.6 px on the 800 px sheet, as Rashi on the strict pages) before
+      // a continuation sheet is opened.
+      L.scaleMin = FULL_WIDTH_SCALE_MIN;
+      L.fitStrict = true;
+      // Commentary leading as printed (the Vilna commentary sets ~1.2 of its size); equal to the readable
+      // minimum of the translated streams (above), so it never goes below it.
+      L.lhComm = Math.min(L.lhComm, FULL_WIDTH_LH_COMM);
+      applyLayoutVars(sheet, L);
+    }
     const { inner, outer } = buildMargins(model, keyIdx);
     const { body, core } = buildBody(model, inner, outer);
     core.id = 'daf-core';
