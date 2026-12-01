@@ -75,6 +75,7 @@ cut  ──►  translate (one worker per batch)  ──►  check (worker loops
 ```
 python3 translation-kit/i18n_cut.py --tractate "Moed Katan" --lang all      # ru yi fr es ko
 python3 translation-kit/i18n_cut.py --tractate Shabbat --lang fr            # one language
+python3 translation-kit/i18n_cut.py --tractate Yoma --lang all --exclude steinsaltz   # leave a block out
 python3 translation-kit/i18n_cut.py --tractate Shabbat --lang yi --pages pages.txt --prefix pilot   # pilot
 ```
 

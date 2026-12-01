@@ -22,7 +22,9 @@ ap.add_argument("--target", type=int, default=7000, help="target Hebrew words pe
 ap.add_argument("--max", type=int, default=8500, help="hard cap per batch (except a single big page)")
 ap.add_argument("--pages", help="file with one '<Tractate>/NNx' per line (default: all pages)")
 ap.add_argument("--prefix", default="batch")
+ap.add_argument("--exclude", default="", help="comma-separated blocks to leave out, e.g. steinsaltz")
 a = ap.parse_args()
+EXCLUDE = {x.strip() for x in a.exclude.split(",") if x.strip()}
 L.configure(a.tractate, a.work)
 langs = L.LANGS if a.lang == "all" else (a.lang,)
 only = [x for x in open(a.pages).read().split() if x] if a.pages else None
@@ -33,7 +35,7 @@ for lang in langs:
     for key in (only or L.page_keys()):
         d = L.load_page(key)
         blocks = {}
-        for b in L.shown_blocks(d):
+        for b in [x for x in L.shown_blocks(d) if x not in EXCLUDE]:
             if b in d["langs"].get(lang, {}):
                 continue
             e = {"he": d["langs"]["he"][b]}
