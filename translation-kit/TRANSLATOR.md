@@ -1,4 +1,4 @@
-# Translator instructions (any tractate; ru, yi, fr, es, ko)
+# Translator instructions (any tractate; ru, yi, fr, es, ko, en)
 
 You are given: `translate batch <ID> of tractate <TRACTATE> for lang <LANG>, read translation-kit/TRANSLATOR.md`.
 Example: batch `batch-0007`, tractate `Shabbat`, lang `fr`. Work from the repository root (the folder that
@@ -73,9 +73,9 @@ Rules that the validator enforces (a batch is rejected otherwise):
 - A string is a single line: no newline, tab, markdown (`**`, backticks). Drop trailing whitespace/newlines
   that some Hebrew strings carry.
 - Valid JSON, UTF-8, written once as a whole file. Never use the plain ASCII double quote `"` inside a string
-  (it needs escaping): quotation marks are `« »` (ru, fr, es, ko) or `„ ”` (yi), see below. A literal backslash is
+  (it needs escaping): quotation marks are `« »` (ru, fr, es, ko), `“ ”` (en) or `„ ”` (yi), see below. A literal backslash is
   not needed anywhere.
-- Script: ru = Cyrillic, yi = Hebrew letters (no Latin), ko = Hangul, fr/es = Latin letters (no Cyrillic, no Hangul; a few
+- Script: ru = Cyrillic, yi = Hebrew letters (no Latin), ko = Hangul, fr/es/en = Latin letters (no Cyrillic, no Hangul; a few
   Hebrew words/refs are tolerated). Do not output English, and do not copy the Hebrew source unchanged.
 
 Large batches: write the file in one go if you can. If it is too large for one write, split it by pages into
@@ -103,7 +103,7 @@ The validator reads `<ID>.json` and all `<ID>.partK.json`. Do not leave other st
   language (section 5), and keep that spelling throughout the batch. Do not translate names (Rav, Abaye, Rava ...).
 - Tractate and book names in references are translated/transliterated (Shabbat, Eruvin, Sanhedrin, Psalms).
   Page names in `page` keys (e.g. `Shabbat/12a`, `Moed Katan/3b`) are copied exactly, never translated.
-- Numbers in refs stay as they are (Arabic digits for fr/es/ko; yi keeps Hebrew numerals as in the source).
+- Numbers in refs stay as they are (Arabic digits for fr/es/ko/en; yi keeps Hebrew numerals as in the source).
 - If a fragment is truly unintelligible, give your best literal rendering; never leave it empty or in Hebrew.
 
 ## 5. Language style
@@ -171,9 +171,22 @@ The validator reads `<ID>.json` and all `<ID>.partK.json`. Do not leave other st
 - Quotation marks: `« ... »` for quoted verses and lemmas; inner quotes `“ ... ”`. Biblical book names in
   Korean (열왕기상, 이사야 ...), page refs `샤바트 25a`-style with a/b kept.
 
+### en - English
+- Used only for blocks Sefaria has no English for (usually Rashi, Tosafot, Gilyon HaShas); the Gemara itself stays
+  Sefaria's. There is no English aid in these batches: translate from the Hebrew/Aramaic.
+- Clear modern English in the style of the Koren/Steinsaltz English Talmud on Sefaria. Quotation marks `“ ... ”`
+  (curly, never ASCII `"`), inner quotes `‘ ... ’`, apostrophe `’`. The dash in `lemma — comment` is an em dash with spaces.
+- Words the Hebrew leaves implicit may be supplied in square brackets `[...]`, sparingly.
+- Names and terms as on Sefaria: Rav Yehuda, Rabbi Yoḥanan, Rabbi Elazar, Rabbi Meir, Rabbi Akiva, Rabbi Yehoshua,
+  Rabbi Shimon, Rabbi Yosei, Rabban Gamliel, Rav Huna, Rav Ḥisda, Rav Naḥman, Rav Ashi, Rav Pappa, Rav Sheshet, Abaye,
+  Rava, Rav, Shmuel, Reish Lakish, Beit Shammai / Beit Hillel, Shabbat, mishna, Gemara, baraita, tanna, amora, Torah,
+  Tosafot, Rashi, the Lord (for ה'), the Holy One, Blessed be He; meal offering, sacrificial terms (handful, kemitza,
+  piggul, the Temple courtyard) as Sefaria renders them.
+- "said" = said, "taught" = taught / "The Sages taught", "see" = "see". Page refs: `Shabbat 25a`, `Menaḥot 63b`.
+
 ## 6. Quick self-check before you validate
 
 - Same number of pages and blocks; same lengths at every level; `[]` where the Hebrew has `[]`.
 - Every tag of the Hebrew string is in yours. No `"` ASCII quote inside strings. No newline inside strings.
-- Nothing left in Hebrew (except yi, and except short quoted lemmas/refs in ru/fr/es/ko) and nothing in English.
+- Nothing left in Hebrew (except yi, and except short quoted lemmas/refs in ru/fr/es/ko/en) and, except for en, nothing in English.
 - Then run: `python3 translation-kit/i18n_check.py --tractate "<TRACTATE>" --lang <LANG> --batch <ID>` and fix until `OK`.

@@ -17,7 +17,7 @@ import i18n_lib as L
 
 ap = argparse.ArgumentParser()
 L.add_common_args(ap)
-ap.add_argument("--lang", required=True, help="ru|yi|fr|es|ko|all")
+ap.add_argument("--lang", required=True, help="ru|yi|fr|es|ko|en|all (all = ru yi fr es ko)")
 ap.add_argument("--target", type=int, default=7000, help="target Hebrew words per batch")
 ap.add_argument("--max", type=int, default=8500, help="hard cap per batch (except a single big page)")
 ap.add_argument("--pages", help="file with one '<Tractate>/NNx' per line (default: all pages)")
@@ -26,7 +26,7 @@ ap.add_argument("--exclude", default="", help="comma-separated blocks to leave o
 a = ap.parse_args()
 EXCLUDE = {x.strip() for x in a.exclude.split(",") if x.strip()}
 L.configure(a.tractate, a.work)
-langs = L.LANGS if a.lang == "all" else (a.lang,)
+langs = L.ALL_LANGS if a.lang == "all" else (a.lang,)
 only = [x for x in open(a.pages).read().split() if x] if a.pages else None
 for lang in langs:
     if lang not in L.LANGS:

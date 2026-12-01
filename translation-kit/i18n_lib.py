@@ -1,4 +1,4 @@
-"""i18n_lib.py - shared helpers for the translation pipeline (any tractate; ru yi fr es ko).
+"""i18n_lib.py - shared helpers for the translation pipeline (any tractate; ru yi fr es ko en).
 
 Used by i18n_cut.py (batch cutter), i18n_check.py (translator-facing validator) and
 i18n_merge.py (merger).  Everything is relative to the repository root (parent of translation-kit/).
@@ -12,7 +12,8 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OFFLINE = os.path.join(ROOT, "data", "offline")
-LANGS = ("ru", "yi", "fr", "es", "ko")
+LANGS = ("ru", "yi", "fr", "es", "ko", "en")
+ALL_LANGS = ("ru", "yi", "fr", "es", "ko")   # what --lang all cuts; English only on request (it fills gaps in Sefaria's English)
 TRACTATE = None
 WORK = None
 
@@ -90,10 +91,10 @@ def lang_dir(lang, sub):
     return os.path.join(WORK, lang, sub)
 
 
-def source_meta(d, b):
+def source_meta(d, b, lang=None):
     """sources[b][lang] for a machine translation, matching the finished Berachot pages."""
     he = d["sources"][b]["he"]
-    en = d["sources"][b].get("en") if b in d["langs"].get("en", {}) else None
+    en = None if lang == "en" else (d["sources"][b].get("en") if b in d["langs"].get("en", {}) else None)
     used = [he] + ([en] if en else [])
     lic = []   # Hebrew source first, then English; a machine-derived English is flattened to its origin
     for u in used:
@@ -101,7 +102,7 @@ def source_meta(d, b):
             if x not in lic:
                 lic.append(x)
     return {
-        "title": "Machine translation from Hebrew/Aramaic with English as an aid",
+        "title": "Machine translation from Hebrew/Aramaic" + (" with English as an aid" if en else ""),
         "license": "derived",
         "derivedFrom": lic,
         "pd": all(bool(u.get("pd")) for u in used),
@@ -152,7 +153,7 @@ def string_problems(lang, h, o, e, path):
         p.append("%s: contains Cyrillic letters" % path)
     if lang == "ru" and n_han:
         p.append("%s: contains Hangul" % path)
-    if lang in ("yi", "fr", "es") and n_han:
+    if lang in ("yi", "fr", "es", "en") and n_han:
         p.append("%s: contains Hangul" % path)
     if lang == "ko" and n_han == 0 and tot:
         p.append("%s: no Hangul at all (script is wrong)" % path)
@@ -160,7 +161,7 @@ def string_problems(lang, h, o, e, path):
         if lang == "yi":
             if n_heb / tot < 0.85:
                 p.append("%s: not Hebrew-script Yiddish (Hebrew letters %.0f%%, Latin %d)" % (path, 100 * n_heb / tot, n_lat))
-        elif lang in ("fr", "es"):
+        elif lang in ("fr", "es", "en"):
             if n_lat / tot < 0.45:
                 p.append("%s: not Latin-script %s (Latin %.0f%%, Hebrew %d)" % (path, lang, 100 * n_lat / tot, n_heb))
         elif lang == "ru":
@@ -187,7 +188,7 @@ def string_problems(lang, h, o, e, path):
     # length sanity (characters, tags stripped)
     if len(ht) >= 40:
         r = len(ot) / len(ht)
-        lo, hi = {"ru": (0.7, 6), "yi": (0.7, 6), "fr": (0.8, 6), "es": (0.7, 6), "ko": (0.4, 6)}[lang]
+        lo, hi = {"ru": (0.7, 6), "yi": (0.7, 6), "fr": (0.8, 6), "es": (0.7, 6), "ko": (0.4, 6), "en": (0.7, 6)}[lang]
         if r < lo:
             p.append("%s: far too short (%.2f x the Hebrew length) - truncated or skipped text?" % (path, r))
         elif r > hi:

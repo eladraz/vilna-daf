@@ -61,7 +61,7 @@ for bid in ids:
                 print("SKIP %s %s: %s already present" % (key, b, lang)); continue
             if not a.dry_run:
                 d["langs"].setdefault(lang, {})[b] = val
-                d["sources"][b][lang] = L.source_meta(d, b)
+                d["sources"][b][lang] = L.source_meta(d, b, lang)
             nb += 1
         if not a.dry_run:
             L.save_page(key, d)
