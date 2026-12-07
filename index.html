@@ -2,7 +2,13 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a150d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="צורת הדף">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <script src="js/install-app.js" defer></script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8NEE46MCL1"></script>
@@ -32,29 +38,41 @@
   <!-- ═══════════════════════════════════════════════════════ -->
   <!-- Navigation Bar                                         -->
   <!-- ═══════════════════════════════════════════════════════ -->
-  <nav class="nav-bar">
+  <button type="button" id="btn-mobile-nav" class="mobile-nav-handle" aria-label="סרגל ניווט" aria-controls="daf-navigation" aria-expanded="false"></button>
+  <nav id="daf-navigation" class="nav-bar" aria-label="ניווט בדף">
     <span class="page-indicator" id="page-indicator">תלמוד בבלי</span>
 
     <label for="tractate-select">מסכת:</label>
-    <select id="tractate-select">
+    <select id="tractate-select" aria-label="מסכת">
       <option value="">— בחר מסכת —</option>
     </select>
 
     <label for="page-select">דף:</label>
-    <select id="page-select">
+    <select id="page-select" aria-label="דף">
       <option value="">— בחר דף —</option>
     </select>
 
     <div class="nav-buttons">
-      <button id="btn-prev" disabled title="דף קודם">◄ הקודם</button>
-      <button id="btn-next" disabled title="דף הבא">הבא ►</button>
+      <button id="btn-prev" disabled title="דף קודם" aria-label="דף קודם">◄<span> הקודם</span></button>
+      <button id="btn-next" disabled title="דף הבא" aria-label="דף הבא"><span>הבא </span>►</button>
     </div>
 
     <div class="settings-wrap">
-      <button id="btn-settings" title="הגדרות תצוגה">…</button>
-      <div id="settings-panel" class="settings-panel" hidden></div>
+      <button id="btn-settings" title="הגדרות תצוגה" aria-label="הגדרות תצוגה" aria-controls="settings-panel" aria-expanded="false">…</button>
+      <div id="settings-panel" class="settings-panel" hidden>
+        <div class="mobile-settings">
+          <div id="mobile-view-controls"></div>
+          <button id="btn-install-app" type="button" aria-controls="install-app-help" aria-expanded="false">התקנת האפליקציה</button>
+          <div id="install-app-help" hidden></div>
+          <details id="mobile-credits">
+            <summary>מקורות ורישיונות</summary>
+          </details>
+        </div>
+        <div id="settings-options"></div>
+      </div>
     </div>
 
+    <div id="desktop-view-controls">
     <button id="btn-print" title="הדפסה — דף שלם בשחור-לבן (בחר גודל נייר בחלון ההדפסה)" aria-label="הדפסה">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M6 9V2h12v7"/>
@@ -70,6 +88,7 @@
     </span>
 
     <button id="btn-reset" title="איפוס: מחיקת כל ההגדרות, הגופנים, הבחירות והעוגיות וחזרה לברירת המחדל">↺</button>
+    </div>
 
     <div class="lang-wrap">
       <button id="btn-lang" type="button" aria-haspopup="listbox" aria-expanded="false" title="שפת הטקסט — Language">
@@ -94,6 +113,7 @@
   <!-- ═══════════════════════════════════════════════════════ -->
   <!-- Attribution (Sefaria — required text-license credit)   -->
   <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="desktop-credits">
   <footer class="site-footer">
     <p>
       הטקסט, הניקוד והפירושים באדיבות
@@ -110,6 +130,7 @@
       See <a href="LICENSE.md">license &amp; attribution</a>.
     </p>
   </footer>
+  </div>
 
   <!-- ═══════════════════════════════════════════════════════ -->
   <!-- Library + App                                          -->
@@ -136,6 +157,7 @@
       //   profile=<id>       layout profile id (default: index.json default)
       const hook = new URLSearchParams(location.search);
       const compareMode = hook.get('compare') === '1';
+      const mobileReader = matchMedia('(max-width: 700px), (max-width: 960px) and (pointer: coarse)');
       const sheetW = parseFloat(hook.get('sheetw'));
       let urlSettings = null;
       if (hook.has('settings')) {
@@ -182,6 +204,7 @@
       // ── Settings panel ("…" menu) ──────────────────────────
       const settingsBtn = document.getElementById('btn-settings');
       const panel = document.getElementById('settings-panel');
+      const settingsOptions = document.getElementById('settings-options');
       const GROUP_TITLES = { rishonim: 'ראשונים', acharonim: 'אחרונים', modern: 'בני ימינו' };
 
       const SRC_TAG = { print: 'מהדפוס', sefaria: 'מספריא', missing: 'אין טקסט לדף זה' };
@@ -247,7 +270,7 @@
             }).join('')}</div>`
           : '';
         const pct = Math.round((s.fontScale || 1) * 100);
-        panel.innerHTML = langSection + commSection +
+        settingsOptions.innerHTML = langSection + commSection +
           (isHe ? `<h3>נוסח הגמרא</h3>${editionRadios}` : '') +
           `<h3>עמודות הפירוש</h3>
            <div class="set-row">
@@ -335,14 +358,14 @@
           updateLangLabel();
         }
       });
-      // Keep the open panel describing the amud on screen.
-      renderer.onLoad(() => { if (!panel.hidden) buildPanel(); });
-      settingsBtn.addEventListener('click', () => {
-        if (panel.hidden) buildPanel();
-        panel.hidden = !panel.hidden;
-      });
+      function setSettingsOpen(open) {
+        if (open) buildPanel();
+        panel.hidden = !open;
+        settingsBtn.setAttribute('aria-expanded', String(open));
+      }
+      settingsBtn.addEventListener('click', () => setSettingsOpen(panel.hidden));
       document.addEventListener('click', e => {
-        if (!panel.hidden && !e.target.closest('.settings-wrap')) panel.hidden = true;
+        if (!panel.hidden && !e.target.closest('.settings-wrap')) setSettingsOpen(false);
       });
 
       // ── Quick language selector (nav, left corner) ─────────
@@ -401,6 +424,65 @@
         if (!langMenu.hidden && e.key === 'Escape') { setLangMenu(false); langBtn.focus(); }
       });
       updateLangLabel();
+
+      const navHandle = document.getElementById('btn-mobile-nav');
+      const nav = document.getElementById('daf-navigation');
+      const desktopControls = document.getElementById('desktop-view-controls');
+      const mobileControls = document.getElementById('mobile-view-controls');
+      const desktopCredits = document.getElementById('desktop-credits');
+      const mobileCredits = document.getElementById('mobile-credits');
+      const credit = desktopCredits.querySelector('.site-footer');
+      function setMobileNav(open) {
+        document.body.classList.toggle('mobile-nav-open', open);
+        navHandle.setAttribute('aria-expanded', String(open));
+        if (!open) {
+          if (mobileReader.matches && nav.contains(document.activeElement)) navHandle.focus();
+          setSettingsOpen(false);
+          setLangMenu(false);
+        }
+      }
+      function syncMobileReader() {
+        const mobile = mobileReader.matches && !compareMode;
+        const from = mobile ? desktopControls : mobileControls;
+        const to = mobile ? mobileControls : desktopControls;
+        to.append(...from.children);
+        (mobile ? mobileCredits : desktopCredits).append(credit);
+        setMobileNav(false);
+      }
+      syncMobileReader();
+      mobileReader.addEventListener('change', syncMobileReader);
+      let swipeStart, swiped;
+      navHandle.addEventListener('pointerdown', e => {
+        if (!e.isPrimary || e.button !== 0) return;
+        swipeStart = e.clientY;
+        swiped = false;
+        navHandle.setPointerCapture(e.pointerId);
+      });
+      navHandle.addEventListener('pointerup', e => {
+        if (!e.isPrimary || swipeStart === undefined) return;
+        const travel = e.clientY - swipeStart;
+        swipeStart = undefined;
+        if (Math.abs(travel) < 16) return;
+        swiped = true;
+        setMobileNav(travel > 0);
+      });
+      navHandle.addEventListener('pointercancel', () => { swipeStart = undefined; });
+      navHandle.addEventListener('click', e => {
+        if (e.detail && swiped) return;
+        setMobileNav(navHandle.getAttribute('aria-expanded') !== 'true');
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && mobileReader.matches && navHandle.getAttribute('aria-expanded') === 'true') {
+          setMobileNav(false);
+          navHandle.focus();
+        }
+      });
+      renderer.onLoad(() => {
+        if (!panel.hidden) buildPanel();
+        mobileCredits.querySelector('.daf-sources')?.remove();
+        const sources = document.querySelector('#daf-content > .daf-sources');
+        if (sources) mobileCredits.append(sources.cloneNode(true));
+      });
 
       // ── Print: black-on-white daf, ONE printed A4 page per sheet (strict page,
       //    adaptive page, apparatus continuation and translated sheets). Each
@@ -520,8 +602,15 @@
       //    compensated with margins, so #daf-content (a wrapping flex row) reflows:
       //    sheets sit side by side, in reading order, whenever the window has room. ──
       const ZMIN = 0.3, ZMAX = 3;
-      let zoom = 1;
-      try { const z = parseFloat(localStorage.getItem('vilnaDafZoom')); if (z >= ZMIN && z <= ZMAX) zoom = z; } catch (e) {}
+      const zoomKey = () => mobileReader.matches ? 'vilnaDafMobileZoom' : 'vilnaDafZoom';
+      function loadZoom() {
+        try {
+          const z = parseFloat(localStorage.getItem(zoomKey()));
+          if (z >= ZMIN && z <= ZMAX) return z;
+        } catch (e) {}
+        return 1;
+      }
+      let zoom = loadZoom();
       const zoomVal = document.getElementById('btn-zoom-val');
       let zoomApplying = false;
       function applyZoom() {
@@ -537,21 +626,24 @@
         const tl = first && first.dataset.textLang;
         const ltr = !!(first && (first.classList.contains('tsheet-ltr') || (tl && tl !== 'he' && tl !== 'yi')));
         content.classList.toggle('vz-ltr', ltr);   // RTL: sheet 1 on the right; LTR: on the left
+        const fit = mobileReader.matches && !(sheetW > 0) ? content.clientWidth / first.offsetWidth : 1;
+        const scale = zoom * fit;
         for (const sh of sheets) {
-          sh.style.transform = zoom === 1 ? '' : `scale(${zoom})`;
+          sh.style.transform = scale === 1 ? '' : `scale(${scale})`;
           sh.style.transformOrigin = ltr ? 'top left' : 'top right';
           sh.style.marginLeft = sh.style.marginRight = '';
-          sh.style[ltr ? 'marginRight' : 'marginLeft'] = zoom === 1 ? '' : `${(zoom - 1) * sh.offsetWidth}px`;
-          sh.style.marginBottom = zoom === 1 ? '' : `calc(0.5rem + ${(zoom - 1) * sh.offsetHeight}px)`;
+          sh.style[ltr ? 'marginRight' : 'marginLeft'] = scale === 1 ? '' : `${(scale - 1) * sh.offsetWidth}px`;
+          const gap = mobileReader.matches ? '0px' : '0.5rem';
+          sh.style.marginBottom = scale === 1 ? '' : `calc(${gap} + ${(scale - 1) * sh.offsetHeight}px)`;
         }
         // A sheet wider than the window must start at the reading-start edge and scroll; centred, its start is cut off and unreachable.
-        content.classList.toggle('vz-start', sheets.some(sh => sh.offsetWidth * zoom > content.clientWidth + 0.5));
+        content.classList.toggle('vz-start', sheets.some(sh => sh.offsetWidth * scale > content.clientWidth + 0.5));
         zoomVal.textContent = `${Math.round(zoom * 100)}%`;
         zoomApplying = false;
       }
       function setZoom(z, noPersist) {
         zoom = Math.max(ZMIN, Math.min(ZMAX, Math.round(z * 100) / 100));
-        if (!noPersist) { try { localStorage.setItem('vilnaDafZoom', String(zoom)); } catch (e) {} }
+        if (!noPersist) { try { localStorage.setItem(zoomKey(), String(zoom)); } catch (e) {} }
         applyZoom();
       }
       document.getElementById('btn-zoom-in').addEventListener('click', () => setZoom(zoom * 1.25));
@@ -562,11 +654,8 @@
         e.preventDefault();
         setZoom(zoom * (e.deltaY > 0 ? 0.92 : 1.08));
       }, { passive: false });
-      // Two-finger pinch on the amud = the same viewer zoom (setZoom): zoom = zoom at touch start x (finger distance now / at
-      // start), the point between the fingers stays under them (the scroll offsets follow the scale change). One finger is never
-      // handled, so it scrolls as usual. `touch-action: pan-x pan-y` on #daf-content (css/daf.css) turns the browser's own page
-      // pinch off over the amud, which is what lets all four listeners stay passive (nothing calls preventDefault). The
-      // viewport meta does not set user-scalable=no / maximum-scale, so pinch elsewhere on the page is not blocked either.
+      // On wide touchscreens, pinch adjusts the viewer's sheet zoom. The mobile
+      // reader leaves pinch, pan and long-press text selection to the browser.
       (function pinchZoom() {
         const content = document.getElementById('daf-content');
         let pin = null, raf = 0;
@@ -592,10 +681,12 @@
           }
         }
         content.addEventListener('touchstart', e => {
+          if (mobileReader.matches || compareMode) return;
           if (e.touches.length === 2) pin = { d0: dist(e.touches) || 1, d: dist(e.touches), z0: zoom, m: mid(e.touches) };
           else if (e.touches.length > 2) pin = null;
         }, { passive: true });
         content.addEventListener('touchmove', e => {
+          if (mobileReader.matches || compareMode) return;
           if (e.touches.length !== 2) return;
           if (!pin) pin = { d0: dist(e.touches) || 1, d: 0, z0: zoom, m: mid(e.touches) };   // second finger's touchstart was not delivered
           pin.d = dist(e.touches); pin.m = mid(e.touches);
@@ -606,7 +697,7 @@
           if (e.touches.length < 2) {
             if (raf) { cancelAnimationFrame(raf); apply(); }
             pin = null;
-            try { localStorage.setItem('vilnaDafZoom', String(zoom)); } catch (err) {}
+            try { localStorage.setItem(zoomKey(), String(zoom)); } catch (err) {}
           }
         };
         content.addEventListener('touchend', end, { passive: true });
@@ -619,6 +710,10 @@
             { childList: true, subtree: true, attributes: true, attributeFilter: ['data-vilna-ready'] });
       }
       window.addEventListener('resize', applyZoom);
+      mobileReader.addEventListener('change', () => {
+        zoom = loadZoom();
+        applyZoom();
+      });
       applyZoom();
       window.addEventListener('beforeprint', beforePrint);
       window.addEventListener('afterprint', afterPrint);
@@ -690,6 +785,7 @@
       }
 
       async function go(tractate, page, side) {
+        if (mobileReader.matches) setMobileNav(false);
         currentTractate = tractate; currentPage = page; currentSide = side;
         currentInfo = tractates.find(t => t.name_en === tractate);
         populatePages(currentInfo);
@@ -748,6 +844,8 @@
         const startPage = parseInt(params.get('page') || params.get('daf') || params.get('d') || '2');
         const startSide = (params.get('side') || params.get('amud') || params.get('s') || 'a').toLowerCase();
         await go(startTractate, startPage, startSide);
+      } else if (mobileReader.matches && !compareMode) {
+        await go('Berachot', 2, 'a');
       } else {
         populatePages(tractates.find(t => t.name_en === 'Berachot'));
       }

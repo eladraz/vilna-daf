@@ -523,3 +523,6 @@
 @media print {
   #chavruta-fab, #chavruta-panel, .chv-ctxmenu { display: none !important; }
 }
+@media (max-width: 700px), (max-width: 960px) and (pointer: coarse) {
+  #chavruta-fab, #chavruta-panel, .chv-ctxmenu, .chv-provider-modal { display: none !important; }
+}

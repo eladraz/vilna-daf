@@ -76,10 +76,11 @@
     };
   }
 
-  function attachDafMenu(sheet) {
+  function attachDafMenu(sheet, isEnabled = () => true) {
     if (!sheet || sheet._chvMenu) return;
     sheet._chvMenu = true;
     sheet.addEventListener('contextmenu', e => {
+      if (!isEnabled()) return;
       const el = e.target.closest('.gseg, .comment');
       if (!el) return;
       e.preventDefault();
@@ -88,11 +89,13 @@
     // Touch long-press (600ms without movement).
     let lpTimer = null, lpStart = null;
     sheet.addEventListener('pointerdown', e => {
-      if (e.pointerType !== 'touch') return;
+      if (e.pointerType !== 'touch' || !isEnabled()) return;
       const el = e.target.closest('.gseg, .comment');
       if (!el) return;
       lpStart = { x: e.clientX, y: e.clientY };
-      lpTimer = setTimeout(() => openMenuAt(lpStart.x, lpStart.y, el), 600);
+      lpTimer = setTimeout(() => {
+        if (isEnabled()) openMenuAt(lpStart.x, lpStart.y, el);
+      }, 600);
     });
     const cancelLp = e => {
       if (lpTimer && (e.type !== 'pointermove' || !lpStart

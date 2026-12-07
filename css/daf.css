@@ -215,6 +215,8 @@ html, body { overflow-x: hidden; }
 .nav-bar button:disabled { opacity: 0.35; cursor: not-allowed; }
 .nav-bar .page-indicator { font-weight: bold; font-size: 0.95rem; }
 .nav-bar select { min-width: 110px; direction: rtl; }
+#desktop-view-controls { display: contents; }
+.mobile-nav-handle, .mobile-settings { display: none; }
 
 /* ── Page sheet (fixed aspect 0.707, height set by JS) ──── */
 .page-sheet {
@@ -576,30 +578,86 @@ sup.ref-key.key-to { color: #3d2e5c; }
   .page-sheet { touch-action: pan-y; }
 }
 
-/* ── Mobile: the top bar is the masechet/daf selector ───── */
-@media (max-width: 700px) {
+/* ── Mobile reading view ───────────────────────────────── */
+@media screen and (max-width: 700px), screen and (max-width: 960px) and (pointer: coarse) {
+  body { --mobile-nav-height: calc(3rem + env(safe-area-inset-top)); }
+  .mobile-nav-handle {
+    position: fixed;
+    top: env(safe-area-inset-top);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 28px;
+    border: 0;
+    background: transparent;
+    color: #564530;
+    cursor: pointer;
+    touch-action: none;
+  }
+  .mobile-nav-handle::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 1px #f3e9d4;
+  }
+  .mobile-nav-open .mobile-nav-handle { top: var(--mobile-nav-height); }
+  html.vilna-compare .mobile-nav-handle { display: none; }
   .nav-bar {
-    gap: 0.35rem;
-    padding: 0.45rem 0.5rem;
+    display: none;
+    position: fixed;
+    inset: 0 0 auto;
+    height: var(--mobile-nav-height);
+    gap: 0.25rem;
+    padding: calc(0.25rem + env(safe-area-inset-top))
+             calc(0.25rem + env(safe-area-inset-right))
+             0.25rem
+             calc(0.25rem + env(safe-area-inset-left));
+    flex-wrap: nowrap;
   }
-  /* Selection is the bar: hide the labels and the long indicator. */
-  .nav-bar label, .nav-bar .page-indicator { display: none; }
+  .mobile-nav-open .nav-bar { display: flex; }
+  .nav-bar > label, .nav-bar .page-indicator { display: none; }
   .nav-bar select {
-    flex: 1 1 7rem;
+    flex: 1 1 5rem;
     min-width: 0;
-    font-size: 1rem;          /* >=16px also prevents iOS focus-zoom */
-    padding: 0.45rem 0.4rem;  /* comfortable touch target */
-  }
-  .nav-bar button {
+    text-overflow: ellipsis;
     font-size: 1rem;
-    padding: 0.45rem 0.6rem;
+    padding-inline: 0.2rem;
   }
-  .nav-buttons { display: flex; gap: 0.35rem; }
-  /* The language picker stays compact on phones: its code, not the full name. */
-  #btn-lang .lang-full { display: none; }
-  #btn-lang .lang-short { display: inline; }
+  #tractate-select { flex-grow: 2; }
+  .nav-bar > select, .nav-buttons button, #btn-lang, #btn-settings {
+    min-height: 40px;
+  }
+  .nav-buttons { display: flex; gap: 0.2rem; }
+  .nav-buttons button { width: 36px; padding: 0; }
+  .nav-buttons span { display: none; }
+  #btn-settings { min-width: 36px; }
+  #btn-lang { padding-inline: 0.35rem; }
+  .mobile-nav-open #btn-lang :is(.lang-full, .caret) { display: none; }
+  .mobile-nav-open #btn-lang .lang-short { display: inline; }
   .lang-menu { min-width: 11rem; }
-  .page-sheet { margin: 0.25rem auto; }
+  .settings-panel {
+    position: fixed;
+    inset: calc(var(--mobile-nav-height) + 4px)
+           calc(0.25rem + env(safe-area-inset-right)) auto
+           calc(0.25rem + env(safe-area-inset-left));
+    width: auto;
+    max-height: calc(100dvh - var(--mobile-nav-height) - 0.5rem - env(safe-area-inset-bottom));
+  }
+  .mobile-settings { display: grid; gap: 0.5rem; margin-bottom: 0.75rem; }
+  #mobile-view-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem; }
+  #mobile-view-controls button, #btn-install-app { min-height: 36px; }
+  #btn-install-app { justify-self: start; }
+  #mobile-credits summary { cursor: pointer; }
+  #mobile-credits .site-footer { display: block; text-align: start; padding: 0; }
+  #mobile-credits :is(.site-footer, .daf-sources, a) { color: inherit; }
+  .installed-web-app #btn-install-app, .installed-web-app #install-app-help,
+  #desktop-credits, #daf-content > .daf-sources { display: none !important; }
+  .page-sheet { width: min(var(--page-max-w), 100vw); margin: 0 auto; }
 }
 
 /* The picker must not push the one-row nav into wrapping at mid-size windows:
@@ -610,15 +668,14 @@ sup.ref-key.key-to { color: #3d2e5c; }
   #btn-lang .lang-short { display: inline; }
   #btn-lang .caret { display: none; }
 }
-@media (min-width: 701px) and (max-width: 860px) {
+@media (min-width: 701px) and (max-width: 860px) and (pointer: fine) {
   .nav-bar { gap: 0.35rem; padding-left: 0.75rem; padding-right: 0.75rem; }
 }
-@media (min-width: 701px) and (max-width: 800px) {
+@media (min-width: 701px) and (max-width: 800px) and (pointer: fine) {
   #btn-lang .lang-short { display: none; }
 }
-@media (max-width: 560px) {
-  #btn-lang .lang-short { display: none; }
-  #btn-lang { padding-left: 0.4rem; padding-right: 0.4rem; }
+@media (max-width: 340px) {
+  #btn-lang .globe { display: none; }
 }
 
 /* ── Site footer: Sefaria attribution (required text credit) ── */
@@ -890,6 +947,13 @@ html.vilna-compare .catchword { opacity: 1; }
      notes follow all the sheets (so they do not break the row) and only the first is shown. */
   #daf-content.vz > .daf-sources { order: 1; }
   #daf-content.vz > .daf-sources ~ .daf-sources { display: none; }
+}
+@media screen and (max-width: 700px), screen and (max-width: 960px) and (pointer: coarse) {
+  #daf-content, #daf-content .page-sheet { touch-action: auto; }
+  html:not(.vilna-compare) #daf-content {
+    margin: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  #daf-content.vz > .page-sheet { margin: 0; }
 }
 .zoom-ctl { display: inline-flex; gap: 2px; }
 .zoom-ctl button { min-width: 2rem; }

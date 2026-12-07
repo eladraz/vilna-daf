@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "תלמוד בבלי — צורת הדף",
+  "short_name": "צורת הדף",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen"],
+  "theme_color": "#1a150d",
+  "background_color": "#d8cfbc",
+  "icons": [
+    {
+      "src": "assets/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
