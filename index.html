@@ -108,6 +108,11 @@
       גיליון
       <select id="mobile-sheet-select"></select>
     </label>
+    <button type="button" id="btn-close-mobile-nav" aria-label="סגירת סרגל ניווט" title="סגירת סרגל ניווט">
+      <svg viewBox="0 0 24 16" width="24" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m8 7 4-4 4 4M3 13h18"/>
+      </svg>
+    </button>
   </nav>
   </div>
 
@@ -434,6 +439,7 @@
 
       const navHandle = document.getElementById('btn-mobile-nav');
       const nav = document.getElementById('daf-navigation');
+      const navClose = document.getElementById('btn-close-mobile-nav');
       const desktopControls = document.getElementById('desktop-view-controls');
       const mobileControls = document.getElementById('mobile-view-controls');
       const desktopCredits = document.getElementById('desktop-credits');
@@ -441,14 +447,17 @@
       const credit = desktopCredits.querySelector('.site-footer');
       const syncMobileOverlay = bindMobileNavigation({
         overlay: document.getElementById('daf-navigation-overlay'),
-        handle: navHandle, nav, mobileReader, setOpen: setMobileNav,
+        handle: navHandle, nav, dismiss: navClose, mobileReader, setOpen: setMobileNav,
       });
       function setMobileNav(open) {
+        const moveFocus = open && document.activeElement === navHandle;
+        const restoreFocus = !open && mobileReader.matches && nav.contains(document.activeElement);
         document.body.classList.toggle('mobile-nav-open', open);
         navHandle.setAttribute('aria-expanded', String(open));
         syncMobileOverlay();
+        if (moveFocus) navClose.focus({ preventScroll: true });
         if (!open) {
-          if (mobileReader.matches && nav.contains(document.activeElement)) navHandle.focus({ preventScroll: true });
+          if (restoreFocus) navHandle.focus({ preventScroll: true });
           setSettingsOpen(false);
           setLangMenu(false);
         }
