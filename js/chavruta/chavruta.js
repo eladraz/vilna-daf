@@ -10,6 +10,8 @@
 (function (global) {
   'use strict';
   const NS = global.VilnaChavruta = global.VilnaChavruta || {};
+  const mobileReader = matchMedia('(max-width: 700px), (max-width: 960px) and (pointer: coarse)');
+  function isEnabled() { return !mobileReader.matches; }
 
   const state = {
     model: null,
@@ -48,6 +50,7 @@
   // ── suggested questions (§6) ───────────────────────────────────
 
   async function generateSuggestions(avoid) {
+    if (!isEnabled()) return;
     const sess = ensureSession();
     NS.ui.setSuggestionsLoading();
     try {
@@ -68,6 +71,7 @@
   // ── chat (§5, §8) ──────────────────────────────────────────────
 
   async function sendMessage(text) {
+    if (!isEnabled()) return;
     text = (text || '').trim();
     if (!text || !state.model) return;
     // New message aborts an in-flight response (§8).
@@ -287,7 +291,7 @@
   // ── open / setDaf ──────────────────────────────────────────────
 
   async function openPanel() {
-    if (!state.model) return;
+    if (!isEnabled() || !state.model) return;
     if (NS.provider.needsConnection()) { openProviderModal(); return; }
     const cur = NS.provider.current();
     // BYO-key provider with no key yet → prompt, then reopen.
@@ -324,7 +328,7 @@
     const changed = newKey !== state.dafKey;
     state.model = model;
     state.dafKey = newKey;
-    if (NS.deepLink) NS.deepLink.attachDafMenu(sheet);
+    if (NS.deepLink) NS.deepLink.attachDafMenu(sheet, isEnabled);
     if (changed) {
       if (state.abort) state.abort.abort();
       state.sessionId = null; // old session stays saved; new daf → new/latest session
@@ -339,6 +343,7 @@
 
   /** §7.2 — daf context-menu entry point. */
   function askFromDaf(question) {
+    if (!isEnabled()) return;
     if (!NS.ui.isOpen()) openPanel();
     // openPanel is async-ish (suggestions fire in background); send directly.
     setTimeout(() => sendMessage(question), 60);
@@ -349,6 +354,11 @@
   function init() {
     NS.ui.buildPanel(handlers);
     NS.ui.buildFab(() => (NS.ui.isOpen() ? NS.ui.close() : openPanel()));
+    mobileReader.addEventListener('change', () => {
+      if (isEnabled()) return;
+      if (state.abort) state.abort.abort();
+      if (NS.ui.isOpen()) NS.ui.close();
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

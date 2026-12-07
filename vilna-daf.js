@@ -4426,15 +4426,26 @@
       node.classList.add('hl-flash');
       setTimeout(() => node.classList.remove('hl-flash'), 1500);
     };
+    const isTouch = e => e.pointerType === 'touch' || e.sourceCapabilities?.firesTouchEvents;
+    let primaryPointerType;
+    root.addEventListener('pointerdown', e => {
+      if (e.isPrimary) primaryPointerType = e.pointerType;
+    });
     root.addEventListener('pointerover', e => {
+      if (isTouch(e)) return;
       const se = e.target.closest && e.target.closest('.gseg[data-seg], .comment[data-seg], .ref-key[data-seg], .marg-note[data-seg]');
       if (se) hl(se.dataset.seg);
     });
     root.addEventListener('pointerout', e => {
+      if (isTouch(e)) return;
       if (!(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('[data-seg]'))) clr();
     });
     root.addEventListener('click', e => {
       if (!e.target.closest) return;
+      const touchTap = isTouch(e) || (e.detail > 0 && primaryPointerType === 'touch');
+      primaryPointerType = undefined;
+      const selection = window.getSelection();
+      if (touchTap && selection && !selection.isCollapsed) return;
       const rk = e.target.closest('.ref-key');
       if (rk) {
         const id = rk.dataset.target || '';
@@ -4442,6 +4453,12 @@
         // part keeps the id, later parts carry data-cont-of.
         const note = id && (root.querySelector('#' + CSS.escape(id)) || root.querySelector(`[data-cont-of="${CSS.escape(id)}"]`));
         if (note) flash(note);
+        return;
+      }
+      if (touchTap) {
+        const part = e.target.closest('.gseg[data-seg], .comment[data-seg], .marg-note[data-seg]');
+        if (part && part.dataset.seg !== _activeSeg) hl(part.dataset.seg);
+        else clr();
         return;
       }
       const se = e.target.closest('.gseg[data-seg]');
