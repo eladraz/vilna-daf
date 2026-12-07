@@ -215,8 +215,8 @@ html, body { overflow-x: hidden; }
 .nav-bar button:disabled { opacity: 0.35; cursor: not-allowed; }
 .nav-bar .page-indicator { font-weight: bold; font-size: 0.95rem; }
 .nav-bar select { min-width: 110px; direction: rtl; }
-#desktop-view-controls { display: contents; }
-.mobile-nav-handle, .mobile-settings { display: none; }
+#desktop-view-controls, #daf-navigation-overlay { display: contents; }
+.mobile-nav-handle, .mobile-settings, #mobile-sheet-navigation { display: none; }
 
 /* ── Page sheet (fixed aspect 0.707, height set by JS) ──── */
 .page-sheet {
@@ -580,22 +580,37 @@ sup.ref-key.key-to { color: #3d2e5c; }
 
 /* ── Mobile reading view ───────────────────────────────── */
 @media screen and (max-width: 700px), screen and (max-width: 960px) and (pointer: coarse) {
-  body { --mobile-nav-height: calc(3rem + env(safe-area-inset-top)); }
-  .mobile-nav-handle {
+  body { --mobile-nav-height: 3rem; }
+  body.mobile-multi-sheet { --mobile-nav-height: 5.5rem; }
+  #daf-navigation-overlay {
+    display: block;
     position: fixed;
-    top: env(safe-area-inset-top);
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 999;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: var(--mobile-visible-width, 100vw);
+    height: var(--mobile-visible-height, 100dvh);
+    padding-top: env(safe-area-inset-top);
+    transform-origin: top left;
+    transform: translate(var(--mobile-visible-left, 0px), var(--mobile-visible-top, 0px)) scale(var(--mobile-visible-inverse-scale, 1));
+    pointer-events: none;
+  }
+  .mobile-nav-handle {
+    position: absolute;
+    top: clamp(env(safe-area-inset-top), var(--mobile-dot-y, 0px), calc(100% - 44px - env(safe-area-inset-bottom)));
+    left: clamp(env(safe-area-inset-left), var(--mobile-dot-x, 0px), calc(100% - 44px - env(safe-area-inset-right)));
+    pointer-events: auto;
     display: grid;
     place-items: center;
     width: 44px;
-    height: 28px;
+    height: 44px;
     border: 0;
     background: transparent;
     color: #564530;
     cursor: pointer;
     touch-action: none;
+    user-select: none;
+    -webkit-touch-callout: none;
   }
   .mobile-nav-handle::before {
     content: "";
@@ -605,21 +620,23 @@ sup.ref-key.key-to { color: #3d2e5c; }
     background: currentColor;
     box-shadow: 0 0 0 1px #f3e9d4;
   }
-  .mobile-nav-open .mobile-nav-handle { top: var(--mobile-nav-height); }
+  .mobile-nav-handle.is-dragging { cursor: grabbing; }
   html.vilna-compare .mobile-nav-handle { display: none; }
   .nav-bar {
     display: none;
-    position: fixed;
-    inset: 0 0 auto;
+    position: absolute;
+    inset: var(--mobile-toolbar-start, env(safe-area-inset-top)) 0 auto;
+    pointer-events: auto;
     height: var(--mobile-nav-height);
     gap: 0.25rem;
-    padding: calc(0.25rem + env(safe-area-inset-top))
+    padding: 0.25rem
              calc(0.25rem + env(safe-area-inset-right))
              0.25rem
              calc(0.25rem + env(safe-area-inset-left));
     flex-wrap: nowrap;
   }
   .mobile-nav-open .nav-bar { display: flex; }
+  .mobile-multi-sheet .nav-bar { padding-bottom: 2.75rem; }
   .nav-bar > label, .nav-bar .page-indicator { display: none; }
   .nav-bar select {
     flex: 1 1 5rem;
@@ -632,6 +649,16 @@ sup.ref-key.key-to { color: #3d2e5c; }
   .nav-bar > select, .nav-buttons button, #btn-lang, #btn-settings {
     min-height: 40px;
   }
+  #mobile-sheet-navigation:not([hidden]) {
+    position: absolute;
+    inset: auto 0 0;
+    height: 2.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  #mobile-sheet-select { flex: 0 0 auto; direction: ltr; min-height: 36px; }
   .nav-buttons { display: flex; gap: 0.2rem; }
   .nav-buttons button { width: 36px; padding: 0; }
   .nav-buttons span { display: none; }
@@ -639,14 +666,17 @@ sup.ref-key.key-to { color: #3d2e5c; }
   #btn-lang { padding-inline: 0.35rem; }
   .mobile-nav-open #btn-lang :is(.lang-full, .caret) { display: none; }
   .mobile-nav-open #btn-lang .lang-short { display: inline; }
-  .lang-menu { min-width: 11rem; }
+  .lang-menu {
+    min-width: 11rem;
+    max-height: min(70vh, calc(var(--mobile-visible-height, 100dvh) - var(--mobile-toolbar-end, var(--mobile-nav-height)) - 0.5rem - env(safe-area-inset-bottom)));
+  }
   .settings-panel {
     position: fixed;
-    inset: calc(var(--mobile-nav-height) + 4px)
+    inset: calc(var(--mobile-toolbar-end, var(--mobile-nav-height)) + 4px)
            calc(0.25rem + env(safe-area-inset-right)) auto
            calc(0.25rem + env(safe-area-inset-left));
     width: auto;
-    max-height: calc(100dvh - var(--mobile-nav-height) - 0.5rem - env(safe-area-inset-bottom));
+    max-height: calc(var(--mobile-visible-height, 100dvh) - var(--mobile-toolbar-end, var(--mobile-nav-height)) - 0.5rem - env(safe-area-inset-bottom));
   }
   .mobile-settings { display: grid; gap: 0.5rem; margin-bottom: 0.75rem; }
   #mobile-view-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem; }
@@ -705,11 +735,10 @@ sup.ref-key.key-to { color: #3d2e5c; }
   .nav-bar, #chavruta-fab, #chavruta-panel, #context-sidebar,
   .chv-ctxmenu, .chv-provider-modal, .site-footer { display: none !important; }
 
-  #daf-content { overflow: hidden !important; }
-  /* One printed page per print box: the beforeprint handler (index.html) wraps every sheet, with its
-     sources note when one follows, in a page-sized .print-box and scales it uniformly. */
-  .print-box { break-after: page; break-inside: avoid; }
-  .print-box:last-child { break-after: auto; }
+  #daf-content { overflow: visible !important; }
+  /* The beforeprint handler wraps and scales each sheet to fit its own page. */
+  .print-box { break-inside: avoid; }
+  .print-box ~ .print-box { break-before: page; }
   .print-fit { break-inside: avoid; }
 
   /* Black ink on white throughout (drop the parchment palette). */
@@ -954,6 +983,13 @@ html.vilna-compare .catchword { opacity: 1; }
     margin: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
   #daf-content.vz > .page-sheet { margin: 0; }
+  .mobile-multi-sheet #daf-content.vz {
+    flex-flow: column nowrap;
+    align-items: center;
+    row-gap: 1rem;
+  }
+  .mobile-multi-sheet #daf-content.vz.vz-start { align-items: flex-start; }
+  .mobile-multi-sheet #daf-content.vz.vz-ltr > .tsheet-ltr { direction: ltr; }
 }
 .zoom-ctl { display: inline-flex; gap: 2px; }
 .zoom-ctl button { min-width: 2rem; }

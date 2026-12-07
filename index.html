@@ -38,6 +38,7 @@
   <!-- ═══════════════════════════════════════════════════════ -->
   <!-- Navigation Bar                                         -->
   <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="daf-navigation-overlay">
   <button type="button" id="btn-mobile-nav" class="mobile-nav-handle" aria-label="סרגל ניווט" aria-controls="daf-navigation" aria-expanded="false"></button>
   <nav id="daf-navigation" class="nav-bar" aria-label="ניווט בדף">
     <span class="page-indicator" id="page-indicator">תלמוד בבלי</span>
@@ -103,7 +104,12 @@
       </button>
       <div id="lang-menu" class="lang-menu" role="listbox" aria-label="שפת הטקסט" hidden></div>
     </div>
+    <label id="mobile-sheet-navigation" hidden>
+      גיליון
+      <select id="mobile-sheet-select"></select>
+    </label>
   </nav>
+  </div>
 
   <!-- ═══════════════════════════════════════════════════════ -->
   <!-- Daf Content Area                                       -->
@@ -145,6 +151,7 @@
   <script src="js/chavruta/chatUI.js"></script>
   <script src="js/chavruta/chavruta.js"></script>
   <script src="vilna-daf.js"></script>
+  <script src="js/mobile-navigation.js"></script>
   <script>
     // ── Bootstrap ────────────────────────────────────────────
     (async () => {
@@ -432,11 +439,16 @@
       const desktopCredits = document.getElementById('desktop-credits');
       const mobileCredits = document.getElementById('mobile-credits');
       const credit = desktopCredits.querySelector('.site-footer');
+      const syncMobileOverlay = bindMobileNavigation({
+        overlay: document.getElementById('daf-navigation-overlay'),
+        handle: navHandle, nav, mobileReader, setOpen: setMobileNav,
+      });
       function setMobileNav(open) {
         document.body.classList.toggle('mobile-nav-open', open);
         navHandle.setAttribute('aria-expanded', String(open));
+        syncMobileOverlay();
         if (!open) {
-          if (mobileReader.matches && nav.contains(document.activeElement)) navHandle.focus();
+          if (mobileReader.matches && nav.contains(document.activeElement)) navHandle.focus({ preventScroll: true });
           setSettingsOpen(false);
           setLangMenu(false);
         }
@@ -451,37 +463,68 @@
       }
       syncMobileReader();
       mobileReader.addEventListener('change', syncMobileReader);
-      let swipeStart, swiped;
-      navHandle.addEventListener('pointerdown', e => {
-        if (!e.isPrimary || e.button !== 0) return;
-        swipeStart = e.clientY;
-        swiped = false;
-        navHandle.setPointerCapture(e.pointerId);
-      });
-      navHandle.addEventListener('pointerup', e => {
-        if (!e.isPrimary || swipeStart === undefined) return;
-        const travel = e.clientY - swipeStart;
-        swipeStart = undefined;
-        if (Math.abs(travel) < 16) return;
-        swiped = true;
-        setMobileNav(travel > 0);
-      });
-      navHandle.addEventListener('pointercancel', () => { swipeStart = undefined; });
-      navHandle.addEventListener('click', e => {
-        if (e.detail && swiped) return;
-        setMobileNav(navHandle.getAttribute('aria-expanded') !== 'true');
-      });
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape' && mobileReader.matches && navHandle.getAttribute('aria-expanded') === 'true') {
           setMobileNav(false);
-          navHandle.focus();
+          navHandle.focus({ preventScroll: true });
         }
       });
-      renderer.onLoad(() => {
+      const dafContent = document.getElementById('daf-content');
+      const getDafSheets = () => [...dafContent.querySelectorAll(':scope > .page-sheet')];
+      const sheetNavigation = document.getElementById('mobile-sheet-navigation');
+      const sheetSelect = document.getElementById('mobile-sheet-select');
+      let readerSheets = [];
+      let readerPage;
+      let sheetUpdateFrame;
+      function syncCurrentSheet() {
+        if (sheetNavigation.hidden || sheetUpdateFrame) return;
+        sheetUpdateFrame = requestAnimationFrame(() => {
+          sheetUpdateFrame = null;
+          if (sheetNavigation.hidden) return;
+          const viewportTop = window.visualViewport?.offsetTop || 0;
+          const viewportHeight = window.visualViewport?.height || window.innerHeight;
+          const navBottom = nav.getBoundingClientRect().bottom;
+          const readingTop = Math.max(viewportTop, navBottom) + 8;
+          if (document.scrollingElement.scrollHeight <= viewportHeight) return;
+          let index = readerSheets.length - 1;
+          if (readerSheets[index].getBoundingClientRect().bottom > viewportTop + viewportHeight + 1) {
+            while (index > 0 && readerSheets[index].getBoundingClientRect().top > readingTop) index--;
+          }
+          sheetSelect.value = String(index);
+        });
+      }
+      function syncSheetNavigation() {
+        const show = mobileReader.matches && !compareMode && readerSheets.length > 1;
+        sheetNavigation.hidden = !show;
+        document.body.classList.toggle('mobile-multi-sheet', show);
+        syncMobileOverlay();
+        if (show) syncCurrentSheet();
+      }
+      sheetSelect.addEventListener('change', () => {
+        const sheet = readerSheets[Number(sheetSelect.value)];
+        if (!sheet?.isConnected) return;
+        const top = sheet.getBoundingClientRect().top + window.scrollY;
+        const readingTop = Math.max(window.visualViewport?.offsetTop || 0, nav.getBoundingClientRect().bottom);
+        window.scrollTo({ top: top - readingTop - 4, behavior: 'instant' });
+      });
+      window.addEventListener('scroll', syncCurrentSheet, { passive: true });
+      window.visualViewport?.addEventListener('scroll', syncCurrentSheet, { passive: true });
+      window.visualViewport?.addEventListener('resize', syncCurrentSheet);
+      mobileReader.addEventListener('change', syncSheetNavigation);
+      renderer.onLoad(model => {
         if (!panel.hidden) buildPanel();
         mobileCredits.querySelector('.daf-sources')?.remove();
-        const sources = document.querySelector('#daf-content > .daf-sources');
+        const sources = dafContent.querySelector(':scope > .daf-sources');
         if (sources) mobileCredits.append(sources.cloneNode(true));
+        readerSheets = getDafSheets();
+        sheetSelect.replaceChildren(...readerSheets.map((_, index) =>
+          new Option(`${index + 1} / ${readerSheets.length}`, String(index))));
+        const page = `${model.tractate}|${model.page}|${model.side}|${renderer.settings.textLang}`;
+        if (mobileReader.matches && page !== readerPage) {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+        readerPage = page;
+        syncSheetNavigation();
       });
 
       // ── Print: black-on-white daf, ONE printed A4 page per sheet (strict page,
@@ -531,17 +574,10 @@
       }
       function beforePrint() {
         if (printBoxes.length) return;
-        const content = document.getElementById('daf-content');
-        if (!content) return;
         const P = printableBoxPx();
         // 1 px inside the box on each side: sub-pixel rounding must not spill a sheet onto the next page.
         const W0 = P.w - 2, H0 = P.h - 2;
-        const groups = [];
-        for (const node of [...content.children]) {
-          if (node.classList.contains('page-sheet')) groups.push({ sheet: node, note: null });
-        }
-        for (const g of groups) {
-          const { sheet, note } = g;
+        for (const sheet of getDafSheets()) {
           // the viewer zoom (transform + compensating margins) must not scale the printed sheet again
           sheet.dataset.printZoom = JSON.stringify([sheet.style.transform, sheet.style.marginLeft, sheet.style.marginRight, sheet.style.marginBottom]);
           sheet.style.transform = ''; sheet.style.marginLeft = sheet.style.marginRight = sheet.style.marginBottom = '';
@@ -556,41 +592,28 @@
           const ink = inkBounds(sheet);
           const W = sw;
           fit.style.cssText = `position:absolute;left:0;top:0;width:${W}px;transform-origin:0 0;`;
-          content.insertBefore(box, sheet);
+          dafContent.insertBefore(box, sheet);
           fit.appendChild(sheet);
-          if (note) {
-            note.dataset.printSaved = note.getAttribute('style') || '';
-            note.style.cssText += ';display:block;width:' + W + 'px;max-width:none;margin:0;box-sizing:border-box;';
-            fit.appendChild(note);
-          }
           box.appendChild(fit);
-          const H = sh + (note ? note.offsetHeight : 0);
-          fit.style.height = H + 'px';
+          fit.style.height = sh + 'px';
           // Uniform scale that makes the INK box fill the printable box along its limiting dimension, centred.
           const iw = ink.x1 - ink.x0, ih = ink.y1 - ink.y0;
           const k = Math.min(W0 / iw, H0 / ih);
           fit.style.left = ((P.w - iw * k) / 2 - ink.x0 * k).toFixed(2) + 'px';
           fit.style.top = ((P.h - ih * k) / 2 - ink.y0 * k).toFixed(2) + 'px';
           fit.style.transform = `scale(${k.toFixed(5)})`;
-          printBoxes.push({ box, sheet, note, k });
+          printBoxes.push({ box, sheet });
         }
       }
       function afterPrint() {
-        const content = document.getElementById('daf-content');
-        for (const { box, sheet, note } of printBoxes) {
-          if (content && box.parentNode === content) {
-            content.insertBefore(sheet, box);
+        for (const { box, sheet } of printBoxes) {
+          if (box.parentNode === dafContent) {
+            dafContent.insertBefore(sheet, box);
             try {
               const z = JSON.parse(sheet.dataset.printZoom || 'null');
               if (z) [sheet.style.transform, sheet.style.marginLeft, sheet.style.marginRight, sheet.style.marginBottom] = z;
               delete sheet.dataset.printZoom;
             } catch (e) {}
-            if (note) {
-              note.setAttribute('style', note.dataset.printSaved || '');
-              if (!note.getAttribute('style')) note.removeAttribute('style');
-              delete note.dataset.printSaved;
-              content.insertBefore(note, box);
-            }
             box.remove();
           }
         }
@@ -614,12 +637,18 @@
       const zoomVal = document.getElementById('btn-zoom-val');
       let zoomApplying = false;
       function applyZoom() {
-        const content = document.getElementById('daf-content');
-        if (!content || printBoxes.length || compareMode) return;
-        const sheets = [...content.children].filter(n => n.classList.contains('page-sheet'));
+        const content = dafContent;
+        if (printBoxes.length || compareMode) return;
+        const sheets = getDafSheets();
         // Never scale while the engine is still laying out: it measures sheet widths
         // (a scaled sheet would look "narrow" and collapse into one long sheet).
-        if (!sheets.length || sheets[0].dataset.vilnaReady !== '1') return;
+        if (sheets[0]?.dataset.vilnaReady !== '1') {
+          if (readerSheets.length && !readerSheets[0].isConnected) {
+            readerSheets = [];
+            syncSheetNavigation();
+          }
+          return;
+        }
         zoomApplying = true;
         content.classList.add('vz');
         const first = sheets[0];
