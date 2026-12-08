@@ -58,21 +58,18 @@ Bava Batra 27a, en), U+25B3, U+25BD, U+2612 (triangles, ballot box; Beitzah 28a,
 U+FF1A (fullwidth colon; Gittin 87b, ru), U+0561 (Armenian ayb; Bava Batra 17a, ru), U+0645, U+064A (Arabic meem, yeh; Gittin 28b, ru).
 
 Left to the fallback chain, not this file: Latin-1 fractions and the not sign (U+00AC, U+00BC-00BE) are covered by the
-Frank Ruhl Latin face in the Gemara and fall back to it in the commentary stack; Hebrew accents (U+0591-05A8, Bava Kamma 11a, 15a)
-are covered by `NotoRashiHebrew-hebrew` through the RashiScript fallback added to the en/ru/fr/es Gemara stack; U+200E (LRM) by
+Frank Ruhl Latin face in both Gemara and commentary; Hebrew accents (U+0591-05A8, Bava Kamma 11a, 15a)
+are covered by `NotoRashiHebrew-hebrew` through the RashiScript fallback; U+200E (LRM) by
 `NotoRashiHebrew-hebrew`.
 
 ### Combining marks (translation stacks only)
 
 Blink draws a combining mark with the face that draws its base letter, and only if that face's `unicode-range` also
 admits the mark. The shared Cyrillic faces (`NotoSans-cyrillic`, `NotoSerif-cyrillic`) admit only U+0400-052F, so
-`Тна́` (ru Berachot 50a, Rashi) fell back to a system font even though those files contain U+0301. Two translation-only
-`@font-face` names reuse the same two files with `unicode-range: U+0301, U+0400-04FF, U+0500-052F`:
-`VilnaCyrRashi` (NotoSans-cyrillic) and `VilnaCyrFrank` (NotoSerif-cyrillic). They are placed before the shared faces in
-the en/ru/fr/es stacks. Hebrew stacks do not reference them. No new file; glyphs are identical to the shared Cyrillic faces.
-
-Verified in Chromium (`CSS.getPlatformFontsForNode`): `Тна́ ха` in the commentary stack is drawn only by Noto Sans and
-Noto Rashi Hebrew (custom faces, no system font).
+`Тна́` (ru Berachot 50a, Rashi) could fall back to a system font even though those files contain U+0301.
+The translation-only `VilnaCyrFrank` face reuses Noto Serif Cyrillic with
+`unicode-range: U+0301, U+0400-04FF, U+0500-052F` for both Gemara and commentary. The default Hebrew
+stacks retain their original Cyrillic subset rules.
 
 Still unresolved: combining marks on a Cyrillic base that no bundled face contains (the Cyrillic subsets hold only U+0301).
 Checked over all tractates for en/ru/fr/es, 8 of 14 (base, mark) pairs fail in the gemara or commentary stack:
