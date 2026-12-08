@@ -130,7 +130,7 @@ function bindMobileNavigation({ overlay, handle, nav, dismiss, mobileReader, set
     if (!mobileReader.matches || !event.isPrimary || event.button !== 0) return;
     movedAcrossToolbar = false;
     swipe = undefined;
-    if (event.target.closest('.settings-panel, .lang-menu')) return;
+    if (event.target.closest('.settings-panel, .lang-menu, #mobile-daf-panel')) return;
     swipe = { id: event.pointerId, origin: pointerPosition(event) };
     if (dismiss.contains(event.target)) dismiss.setPointerCapture(event.pointerId);
   });
@@ -171,4 +171,79 @@ function bindMobileNavigation({ overlay, handle, nav, dismiss, mobileReader, set
   });
 
   return sync;
+}
+
+function bindMobileDafPicker({ tractates, current, openDaf, closeSettings }) {
+  const panel = document.getElementById('mobile-daf-panel');
+  const title = document.getElementById('btn-mobile-daf');
+  const search = document.getElementById('btn-mobile-search');
+  const form = document.getElementById('mobile-daf-search');
+  const query = document.getElementById('mobile-daf-query');
+  const error = document.getElementById('mobile-daf-search-error');
+  const picker = document.getElementById('tractate-select');
+  const normalize = text => text.normalize('NFKC').toLowerCase()
+    .replace(/[׳״'"‘’“”]/g, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+  const names = tractates.flatMap(tractate => [tractate.name_he, tractate.name_en, tractate.sefaria_name]
+    .filter(Boolean).map(name => ({ name: normalize(name), tractate })))
+    .sort((a, b) => b.name.length - a.name.length);
+  const letters = 'אבגדהוזחטיכלמנסעפצקרשת';
+  const values = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 300, 400];
+  let opener;
+
+  function close(restoreFocus = false) {
+    panel.hidden = true;
+    for (const button of [title, search]) button.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) opener?.focus({ preventScroll: true });
+    opener = undefined;
+  }
+
+  function toggle(button, focus) {
+    if (opener === button && !panel.hidden) {
+      close();
+      return;
+    }
+    closeSettings();
+    opener = button;
+    panel.hidden = false;
+    error.textContent = '';
+    for (const control of [title, search]) control.setAttribute('aria-expanded', String(control === button));
+    focus.focus({ preventScroll: true });
+  }
+
+  title.addEventListener('click', () => toggle(title, picker));
+  search.addEventListener('click', () => toggle(search, query));
+  document.addEventListener('click', event => {
+    if (!panel.hidden && !event.target.closest('#mobile-daf-panel, #btn-mobile-daf, #btn-mobile-search')) close();
+  });
+  panel.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    event.stopPropagation();
+    close(true);
+  });
+  query.addEventListener('input', () => { error.textContent = ''; });
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const text = normalize(query.value);
+    if (!text) return;
+    const named = names.find(({ name }) => text === name || text.startsWith(name + ' '));
+    const tractate = named?.tractate || tractates.find(entry => entry.name_en === current());
+    const suffix = (named ? text.slice(named.name.length) : text).trim().replace(/^דף\s+/, '');
+    const match = suffix.match(/^(\d+|[א-ת]{1,3})(?:\s*(?:ע\s*)?([abאב]))?$/);
+    const number = match?.[1];
+    const page = number && /^\d+$/.test(number) ? Number(number)
+      : number ? [...number].reduce((sum, letter) => sum + values[letters.indexOf(letter)], 0)
+        : tractate?.first_page || 2;
+    const side = ['b', 'ב'].includes(match?.[2]) ? 'b' : 'a';
+    if (!tractate || (!match && (suffix || !named)) || !(page >= (tractate.first_page || 2) &&
+        (page < tractate.last_page || page === tractate.last_page && (side === 'a' || tractate.ends_on_b)))) {
+      error.textContent = 'לא נמצא דף מתאים. נסו שם מסכת ומספר דף.';
+      return;
+    }
+    query.value = '';
+    close();
+    openDaf(tractate.name_en, page, side);
+  });
+
+  return close;
 }
