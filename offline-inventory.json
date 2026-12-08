@@ -1,5 +1,5 @@
 {
-  "revision": "5252aa7746627bfbfff9c31f",
+  "revision": "c6118d1983228adcac8a2765",
   "shell": [
     "LICENSE.md",
     "assets/app-icon-192.png",
@@ -2164,7 +2164,7 @@
       "revision": "03896aaf371691b4e836ae32"
     },
     "Bechorot": {
-      "bytes": 11085912,
+      "bytes": 19461175,
       "dirs": {
         "data/offline/Bechorot": [
           "10a.json",
@@ -2409,7 +2409,7 @@
           "9b.json"
         ]
       },
-      "revision": "b26f6adf3f98a5308501a6f5"
+      "revision": "173ed57f28e00225fd436688"
     },
     "Beitzah": {
       "bytes": 14835619,
@@ -3700,7 +3700,7 @@
       "revision": "ec5a55d7a6a79116c04b4ef6"
     },
     "Chullin": {
-      "bytes": 28300738,
+      "bytes": 48221875,
       "dirs": {
         "data/offline/Chullin": [
           "100a.json",
@@ -4269,7 +4269,7 @@
           "9b.json"
         ]
       },
-      "revision": "773784cc10772d56d2e948a7"
+      "revision": "7ed0f1ec3fa60d1f6a05d023"
     },
     "Eiruvin": {
       "bytes": 35319592,
@@ -5240,7 +5240,7 @@
       "revision": "3a37133b2f754183f71048ae"
     },
     "Ketubot": {
-      "bytes": 24907600,
+      "bytes": 40097569,
       "dirs": {
         "data/offline/Ketubot": [
           "100a.json",
@@ -5691,7 +5691,7 @@
           "9b.json"
         ]
       },
-      "revision": "a7521ce83b181c1be3f10858"
+      "revision": "60a10a820402547c7c2c65e7"
     },
     "Kiddushin": {
       "bytes": 28792046,
@@ -7187,7 +7187,7 @@
       "revision": "fdbddce0af5a52dbf84eb451"
     },
     "Nedarim": {
-      "bytes": 12981157,
+      "bytes": 20785240,
       "dirs": {
         "data/offline/Nedarim": [
           "10a.json",
@@ -7554,7 +7554,7 @@
           "9b.json"
         ]
       },
-      "revision": "0cdf9c9c5196665b89fc6485"
+      "revision": "2f959a7d72bc24174b620ae1"
     },
     "Niddah": {
       "bytes": 24855048,
@@ -8487,7 +8487,7 @@
       "revision": "45dcea6ebfb016c539873085"
     },
     "Sanhedrin": {
-      "bytes": 28006273,
+      "bytes": 45139768,
       "dirs": {
         "data/offline/Sanhedrin": [
           "100a.json",
@@ -8942,7 +8942,7 @@
           "9b.json"
         ]
       },
-      "revision": "b0903a07c657e2b625c9c529"
+      "revision": "bb506e8ad5ff27d9c6abab1f"
     },
     "Shabbat": {
       "bytes": 51516442,
@@ -9629,7 +9629,7 @@
       "revision": "e0094b7b26ac6264db879c1c"
     },
     "Shevuot": {
-      "bytes": 10780418,
+      "bytes": 19061543,
       "dirs": {
         "data/offline/Shevuot": [
           "10a.json",
@@ -9828,7 +9828,7 @@
           "9b.json"
         ]
       },
-      "revision": "15a719438b5feeca49b6635c"
+      "revision": "cc1d9afc7e28e0d923d9be8e"
     },
     "Sotah": {
       "bytes": 17769419,
