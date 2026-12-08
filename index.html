@@ -29,6 +29,7 @@
     }
   </script>
   <link rel="stylesheet" href="css/daf.css">
+  <link rel="stylesheet" href="css/mobile-reader-sheet.css">
   <link rel="stylesheet" href="css/context-sidebar.css">
   <link rel="stylesheet" href="css/chavruta.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📜</text></svg>">
@@ -43,6 +44,7 @@
   <nav id="daf-navigation" class="nav-bar" aria-label="ניווט בדף">
     <span class="page-indicator" id="page-indicator">תלמוד בבלי</span>
 
+    <div id="navigation-pickers">
     <label for="tractate-select">מסכת:</label>
     <select id="tractate-select" aria-label="מסכת">
       <option value="">— בחר מסכת —</option>
@@ -52,6 +54,7 @@
     <select id="page-select" aria-label="דף">
       <option value="">— בחר דף —</option>
     </select>
+    </div>
 
     <div class="nav-buttons">
       <button id="btn-prev" disabled title="דף קודם" aria-label="דף קודם">◄<span> הקודם</span></button>
@@ -60,8 +63,17 @@
 
     <div class="settings-wrap">
       <button id="btn-settings" title="הגדרות תצוגה" aria-label="הגדרות תצוגה" aria-controls="settings-panel" aria-expanded="false">…</button>
+      <div id="settings-backdrop" class="settings-backdrop" hidden></div>
       <div id="settings-panel" class="settings-panel" hidden>
+        <div class="reader-sheet-header">
+          <div class="reader-sheet-handle" aria-hidden="true"></div>
+          <button type="button" id="btn-reader-sheet-back" aria-label="חזרה להגדרות" hidden>›</button>
+          <h2 id="reader-sheet-title">פריסה ומפרשים</h2>
+          <button type="button" id="btn-reader-sheet-close" aria-label="סגירת הגדרות">×</button>
+        </div>
+        <div class="reader-sheet-content">
         <div class="mobile-settings">
+          <h3>תצוגת הדף</h3>
           <div id="mobile-view-controls"></div>
           <button id="btn-install-app" type="button" aria-controls="install-app-help" aria-expanded="false">התקנת האפליקציה</button>
           <div id="install-app-help" hidden></div>
@@ -81,6 +93,7 @@
           </details>
         </div>
         <div id="settings-options"></div>
+        </div>
       </div>
     </div>
 
@@ -91,6 +104,7 @@
         <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
         <rect x="6" y="14" width="12" height="8"/>
       </svg>
+      <span class="mobile-action-label">הדפסה</span>
     </button>
 
     <span class="zoom-ctl" dir="ltr">
@@ -99,7 +113,7 @@
       <button id="btn-zoom-in" type="button" title="הגדלה (Ctrl + גלגלת)" aria-label="הגדלה">+</button>
     </span>
 
-    <button id="btn-reset" title="איפוס: מחיקת כל ההגדרות, הגופנים, הבחירות והעוגיות וחזרה לברירת המחדל">↺</button>
+    <button id="btn-reset" title="איפוס: מחיקת כל ההגדרות, הגופנים, הבחירות והעוגיות וחזרה לברירת המחדל">↺<span class="mobile-action-label"> איפוס נתוני האתר</span></button>
     </div>
 
     <div class="lang-wrap">
@@ -115,15 +129,53 @@
       </button>
       <div id="lang-menu" class="lang-menu" role="listbox" aria-label="שפת הטקסט" hidden></div>
     </div>
-    <label id="mobile-sheet-navigation" hidden>
-      גיליון
-      <select id="mobile-sheet-select"></select>
-    </label>
-    <button type="button" id="btn-close-mobile-nav" aria-label="סגירת סרגל ניווט" title="סגירת סרגל ניווט">
-      <svg viewBox="0 0 24 16" width="24" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="m8 7 4-4 4 4M3 13h18"/>
+    <button type="button" class="mobile-header-control" id="btn-mobile-font" aria-label="גופן וגדלים" aria-controls="settings-panel">Aa</button>
+    <button type="button" class="mobile-header-control" id="btn-mobile-daf" aria-controls="mobile-daf-panel" aria-expanded="false" dir="rtl">
+      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m5 8 5 5 5-5"/>
+      </svg>
+      <span id="mobile-daf-title">
+        <span id="mobile-daf-name">תלמוד בבלי</span>
+        <span id="mobile-daf-amud"></span>
+      </span>
+    </button>
+    <button type="button" class="mobile-header-control" id="btn-mobile-search" aria-label="חיפוש דף" aria-controls="mobile-daf-panel" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.25 15.25 5.25 5.25"/>
       </svg>
     </button>
+    <section id="mobile-daf-panel" role="dialog" aria-label="מעבר לדף" hidden dir="rtl">
+      <div id="mobile-daf-fields"></div>
+      <label id="mobile-sheet-navigation" hidden>
+        גיליון
+        <select id="mobile-sheet-select"></select>
+      </label>
+      <form id="mobile-daf-search">
+        <label for="mobile-daf-query">חיפוש לפי מסכת ודף</label>
+        <input type="search" id="mobile-daf-query" enterkeyhint="go" autocomplete="off" placeholder="לדוגמה: ברכות ב ע״ב">
+        <button type="submit">מעבר</button>
+        <p id="mobile-daf-search-error" role="status"></p>
+      </form>
+    </section>
+    <div id="mobile-reader-tools" dir="ltr">
+      <button type="button" id="btn-mobile-layers" aria-label="פריסה ומפרשים" aria-controls="settings-panel">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m12 3 9 6-9 6-9-6 9-6Zm-9 12 9 6 9-6"/>
+        </svg>
+      </button>
+      <div id="mobile-page-pill" role="group" aria-label="ניווט בעמודים">
+        <button type="button" id="btn-close-mobile-nav" aria-label="סגירת סרגל ניווט" title="סגירת סרגל ניווט">
+          <svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 12 5-5 5 5"/>
+          </svg>
+        </button>
+      </div>
+      <button type="button" id="btn-mobile-reading" aria-label="הגדרות קריאה" aria-controls="settings-panel">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 7h10m4 0h4M3 17h4m4 0h10"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>
+        </svg>
+      </button>
+    </div>
   </nav>
   </div>
 
@@ -168,6 +220,7 @@
   <script src="js/chavruta/chavruta.js"></script>
   <script src="vilna-daf.js"></script>
   <script src="js/mobile-navigation.js"></script>
+  <script src="js/mobile-reader-sheet.js"></script>
   <script src="js/offline.js"></script>
   <script src="js/offline-controls.js"></script>
   <script>
@@ -230,6 +283,13 @@
       const settingsBtn = document.getElementById('btn-settings');
       const panel = document.getElementById('settings-panel');
       const settingsOptions = document.getElementById('settings-options');
+      const readerSheet = bindMobileReaderSheet({
+        panel,
+        close: () => setSettingsOpen(false),
+        sectionChanged: section => {
+          if (section === 'reading') offlineControls.refresh(currentTractate);
+        },
+      });
       const GROUP_TITLES = { rishonim: 'ראשונים', acharonim: 'אחרונים', modern: 'בני ימינו' };
 
       const SRC_TAG = { print: 'מהדפוס', sefaria: 'מספריא', missing: 'אין טקסט לדף זה' };
@@ -295,26 +355,36 @@
             }).join('')}</div>`
           : '';
         const pct = Math.round((s.fontScale || 1) * 100);
-        settingsOptions.innerHTML = langSection + commSection +
-          (isHe ? `<h3>נוסח הגמרא</h3>${editionRadios}` : '') +
-          `<h3>עמודות הפירוש</h3>
+        const group = (section, body) => `<section class="reader-settings-group" data-reader-section="${section}">${body}</section>`;
+        settingsOptions.innerHTML = group('language', langSection) + group('commentary', commSection) +
+          (isHe ? group('reading', `<h3>נוסח הגמרא</h3>${editionRadios}`) : '') +
+          group('commentary', `<h3><span class="reader-desktop-label">עמודות הפירוש</span><span class="reader-mobile-label">בחירת מפרשים</span></h3>
            <div class="set-row">
-             <div><h4>פנימית (צד הכריכה)</h4><select id="set-inner">${wrapOptions(s.inner)}</select>${srcTag(sel.wrap.inner.source)}</div>
-             <div><h4>חיצונית</h4><select id="set-outer">${wrapOptions(s.outer)}</select>${srcTag(sel.wrap.outer.source)}</div>
-           </div>` +
-          (isHe ? `<h3>שפת המפרשים</h3>
+             <div class="reader-comment-choice"><h4 class="reader-desktop-label">פנימית (צד הכריכה)</h4><label class="reader-mobile-label" for="set-inner"><strong>פנימי</strong> <span>(לצד הגמרא)</span></label><select id="set-inner" aria-label="מפרש פנימי">${wrapOptions(s.inner)}</select>${srcTag(sel.wrap.inner.source)}<span class="reader-comment-cue" aria-hidden="true"></span></div>
+             <div class="reader-comment-choice"><h4 class="reader-desktop-label">חיצונית</h4><label class="reader-mobile-label" for="set-outer"><strong>חיצוני</strong> <span>(בשוליים)</span></label><select id="set-outer" aria-label="מפרש חיצוני">${wrapOptions(s.outer)}</select>${srcTag(sel.wrap.outer.source)}<span class="reader-comment-cue is-outer" aria-hidden="true"></span></div>
+           </div>
+           <button type="button" class="reader-sheet-link reader-extra-link" data-open-reader-section="extras">
+             <span class="reader-comment-cue is-extra" aria-hidden="true"></span><strong>מפרשים נוספים</strong><span aria-hidden="true">‹</span>
+           </button>`) +
+          (isHe ? group('language', `<h3>שפת המפרשים</h3>
            <label><input type="radio" name="set-lang" value="he" ${s.lang !== 'en' ? 'checked' : ''}> עברית</label>
-           <label><input type="radio" name="set-lang" value="en" ${s.lang === 'en' ? 'checked' : ''}> English</label>` : '') +
-          (isHe ? printedSection : '') +
-          `<h3>גופן וגודל</h3>
+           <label><input type="radio" name="set-lang" value="en" ${s.lang === 'en' ? 'checked' : ''}> English</label>`) : '') +
+          (isHe && printedSection ? group('extras', printedSection) : '') +
+          group('fonts', `<h3>גופן וגודל</h3>
            <h4>גופן המפרשים</h4>${fontRadios('set-commfont', s.commFont, 'rashi', sel.fonts.comm)}
            <h4>גופן הגמרא</h4>${fontRadios('set-gemfont', s.gemaraFont, 'frank', sel.fonts.gemara)}
            <h4>גודל הגופן</h4>
            <label><input type="range" id="set-fontscale" min="0.7" max="1.5" step="0.05" value="${s.fontScale || 1}">
-             <span id="set-fontscale-val">${pct}%</span></label>` +
-          `<h3>מפרשים נוספים</h3>${groups}` +
-          `<div class="hint">מקור שאינו קיים לדף הנוכחי יושמט מהתצוגה.</div>` +
-          `<button class="set-reset" id="set-reset">איפוס לברירת המחדל</button>`;
+             <span id="set-fontscale-val">${pct}%</span></label>`) +
+          group('extras', `<h3>מפרשים נוספים</h3>${groups}
+          <div class="hint">מקור שאינו קיים לדף הנוכחי יושמט מהתצוגה.</div>`) +
+          group('reading', `<button class="set-reset" id="set-reset">איפוס לברירת המחדל</button>`) +
+          `<section class="reader-sheet-links">
+             <h3>הגדרות נוספות</h3>
+             <button type="button" class="reader-sheet-link" data-open-reader-section="fonts"><span aria-hidden="true">Aa</span><strong>גופן וגדלים</strong><span aria-hidden="true">‹</span></button>
+             <button type="button" class="reader-sheet-link" data-open-reader-section="language"><span aria-hidden="true">◎</span><strong>שפה</strong><span aria-hidden="true">‹</span></button>
+             <button type="button" class="reader-sheet-link" data-open-reader-section="reading"><span aria-hidden="true">☷</span><strong>הגדרות קריאה</strong><span aria-hidden="true">‹</span></button>
+           </section>`;
       }
 
       function fontPatch(name) {
@@ -383,17 +453,14 @@
           updateLangLabel();
         }
       });
-      function setSettingsOpen(open) {
-        if (open) {
-          buildPanel();
-          if (mobileReader.matches) offlineControls.refresh(currentTractate);
-        }
-        panel.hidden = !open;
+      function setSettingsOpen(open, section = 'settings', trigger = document.activeElement) {
+        if (open) buildPanel();
+        readerSheet.setOpen(open, mobileReader.matches, section, trigger);
         settingsBtn.setAttribute('aria-expanded', String(open));
       }
-      settingsBtn.addEventListener('click', () => setSettingsOpen(panel.hidden));
+      settingsBtn.addEventListener('click', () => setSettingsOpen(panel.hidden, 'settings', settingsBtn));
       document.addEventListener('click', e => {
-        if (!panel.hidden && !e.target.closest('.settings-wrap')) setSettingsOpen(false);
+        if (!mobileReader.matches && !panel.hidden && !e.target.closest('.settings-wrap')) setSettingsOpen(false);
       });
 
       // ── Quick language selector (nav, left corner) ─────────
@@ -456,6 +523,24 @@
       const navHandle = document.getElementById('btn-mobile-nav');
       const nav = document.getElementById('daf-navigation');
       const navClose = document.getElementById('btn-close-mobile-nav');
+      const desktopPickers = document.getElementById('navigation-pickers');
+      const mobilePickers = document.getElementById('mobile-daf-fields');
+      const desktopTurns = nav.querySelector('.nav-buttons');
+      const mobileTurns = document.getElementById('mobile-page-pill');
+      const turnBack = document.getElementById('btn-prev');
+      const turnForward = document.getElementById('btn-next');
+      const closeDafPicker = bindMobileDafPicker({
+        tractates, current: () => currentTractate, openDaf: go,
+        closeSettings: () => setSettingsOpen(false),
+      });
+      for (const [button, section] of [
+        ['btn-mobile-font', 'fonts'], ['btn-mobile-layers', 'commentary'], ['btn-mobile-reading', 'reading'],
+      ]) {
+        document.getElementById(button).addEventListener('click', event => {
+          closeDafPicker();
+          setSettingsOpen(true, section, event.currentTarget);
+        });
+      }
       const desktopControls = document.getElementById('desktop-view-controls');
       const mobileControls = document.getElementById('mobile-view-controls');
       const desktopCredits = document.getElementById('desktop-credits');
@@ -474,6 +559,7 @@
         if (moveFocus) navClose.focus({ preventScroll: true });
         if (!open) {
           if (restoreFocus) navHandle.focus({ preventScroll: true });
+          closeDafPicker();
           setSettingsOpen(false);
           setLangMenu(false);
         }
@@ -483,6 +569,15 @@
         const from = mobile ? desktopControls : mobileControls;
         const to = mobile ? mobileControls : desktopControls;
         to.append(...from.children);
+        const pickerFrom = mobile ? desktopPickers : mobilePickers;
+        const pickerTo = mobile ? mobilePickers : desktopPickers;
+        pickerTo.append(...pickerFrom.children);
+        if (mobile) {
+          mobileTurns.insertBefore(turnBack, navClose);
+          mobileTurns.append(turnForward);
+        } else {
+          desktopTurns.append(turnBack, turnForward);
+        }
         (mobile ? mobileCredits : desktopCredits).append(credit);
         setMobileNav(false);
       }
@@ -803,9 +898,11 @@
       // ── Populate navigation ────────────────────────────────
       const tractateSel = document.getElementById('tractate-select');
       const pageSel = document.getElementById('page-select');
-      const prevBtn = document.getElementById('btn-prev');
-      const nextBtn = document.getElementById('btn-next');
+      const prevBtn = turnBack;
+      const nextBtn = turnForward;
       const indicator = document.getElementById('page-indicator');
+      const mobileDafName = document.getElementById('mobile-daf-name');
+      const mobileDafAmud = document.getElementById('mobile-daf-amud');
 
       let currentTractate = null, currentInfo = null;
       let currentPage = 2, currentSide = 'a';
@@ -851,7 +948,11 @@
           const model = await renderer.load(tractate, page, side);
           if (currentTractate !== tractate || currentPage !== page || currentSide !== side) return;
           if (mobileReader.matches && !compareMode) offlineControls.remember(tractate, page, side);
-          indicator.textContent = `${model.tractateHe || tractate} ${VilnaDaf.heb(page)} ${side === 'a' ? 'ע״א' : 'ע״ב'}`;
+          const title = model.tractateHe || tractate;
+          const amud = `${VilnaDaf.heb(page)} ${side === 'a' ? 'ע״א' : 'ע״ב'}`;
+          indicator.textContent = `${title} ${amud}`;
+          mobileDafName.textContent = title;
+          mobileDafAmud.textContent = amud;
           // Update URL without reload
           const url = new URL(location);
           url.searchParams.set('tractate', tractate);
@@ -888,7 +989,8 @@
 
       // Keyboard: left=next, right=prev
       document.addEventListener('keydown', e => {
-        if (!langMenu.hidden) return; // the language menu owns the keyboard while open
+        if (!langMenu.hidden || (mobileReader.matches &&
+          (!panel.hidden || !document.getElementById('mobile-daf-panel').hidden))) return;
         if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
         if (e.key === 'ArrowLeft') { e.preventDefault(); nextBtn.click(); }
         else if (e.key === 'ArrowRight') { e.preventDefault(); prevBtn.click(); }

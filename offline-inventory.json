@@ -1,5 +1,5 @@
 {
-  "revision": "f5befbb027ce9552f2e579de",
+  "revision": "5252aa7746627bfbfff9c31f",
   "shell": [
     "LICENSE.md",
     "assets/app-icon-192.png",
@@ -9,6 +9,7 @@
     "css/chavruta.css",
     "css/context-sidebar.css",
     "css/daf.css",
+    "css/mobile-reader-sheet.css",
     "data/offline/chapter-names.json",
     "data/vilna-layout/index.json",
     "data/vilna-layout/vilna-ref1/profile.json",
@@ -33,6 +34,7 @@
     "js/context-sidebar.js",
     "js/install-app.js",
     "js/mobile-navigation.js",
+    "js/mobile-reader-sheet.js",
     "js/offline-controls.js",
     "js/offline.js",
     "manifest.webmanifest",
