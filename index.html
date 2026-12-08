@@ -42,8 +42,13 @@
   <div id="daf-navigation-overlay">
   <button type="button" id="btn-mobile-nav" class="mobile-nav-handle" aria-label="סרגל ניווט" aria-controls="daf-navigation" aria-expanded="false"></button>
   <nav id="daf-navigation" class="nav-bar" aria-label="ניווט בדף">
-    <span class="page-indicator" id="page-indicator">תלמוד בבלי</span>
+    <div class="desktop-reader-brand">
+      <img src="assets/app-icon-192.png" alt="" width="36" height="36">
+      <span><strong>צורת הדף</strong><small>תלמוד בבלי</small></span>
+    </div>
+    <span class="page-indicator" id="page-indicator" aria-live="polite">תלמוד בבלי</span>
 
+    <div class="desktop-location-controls">
     <div id="navigation-pickers">
     <label for="tractate-select">מסכת:</label>
     <select id="tractate-select" aria-label="מסכת">
@@ -60,9 +65,17 @@
       <button id="btn-prev" disabled title="דף קודם" aria-label="דף קודם">◄<span> הקודם</span></button>
       <button id="btn-next" disabled title="דף הבא" aria-label="דף הבא"><span>הבא </span>►</button>
     </div>
+    </div>
 
+    <div class="desktop-masthead-tools">
     <div class="settings-wrap">
-      <button id="btn-settings" title="הגדרות תצוגה" aria-label="הגדרות תצוגה" aria-controls="settings-panel" aria-expanded="false">…</button>
+      <button id="btn-settings" title="הגדרות תצוגה" aria-label="הגדרות תצוגה" aria-controls="settings-panel" aria-expanded="false">
+        <span class="mobile-settings-glyph" aria-hidden="true">…</span>
+        <svg class="desktop-settings-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 7h10m4 0h4M3 17h4m4 0h10"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>
+        </svg>
+        <span class="desktop-settings-label">הגדרות</span>
+      </button>
       <div id="settings-backdrop" class="settings-backdrop" hidden></div>
       <div id="settings-panel" class="settings-panel" hidden>
         <div class="reader-sheet-header">
@@ -128,6 +141,7 @@
         <svg class="caret" viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div id="lang-menu" class="lang-menu" role="listbox" aria-label="שפת הטקסט" hidden></div>
+    </div>
     </div>
     <button type="button" class="mobile-header-control" id="btn-mobile-font" aria-label="גופן וגדלים" aria-controls="settings-panel">Aa</button>
     <button type="button" class="mobile-header-control" id="btn-mobile-daf" aria-controls="mobile-daf-panel" aria-expanded="false" dir="rtl">
@@ -1006,6 +1020,8 @@
       } else if (mobileReader.matches && !compareMode) {
         const saved = await offlineControls.savedStart();
         await go(saved?.tractate || 'Berachot', saved?.page || 2, saved?.side || 'a');
+      } else if (!compareMode) {
+        await go('Berachot', 2, 'a');
       } else {
         populatePages(tractates.find(t => t.name_en === 'Berachot'));
       }
