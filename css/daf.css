@@ -53,24 +53,15 @@
   font-weight: 100 900; font-style: normal; font-display: block;
 }
 
-/* ── Translation faces: Korean (ko) and Yiddish (yi) ───────
-   Subsets and code points: fonts/SUBSETS.md.
-   Used only by the ko and yi translation stacks; Hebrew stacks do not reference these families. */
+/* ── Translation font subsets (see fonts/SUBSETS.md) ─────── */
 @font-face {
   font-family: 'VilnaKR';
   src: url('../fonts/NotoSerifKR-hangul.woff2') format('woff2');
   font-weight: 200 900; font-style: normal; font-display: block;
   unicode-range: U+0020-0022, U+0027-002A, U+002C-003C, U+003E-003F, U+0041, U+0045, U+0049, U+004C-004D, U+0052-0054, U+0059, U+005B, U+005D, U+0061-0065, U+0067-0069, U+006B-0070, U+0072-0076, U+0079-007A, U+007E, U+00AB, U+00B7, U+00BB, U+2013-2014, U+2018-201A, U+201C-201E, U+2026, U+2039-203A, U+3008-3009, U+300B-3011, U+3131, U+314E, U+4E3B, U+4FD7, U+5546, U+5668, U+5927, U+5E74, U+6708, U+6C34, U+7121, U+73ED, U+796D, U+7AE0, U+80C3, U+816B, U+81FA, U+8671, U+8A69, U+968A, U+99AC, U+AC00-D7A3;
 }
-/* Translation-only Cyrillic faces: the same two files as RashiScript/FrankRuhl Cyrillic, with U+0301 in the
-   range. A combining mark is drawn from the face that draws its base letter, and the shared Cyrillic faces
-   exclude U+0301, so 'Тна́' fell back to a system font. Hebrew stacks do not reference these families. */
-@font-face {
-  font-family: 'VilnaCyrRashi';
-  src: url('../fonts/NotoSans-cyrillic.woff2') format('woff2');
-  font-weight: 100 900; font-style: normal; font-display: block;
-  unicode-range: U+0301, U+0400-04FF, U+0500-052F;
-}
+/* Include stress marks in the translation Cyrillic face so they shape
+   with their base letters. The Hebrew defaults keep their existing faces. */
 @font-face {
   font-family: 'VilnaCyrFrank';
   src: url('../fonts/NotoSerif-cyrillic.woff2') format('woff2');
@@ -82,27 +73,6 @@
   src: url('../fonts/NotoSerif-extra.woff2') format('woff2');
   font-weight: 100 900; font-style: normal; font-display: block;
   unicode-range: U+00AD, U+0101, U+011B, U+0124-0125, U+014C-014D, U+015B, U+0161, U+0259, U+02BB-02BC, U+02BF, U+0301, U+0306, U+0323, U+0331, U+03A7, U+0463, U+0493, U+049B, U+04AF, U+04B2-04B3, U+04BA-04BB, U+04D9, U+04E3, U+1E24-1E25, U+1E35, U+1E92-1E93, U+2011, U+201F, U+2021, U+2116, U+2153;
-}
-
-/* ── Translation commentary faces (look and feel round) ─────
-   VilnaLatinComm: Alegreya (SIL OFL, fonts/OFL-Alegreya.txt), a calligraphic serif that plays the part of the
-   Rashi script for English, French and Spanish commentary. size-adjust 117.8% gives it the average advance
-   (0.4698 em) and x-height of the face it replaces (Noto Rashi Hebrew Latin), so existing layout layers keep
-   their line breaks. VilnaYiRashi: the Hebrew Rashi-script face for the Yiddish commentary, size-adjust 95.9%
-   to the advance of the square face the Yiddish layers were measured with (0.3594 vs 0.3748 em). */
-@font-face {
-  font-family: 'VilnaLatinComm';
-  src: url('../fonts/Alegreya-latin.woff2') format('woff2');
-  font-weight: 400 900; font-style: normal; font-display: block;
-  size-adjust: 117.8%;
-  unicode-range: U+0020-007E, U+00A0-024F, U+0259, U+02BB-02BC, U+02BF, U+0300-0331, U+1E00-1EFF, U+2010-2027, U+2030-203A, U+2116, U+2153;
-}
-@font-face {
-  font-family: 'VilnaYiRashi';
-  src: url('../fonts/NotoRashiHebrew-hebrew.woff2') format('woff2');
-  font-weight: 100 900; font-style: normal; font-display: block;
-  size-adjust: 95.9%;
-  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
 }
 
 /* ── Custom properties ──────────────────────────────────── */
@@ -119,42 +89,18 @@
   --font-rashi: 'RashiScript', 'Noto Rashi Hebrew', serif;
 }
 
-/* Translated pages add system fallbacks for scripts the committed subsets do
-   not cover — Yiddish ligatures (װ ױ ײ), Korean Hangul, and symbols such as
-   △/☒ that only a system CJK font may have. The Hebrew page (data-text-lang
-   "he", or no attribute on a strict sheet) deliberately keeps the plain stacks
-   above, so its rendering stays pixel-identical to the pre-translation app. */
-.page-sheet[data-text-lang="en"],
-.page-sheet[data-text-lang="ru"],
-.page-sheet[data-text-lang="fr"],
-.page-sheet[data-text-lang="es"] {
-  --font-gemara: 'VilnaExtra', 'VilnaCyrFrank', 'FrankRuhl', 'RashiScript', 'Frank Ruhl Libre', 'Noto Sans Hebrew', 'Noto Sans KR', 'Malgun Gothic', serif;
-  --font-rashi: 'VilnaExtra', 'VilnaCyrRashi', 'RashiScript', 'FrankRuhl', 'Noto Rashi Hebrew', 'Noto Sans Hebrew', 'Noto Sans KR', 'Malgun Gothic', serif;
+/* Keep adaptive translation stacks aligned with TSHEET.FAMILY in vilna-daf.js.
+   Both streams use the same face. The narrow VilnaExtra subset fills missing
+   characters and RashiScript supplies Hebrew marks outside FrankRuhl's subset. */
+.page-sheet:where([data-text-lang]:not([data-text-lang="he"])) {
+  --font-gemara: 'VilnaExtra', 'VilnaCyrFrank', 'FrankRuhl', 'RashiScript', 'Frank Ruhl Libre', serif;
+  --font-rashi: var(--font-gemara);
 }
-.page-sheet[data-text-lang="yi"],
 .page-sheet[data-text-lang="ko"] {
-  --font-gemara: 'FrankRuhl', 'Frank Ruhl Libre', 'Noto Sans Hebrew', 'Noto Sans KR', 'Malgun Gothic', serif;
-  --font-rashi: 'RashiScript', 'Noto Rashi Hebrew', 'Noto Sans Hebrew', 'Noto Sans KR', 'Malgun Gothic', serif;
-}
-
-/* Translated pages put VilnaExtra first, so its narrow unicode-range (the code points that no
-   other bundled face covers, fonts/SUBSETS.md) wins only where a translation would otherwise fail.
-   Latin/Cyrillic that already rendered keeps its face. Hebrew pages do not reference it.
-   English, Russian, French and Spanish: the Gemara falls back to RashiScript (Hebrew accents),
-   the commentary falls back to FrankRuhl (Latin marks such as ¬ ¼ ½ ¾ that RashiScript lacks). */
-.page-sheet[data-text-lang="ko"] {
-  --font-gemara: 'VilnaKR', 'VilnaExtra', 'FrankRuhl', 'Frank Ruhl Libre', 'Noto Sans KR', 'Malgun Gothic', serif;
-  --font-rashi: 'VilnaKR', 'VilnaExtra', 'RashiScript', 'Noto Rashi Hebrew', 'Noto Sans KR', 'Malgun Gothic', serif;
+  --font-gemara: 'VilnaKR', 'VilnaExtra', 'VilnaCyrFrank', 'FrankRuhl', 'RashiScript', 'Noto Sans KR', 'Malgun Gothic', serif;
 }
 .page-sheet[data-text-lang="yi"] {
-  --font-gemara: 'VilnaExtra', 'FrankRuhl', 'Frank Ruhl Libre', 'Noto Sans Hebrew', serif;
-  --font-rashi: 'VilnaExtra', 'VilnaYiRashi', 'RashiScript', 'Noto Rashi Hebrew', 'Noto Sans Hebrew', serif;
-}
-/* English, French, Spanish commentary: Alegreya first; Hebrew lemmas still fall through to the Rashi script. */
-.page-sheet[data-text-lang="en"],
-.page-sheet[data-text-lang="fr"],
-.page-sheet[data-text-lang="es"] {
-  --font-rashi: 'VilnaLatinComm', 'VilnaExtra', 'VilnaCyrRashi', 'RashiScript', 'FrankRuhl', 'Noto Rashi Hebrew', 'Noto Sans Hebrew', 'Noto Sans KR', 'Malgun Gothic', serif;
+  --font-gemara: 'VilnaExtra', 'FrankRuhl', 'RashiScript', 'Frank Ruhl Libre', 'Noto Sans Hebrew', serif;
 }
 
 /* The page sheet carries the global fill scale --s and the user font
@@ -1187,6 +1133,8 @@ html.vilna-compare .catchword { opacity: 1; }
 .page-sheet.tsheet .tsheet-head,
 .page-sheet.tsheet .tsheet-title { position: absolute; margin: 0; white-space: nowrap; line-height: 1; color: #444; }
 .page-sheet.tsheet-ltr .vl, .page-sheet.tsheet-ltr .vl .vr { direction: ltr; text-align: left; }
+.page-sheet.tsheet-ltr .vl:not(.vl-he),
+.page-sheet.tsheet-ltr .vl:not(.vl-he) .vr-abs { transform-origin: left center; }
 .page-sheet.tsheet-ltr .vl.vl-he, .page-sheet.tsheet-ltr .vl.vl-he .vr { direction: rtl; text-align: right; }
 .page-sheet.tsheet .tsheet-block { text-align: center; font-weight: 700; color: #333; }
 .page-sheet.tsheet .marg-tnote[lang="he"] { direction: rtl; text-align: right; }

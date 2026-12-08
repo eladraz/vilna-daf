@@ -87,7 +87,7 @@ Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-gree
 Licensed under the SIL Open Font License 1.1 (`fonts/OFL-NotoSerif.txt`). Bundled as a subset:
 `fonts/NotoSerif-extra.woff2`. https://fonts.google.com/specimen/Noto+Serif
 
-### Alegreya (English, French and Spanish commentary text)
+### Alegreya (bundled Latin subset)
 Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya). Licensed under the
 SIL Open Font License 1.1 (`fonts/OFL-Alegreya.txt`). Bundled as a Latin subset: `fonts/Alegreya-latin.woff2`.
 https://fonts.google.com/specimen/Alegreya

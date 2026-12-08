@@ -564,22 +564,25 @@
    * Faces of a layer/2 page (spec §10.4, §10.6). The builder writes the Hebrew page's face table and the
    * index of each line's face into it; the printed size of a translated line is that table's size × the
    * amud's scale k (build.k, as in layoutTranslationSheet's faceSize × k), and its typeface is the bundled
-   * stack of the language (TSHEET.FAMILY): gemara region → gem stack, every commentary region → comm stack.
+   * stack of the language (TSHEET.FAMILY).
    * Returns [[stack, printedPt], …] in the layer's index order, or null when k or the table is unusable.
    */
-  function translationFaces(lp, layer, lang) {
+  function translationFaces(layer, lang) {
     const k = layer.build && Number(layer.build.k);
     if (!(k > 0) || !Array.isArray(layer.faces)) return null;
-    const fam = TSHEET.FAMILY[lang] || TSHEET.FAMILY.def;
-    const gem = lp.regions.find(r => r && r.id === 'gemara');
-    const gemFace = gem && gem.face != null ? gem.face : 0;
+    const fam = tsFamily(lang);
+    const hasExplicitRoles = layer.build.rule === 'tsplit/2' || layer.faces.length === 2;
     const out = [];
     for (let i = 0; i < layer.faces.length; i++) {
       const f = layer.faces[i];
       if (!Array.isArray(f) || !Number.isFinite(Number(f[1]))) return null;
-      // A face already given as a CSS stack (quoted family) keeps its size; anything else is scaled.
-      if (/^['"]/.test(String(f[0]))) out.push([String(f[0]), Number(f[1])]);
-      else out.push([i === gemFace ? fam.gem : fam.comm, Number(f[1]) * k]);
+      // tsplit/2 stores measured sizes directly. Its first two faces are the translation
+      // roles; later entries are explicit Hebrew fallback and print faces.
+      if (/^['"]/.test(String(f[0]))) {
+        const stack = hasExplicitRoles && i < 2 ? fam : f[0];
+        out.push([String(stack), Number(f[1])]);
+      }
+      else out.push([fam, Number(f[1]) * k]);
     }
     return out;
   }
@@ -648,7 +651,7 @@
     if (layer.schema !== LAYOUT_LAYER2_SCHEMA || layer.lang !== lang || !layer.streams || typeof layer.streams !== 'object') return bad('schema');
     if (!Array.isArray(layer.sheets) || !layer.sheets.length) return bad('schema');
     if (opts && opts.licenseMode === 'pd') return bad('pd');
-    const faces = translationFaces(lp, layer, lang);
+    const faces = translationFaces(layer, lang);
     if (!faces) return bad('faces');
     const pages = [];
     // Margin stack geometry (spec §9.12): the Hebrew page's margin columns and block order, σ-mapped (K4).
@@ -719,21 +722,20 @@
     RHO: [0.75, 1.50],               // K23 Gemara band factor bounds (0.05 grid)
     COMM_W: { def: 0.262, min: 0.15, max: 0.40 }, // K24 canonical commentary column (fractions of the core)
     FAMILY: {                        // bundled faces only (css/daf.css @font-face names)
-      // Stacks of css/daf.css --font-gemara / --font-rashi (fonts worker: NotoSerif-extra covers Ḥ ḥ һ). Builder
-      // measurement and viewer read this one table; keep it in step with the CSS when a face changes.
-      def: { gem: "'VilnaExtra', 'VilnaCyrFrank', 'FrankRuhl', 'RashiScript'", comm: "'VilnaExtra', 'VilnaCyrRashi', 'RashiScript', 'FrankRuhl'" },
-      ko: { gem: "'VilnaKR', 'VilnaExtra', 'FrankRuhl'", comm: "'VilnaKR', 'VilnaExtra', 'RashiScript'" },
-      yi: { gem: "'VilnaExtra', 'FrankRuhl'", comm: "'VilnaExtra', 'VilnaYiRashi', 'RashiScript'" },
-      // en/fr/es commentary: Alegreya (VilnaLatinComm, size-adjusted to the advance of the face it replaced)
-      en: { gem: "'VilnaExtra', 'VilnaCyrFrank', 'FrankRuhl', 'RashiScript'", comm: "'VilnaLatinComm', 'VilnaExtra', 'VilnaCyrRashi', 'RashiScript', 'FrankRuhl'" },
-      fr: { gem: "'VilnaExtra', 'VilnaCyrFrank', 'FrankRuhl', 'RashiScript'", comm: "'VilnaLatinComm', 'VilnaExtra', 'VilnaCyrRashi', 'RashiScript', 'FrankRuhl'" },
-      es: { gem: "'VilnaExtra', 'VilnaCyrFrank', 'FrankRuhl', 'RashiScript'", comm: "'VilnaLatinComm', 'VilnaExtra', 'VilnaCyrRashi', 'RashiScript', 'FrankRuhl'" },
+      def: "'VilnaExtra', 'VilnaCyrFrank', 'FrankRuhl', 'RashiScript'",
+      ko: "'VilnaKR', 'VilnaExtra', 'VilnaCyrFrank', 'FrankRuhl', 'RashiScript'",
+      yi: "'VilnaExtra', 'FrankRuhl', 'RashiScript'",
     },
   };
 
-  function tsFamily(lang, which) {
-    const f = TSHEET.FAMILY[lang] || TSHEET.FAMILY.def;
-    return f[which];
+  function tsFamily(lang) {
+    return TSHEET.FAMILY[lang] || TSHEET.FAMILY.def;
+  }
+
+  // Builders can supply the edition in frame.edition; older builder inputs use the published Vilna weight.
+  function tsGemaraWeight(lang, edition) {
+    if (lang !== 'yi') return 400;
+    return edition ? webFontFor(edition, 'sq-text').wght : 650;
   }
 
   let _tsHost = null;
@@ -757,7 +759,7 @@
   async function tsFontsReady() {
     if (typeof document === 'undefined' || !document.fonts) return false;
     const fams = new Set();
-    for (const f of Object.values(TSHEET.FAMILY)) for (const st of [f.gem, f.comm]) {
+    for (const st of Object.values(TSHEET.FAMILY)) {
       for (const n of st.split(',')) fams.add(n.trim().replace(/^['"]|['"]$/g, ''));
     }
     for (const fam of fams) {
@@ -771,12 +773,13 @@
 
   const _tsAdv = new Map();
   // Advance of `text` in layout pt at face size `size` (measured at the face size, as the units files).
-  function tsAdvance(family, size, text) {
-    const key = family + '|' + size + '|' + text;
+  function tsAdvance(family, size, text, weight = 400) {
+    const key = family + '|' + weight + '|' + size + '|' + text;
     let w = _tsAdv.get(key);
     if (w === undefined) {
       const s = document.createElement('span');
       s.style.fontFamily = family;
+      s.style.fontWeight = String(weight);
       s.style.fontSize = size + 'px';
       // The same shaping as the strict lines (css .policy-strict .vl): no kerning, no ligatures (T2e).
       s.style.fontKerning = 'none';
@@ -792,13 +795,13 @@
 
   const _tsBase = new Map();
   // Baseline offset from the top of a line box of height lh (layout pt), measured in the DOM.
-  function tsBaseOffset(family, size, lh) {
-    const key = family + '|' + size + '|' + lh;
+  function tsBaseOffset(family, size, lh, weight = 400) {
+    const key = family + '|' + weight + '|' + size + '|' + lh;
     let v = _tsBase.get(key);
     if (v === undefined) {
       const d = document.createElement('div');
       d.style.cssText = 'position:absolute;top:0;left:0;white-space:pre;font-family:' + family +
-        ';font-size:' + size + 'px;line-height:' + lh + 'px;';
+        ';font-weight:' + weight + ';font-size:' + size + 'px;line-height:' + lh + 'px;';
       const t = document.createElement('span');
       t.textContent = 'Hx';
       const m = document.createElement('span');
@@ -850,7 +853,7 @@
   // The box is reserved at the reading start of the Gemara (physical left; right for yi), its height a whole number of
   // Gemara lines from the top of the Gemara, so the Gemara flow starts at token 0 beside it. cb = {text, heH} (heH = the
   // Hebrew box height in pt). Returns {bands, box:[x0,y0,x1,y1]} (layout pt) or {bands} when there is no room.
-  function tsChapterBox(bands, cb, gemTop, lhG, sG, famG, k, rtl, su) {
+  function tsChapterBox(bands, cb, gemTop, lhG, sG, famG, k, rtl, su, gemWeight) {
     if (!cb || !cb.text || !bands.length) return { bands };
     const b0 = bands[0];
     const n = Math.max(3, Math.round((Number(cb.heH) || 68) * k / lhG));
@@ -863,7 +866,7 @@
     // the beside-the-box part of the Gemara band must still take the widest of the first Gemara words (else a line cannot be placed)
     let tokW = 0;
     const gt = su && su.streams && su.streams.gemara;
-    if (gt && su.gem) for (let t = su.gem[0]; t < Math.min(su.gem[1], su.gem[0] + 80); t++) tokW = Math.max(tokW, tsAdvance(famG, sG, gt[t].text));
+    if (gt && su.gem) for (let t = su.gem[0]; t < Math.min(su.gem[1], su.gem[0] + 80); t++) tokW = Math.max(tokW, tsAdvance(famG, sG, gt[t].text, gemWeight));
     if (su && su.keySegs) tokW += Math.max(0, ...Object.values(su.keySegs).map(Number)) * sG * TSHEET.KEY_EM;   // key letters stand in front of a segment's first word
     const wBeside = Math.min(Math.max(adv, 0.9 * H), 0.46 * bandW, bandW - gap - 1.25 * tokW - 2 * sG);
     // a Gemara band too narrow to hold a word beside a box of at least 0.6 H: the box stands alone, centred, above the flow
@@ -898,13 +901,13 @@
   const _tsInk = new Map();
   let _tsInkCtx = null;
   const TS_INK_GAP = 0.25;   // pt of clear space between one line's ink bottom and the next line's ink top
-  function tsInk(family, size, text) {
-    const key = family + '|' + size + '|' + text;
+  function tsInk(family, size, text, weight = 400) {
+    const key = family + '|' + weight + '|' + size + '|' + text;
     let v = _tsInk.get(key);
     if (v === undefined) {
       if (!_tsInkCtx) _tsInkCtx = document.createElement('canvas').getContext('2d');
       // Measured at 200 px and scaled: canvas ink metrics are whole pixels at small sizes (up to 0.5 px error).
-      _tsInkCtx.font = `200px ${family}`;
+      _tsInkCtx.font = `${weight} 200px ${family}`;
       _tsInkCtx.fontKerning = 'none';
       const m = _tsInkCtx.measureText(text);
       v = { asc: m.actualBoundingBoxAscent * size / 200, desc: m.actualBoundingBoxDescent * size / 200 };
@@ -919,9 +922,9 @@
   // the previous line's ink bottom by TS_INK_GAP, so the layout never produces ink contact.
   function tsBreakColumn(c) {
     const lines = [];
-    const sp = tsAdvance(c.fam, c.size, ' ');
+    const sp = tsAdvance(c.fam, c.size, ' ', c.weight);
     const lh = c.lh;
-    const boff = tsBaseOffset(c.fam, c.size, lh);
+    const boff = tsBaseOffset(c.fam, c.size, lh, c.weight);
     let i = c.start, y = c.y0 != null ? c.y0 : null, tooWide = 0, prevInk = null;
     while (i < c.end) {
       let pos = tsNextSlot(c.bands, y, lh, c.bottom);
@@ -932,7 +935,7 @@
         const W = band.x1 - band.x0;
         j = i; w = 0;
         while (j < c.end) {
-          const tw = tsAdvance(c.fam, c.size, c.texts[j]) + (c.extra ? c.extra[j] || 0 : 0);
+          const tw = tsAdvance(c.fam, c.size, c.texts[j], c.weight) + (c.extra ? c.extra[j] || 0 : 0);
           const nw = j === i ? tw : w + sp + tw;
           if (nw > W + 1e-6) break;
           w = nw;
@@ -940,7 +943,7 @@
           if (j < c.end && c.paras.has(j)) break;
         }
         if (j === i) break;
-        ink = tsInk(c.fam, c.size, c.texts.slice(i, j).join(' '));
+        ink = tsInk(c.fam, c.size, c.texts.slice(i, j).join(' '), c.weight);
         let need = prevInk == null ? -Infinity : prevInk + ink.asc + TS_INK_GAP - boff;
         // Cross-region ink rule (T3e): the ink of a line of another region (c.obstacles: lines of the other
         // columns) under the band's x-range is cleared by TS_INK_GAP; the line moves below it.
@@ -1084,7 +1087,8 @@
     const texts = { gemara: toks(streams.gemara), rashi: toks(streams.rashi), tosafot: toks(streams.tosafot) };
     const paras = name => new Set((su.paras && su.paras[name]) || []);
     const rtl = L === 'yi';
-    const famG = tsFamily(L, 'gem'), famC = tsFamily(L, 'comm');
+    const famG = tsFamily(L), famC = famG;
+    const gemWeight = tsGemaraWeight(L, fr.edition);
     const gemRange = su.gem || [0, 0];
     const rRange = [ci.rashi != null ? ci.rashi : (su.rashi || [0, 0])[0], (su.rashi || [0, 0])[1]];
     const tRange = [ci.tosafot != null ? ci.tosafot : (su.tosafot || [0, 0])[0], (su.tosafot || [0, 0])[1]];
@@ -1105,6 +1109,7 @@
     const run = (id, stream, face, fam, size, lh, bands, range, obstacles) => tsBreakColumn({
       id, stream, face, fam, size, lh, bands, bottom: coreBottomX, rtl, texts: texts[stream],
       start: range[0], end: range[1], paras: paras(stream),
+      weight: stream === 'gemara' ? gemWeight : 400,
       extra: stream === 'gemara' ? extraG : null, obstacles: obstacles && obstacles.length ? obstacles : null,
     });
     // Ink contacts between lines of different regions (T3e): x-ranges cross and the ink intervals (plus
@@ -1164,7 +1169,7 @@
       const present = (c, y) => y < ends[c] - 1e-9;
       bandsG = bandsFrom(y => [present(cLeft, y) ? gemN[0] : cL, present(cRight, y) ? gemN[1] : cR],
         [ends.in, ends.out]).map(b => ({ y0: Math.max(b.y0, gemTop), y1: b.y1, x0: b.x0, x1: b.x1 })).filter(b => b.y1 > b.y0 + 1e-9);
-      if (first && su.chapterBox) { const cbr = tsChapterBox(bandsG, su.chapterBox, gemTop, lhG, sG, famG, k, rtl, su); bandsG = cbr.bands; chapterBox = cbr.box || null; }
+      if (first && su.chapterBox) { const cbr = tsChapterBox(bandsG, su.chapterBox, gemTop, lhG, sG, famG, k, rtl, su, gemWeight); bandsG = cbr.bands; chapterBox = cbr.box || null; }
       G = run('gemara', 'gemara', 0, famG, sG, lhG, bandsG, gemRange, R && T ? [...R.lines, ...T.lines] : null);
       const gemEnd = G.next < gemRange[1] ? coreBottomX : (G.lines.length ? Math.max(...G.lines.map(l => l.bottom)) : gemTop);
       const gPresent = y => y < gemEnd - 1e-9;
@@ -1269,18 +1274,18 @@
     const cs = su.catch;
     if (su.last && cs && Array.isArray(cs.tokens) && cs.tokens.length) {
       const cw = cs.tokens.map(t => (t && typeof t === 'object' ? String(t.text) : String(t)));
-      const bw = tsBaseOffset(famG, sG, lhG);
+      const bw = tsBaseOffset(famG, sG, lhG, gemWeight);
       const cx0 = gemN[0], cx1 = gemN[1];
       let m = 0, wsum = 0;
       while (m < cw.length) {
-        const nw = m === 0 ? tsAdvance(famG, sG, cw[0]) : wsum + tsAdvance(famG, sG, ' ') + tsAdvance(famG, sG, cw[m]);
+        const nw = m === 0 ? tsAdvance(famG, sG, cw[0], gemWeight) : wsum + tsAdvance(famG, sG, ' ', gemWeight) + tsAdvance(famG, sG, cw[m], gemWeight);
         if (nw > (cx1 - cx0) + 1e-6) break;
         wsum = nw; m++;
       }
       if (m > 0) {
         const w = wsum;
         const x0 = rtl ? cx1 - w : cx0;
-        const cInk = tsInk(famG, sG, cw.slice(0, m).join(' '));
+        const cInk = tsInk(famG, sG, cw.slice(0, m).join(' '), gemWeight);
         const top0 = G.lines.length ? Math.max(...G.lines.map(l => l.bottom)) : gemTop;
         // Candidate tops (T3e): under the Gemara's last line, under each line or slot, the ink clearance of each
         // line, and the reserved last line (coreBottom - lhG); the first free one in reading order is taken.
@@ -1471,7 +1476,8 @@
     for (const n of Object.keys(streams)) texts[n] = toks(streams[n]);
     const paras = name => new Set((su.paras && su.paras[name]) || []);
     const rtl = L === 'yi';
-    const famG = tsFamily(L, 'gem'), famC = tsFamily(L, 'comm');
+    const famG = tsFamily(L), famC = famG;
+    const gemWeight = tsGemaraWeight(L, fr.edition);
     const famOf = f => (f === TS2.FACE_HE_SQ ? TS2.HE_SQ : (f === TS2.FACE_HE_RASHI ? TS2.HE_RASHI : famC));
     const gemRange = su.gem || [0, 0];
     const keyCountAt = {};
@@ -1508,6 +1514,7 @@
     const run = (id, stream, face, fam, size, lh, bands, range, obstacles) => tsBreakColumn({
       id, stream, face, fam, size, lh, bands, bottom: coreBottomX, rtl, texts: texts[stream],
       start: range[0], end: range[1], paras: paras(stream),
+      weight: stream === 'gemara' ? gemWeight : 400,
       extra: stream === 'gemara' ? extraG : null, obstacles: obstacles && obstacles.length ? obstacles : null,
     });
     const inkMeet = (A, B) => A.x0 < B.x1 - 1e-6 && B.x0 < A.x1 - 1e-6
@@ -1608,7 +1615,7 @@
       const present = (c, y) => y < ends[c] - 1e-9;
       bandsG = bandsFrom(y => [present(cLeft, y) ? gemN[0] : cL, present(cRight, y) ? gemN[1] : cR],
         [ends.in, ends.out]).map(b => ({ y0: Math.max(b.y0, gemTop), y1: b.y1, x0: b.x0, x1: b.x1 })).filter(b => b.y1 > b.y0 + 1e-9);
-      if (first && su.chapterBox) { const cbr = tsChapterBox(bandsG, su.chapterBox, gemTop, lhG, sG, famG, k, rtl, su); bandsG = cbr.bands; chapterBox = cbr.box || null; }
+      if (first && su.chapterBox) { const cbr = tsChapterBox(bandsG, su.chapterBox, gemTop, lhG, sG, famG, k, rtl, su, gemWeight); bandsG = cbr.bands; chapterBox = cbr.box || null; }
       G = run('gemara', 'gemara', 0, famG, sG, lhG, bandsG, gemRange, RI && RO ? [...RI.lines, ...RO.lines] : null);
       const gemEnd = G.next < gemRange[1] ? coreBottomX : (G.lines.length ? Math.max(...G.lines.map(l => l.bottom)) : gemTop);
       const gPresent = y => y < gemEnd - 1e-9;
@@ -1706,18 +1713,18 @@
     const cs = su.catch;
     if (su.last && cs && Array.isArray(cs.tokens) && cs.tokens.length) {
       const cw = cs.tokens.map(t => (t && typeof t === 'object' ? String(t.text) : String(t)));
-      const bw = tsBaseOffset(famG, sG, lhG);
+      const bw = tsBaseOffset(famG, sG, lhG, gemWeight);
       const cx0 = gemN[0], cx1 = gemN[1];
       let m = 0, wsum = 0;
       while (m < cw.length) {
-        const nw = m === 0 ? tsAdvance(famG, sG, cw[0]) : wsum + tsAdvance(famG, sG, ' ') + tsAdvance(famG, sG, cw[m]);
+        const nw = m === 0 ? tsAdvance(famG, sG, cw[0], gemWeight) : wsum + tsAdvance(famG, sG, ' ', gemWeight) + tsAdvance(famG, sG, cw[m], gemWeight);
         if (nw > (cx1 - cx0) + 1e-6) break;
         wsum = nw; m++;
       }
       if (m > 0) {
         const w = wsum;
         const x0 = rtl ? cx1 - w : cx0;
-        const cInk = tsInk(famG, sG, cw.slice(0, m).join(' '));
+        const cInk = tsInk(famG, sG, cw.slice(0, m).join(' '), gemWeight);
         const top0 = G.lines.length ? Math.max(...G.lines.map(l => l.bottom)) : gemTop;
         const cand = [top0, coreBottom - lhG, ...lines.map(l => l.bottom), ...slots.map(sl => sl.box[3]),
           ...lines.map(l => l.baseline + l.inkD + TS_INK_GAP + cInk.asc - bw + 1e-6)]
@@ -2605,7 +2612,7 @@
         // table has no entry. The Gemara flow itself starts at its first token.
         const names = await loadChapterNames();
         const text = chapterNameIn(names, tractate, lang, { at: `${page}${side}` }) || hebrewChapterWord(lp);
-        if (text) p0.ornaments = [{ k: 'image', b: p0.chapterBoxGeom, text, fam: tsFamily(lang, 'gem') }];
+        if (text) p0.ornaments = [{ k: 'image', b: p0.chapterBoxGeom, text, fam: tsFamily(lang) }];
       }
       const gemaraSrc = store && store.printSources && store.printSources.gemara;
       return { id, page: got.sheets[0], sheets: got.sheets, edition, gemaraSrc: gemaraSrc && gemaraSrc.show === true ? gemaraSrc : null,
@@ -5035,9 +5042,8 @@
    * All lengths are emitted in pt (calc(var(--pt) * N)).
    */
   function fitStrictLines(sheet, pxPerPt, advanceK, anchoredLen, translated = false) {
-    // translated (layer/2 sheet): word gaps only, within the bounds; a line that cannot be filled that way
-    // keeps its natural width from its start (ragged last lines, single words). No letter-spacing and no
-    // glyph scaling, so the printed letters are the bundled face at the printed size.
+    // Translated sheets fit word gaps first. Published layers set in older fonts may
+    // still run over their fixed column width, so shrink only the lines that need it.
     const sheetR = sheet.getBoundingClientRect();
     const lines = [...sheet.querySelectorAll('.vl')];
     const faceOf = e => { const m = /(?:^|\s)f(\d+)(?:\s|$)/.exec(e.className); return m ? +m[1] : 0; };
@@ -5180,7 +5186,8 @@
     for (const u of units) {
       if (!u.n2 || u.target <= 0) continue;
       const r = u.target - u.n2;
-      if (u.shrinkOnly ? r < 0 : (!translated && u.mode !== 'none' && Math.abs(r) > FIT.sxTolPx)) {
+      const fitResidual = translated ? r < -FIT.sxTolPx : u.mode !== 'none' && Math.abs(r) > FIT.sxTolPx;
+      if (u.shrinkOnly ? r < 0 : fitResidual) {
         u.sx = u.target / u.n2;
         u.mode = 'sx';
         u.box.style.transform = `scaleX(${u.sx.toFixed(5)})`;
@@ -5242,10 +5249,18 @@
       const ex = by ? Number(by[(+size).toFixed(2)]) : NaN;
       return { tid, size: +size, wf: Number.isFinite(ex) && ex ? Object.assign({}, wf, { shiftEm: wf.shiftEm + ex }) : wf };
     });
-    const css = faces.map((f, i) =>
-      `.page-sheet.policy-strict .f${i}{font-family:${f.wf.css};font-weight:${f.wf.wght};` +
-      `font-size:calc(var(--pt) * ${(f.size * f.wf.sizeScale).toFixed(4)});}` +
-      `.page-sheet.policy-strict .vr.f${i}{--vsh:${(-f.wf.shiftEm).toFixed(4)}em;--hsh:${f.wf.shiftXEm.toFixed(4)}em;}`).join('\n') +
+    const gemWeight = ms ? tsGemaraWeight(ms.lang, edition) : 400;
+    const css = faces.map((f, i) => {
+      // Historical layers may share a face index across columns. Apply the Gemara
+      // weight by region so they keep regular commentary and explicit Hebrew runs.
+      const weightRule = ms?.lang === 'yi' && f.wf.css === tsFamily('yi')
+        ? `.page-sheet.tsheet[lang="yi"] .vregion:is([data-vregion="gemara"],[data-vregion="catchword"]) .f${i}{font-weight:${gemWeight};}`
+        : '';
+      return `.page-sheet.policy-strict .f${i}{font-family:${f.wf.css};font-weight:${f.wf.wght};` +
+        `font-size:calc(var(--pt) * ${(f.size * f.wf.sizeScale).toFixed(4)});}` +
+        `.page-sheet.policy-strict .vr.f${i}{--vsh:${(-f.wf.shiftEm).toFixed(4)}em;--hsh:${f.wf.shiftXEm.toFixed(4)}em;}` +
+        weightRule;
+    }).join('\n') +
       `\n.page-sheet.policy-strict .vapp{position:absolute;margin:0;overflow:visible;direction:rtl;text-align:right;line-height:1.3;}` +
       `\n.page-sheet.policy-strict .vapp .marg-note{display:block;margin-bottom:1px;}` +
       `\n.page-sheet.policy-strict .vapp .marg-note-cont,.page-sheet.policy-strict .vapp .marg-tnote{display:block;margin-bottom:1px;}` +
@@ -5346,7 +5361,7 @@
         ? buildApparatusContinuation(sheet, moved, faces, container, env,
           { unslotted: [], face: 0, titleFace: 0, pw, ppt: pxPerPt, sheetHPt: sheet.getBoundingClientRect().height / pxPerPt,
             dir: ms ? ms.dir : 'rtl', lang: ms ? ms.lang : 'he', contLabel: ms ? ` ${ms.titles.cont}` : null,
-            fontVars: ms ? { '--font-gemara': tsFamily(ms.lang, 'gem'), '--font-rashi': tsFamily(ms.lang, 'comm') } : null,
+            fontVars: ms ? { '--font-gemara': tsFamily(ms.lang), '--font-rashi': tsFamily(ms.lang) } : null,
             cols: (ms && ms.dir === 'ltr' ? [0, 1] : [1, 0]).map(i => (i === 0 ? { x0: TSHEET.X0F, x1: pw / 2 - 8 } : { x0: pw / 2 + 8, x1: pw - TSHEET.X0F })) })
         : [];
       const chk = !ms ? apparatusDiagnostics(sheet, apparatusConts, flowKeys) : null;
@@ -5894,7 +5909,7 @@
       seen.add(id);
     }
     const colBottom = ms ? TSHEET.CORE_BOTTOM : Math.max(lowestPt, ...Object.values(plan.cols).flatMap(c => c.blocks.map(b => b.bottom)));
-    const fontVars = ms ? { '--font-gemara': tsFamily(ms.lang, 'gem'), '--font-rashi': tsFamily(ms.lang, 'comm') } : null;
+    const fontVars = ms ? { '--font-gemara': tsFamily(ms.lang), '--font-rashi': tsFamily(ms.lang) } : null;
     // Every face the stack text needs is loaded before it is measured (a late face would reflow it).
     const sample = [...new Set(Object.values(items).flat().flatMap(it => [it.title || '', ...(it.nodes || []).map(n => n.textContent)])
       .join('').replace(/\s+/g, ''))].join('') || 'א';
