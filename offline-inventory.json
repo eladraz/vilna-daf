@@ -1,5 +1,5 @@
 {
-  "revision": "dd5492e9ea345dcb032b1d61",
+  "revision": "2261575f0dc3770c356d00c5",
   "shell": [
     "LICENSE.md",
     "assets/app-icon-192.png",
@@ -182,7 +182,7 @@
       "revision": "bb4dc490ac3c7105bef16fad"
     },
     "Avodah Zarah": {
-      "bytes": 15923775,
+      "bytes": 28178507,
       "dirs": {
         "data/offline/Avodah Zarah": [
           "10a.json",
@@ -489,7 +489,7 @@
           "9b.json"
         ]
       },
-      "revision": "b18eb6df9e551dfa33916890"
+      "revision": "3577dab3413658e11b2e9f4d"
     },
     "Bava Batra": {
       "bytes": 32441152,
