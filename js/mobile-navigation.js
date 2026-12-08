@@ -52,17 +52,15 @@ function bindMobileNavigation({ overlay, handle, nav, dismiss, mobileReader, set
 
   let drag;
   let wasDragged;
-  let touchClickUntil = -Infinity;
-  window.addEventListener('pointerdown', () => { touchClickUntil = -Infinity; }, true);
-  window.addEventListener('click', event => {
-    // A browser can send the follow-up click after the dot has been hidden.
-    if (event.timeStamp > touchClickUntil || (!event.detail && event.pointerType !== 'touch')) return;
-    touchClickUntil = -Infinity;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-  }, true);
+  let openOnTouchEnd = false;
+  let touchEndConsumed = false;
   handle.addEventListener('pointerdown', event => {
     if (!mobileReader.matches || !event.isPrimary || event.button !== 0) return;
+    if (event.pointerType === 'touch') {
+      event.preventDefault();
+      openOnTouchEnd = false;
+      touchEndConsumed = false;
+    }
     wasDragged = false;
     drag = {
       id: event.pointerId,
@@ -89,7 +87,6 @@ function bindMobileNavigation({ overlay, handle, nav, dismiss, mobileReader, set
     if (drag?.id !== event.pointerId) return;
     updateDrag(event);
     const touch = event.pointerType === 'touch';
-    if (touch) touchClickUntil = event.timeStamp + 500;
     if (wasDragged) {
       const position = [handle.offsetLeft, handle.offsetTop];
       placeHandle(...position);
@@ -97,8 +94,20 @@ function bindMobileNavigation({ overlay, handle, nav, dismiss, mobileReader, set
     }
     drag = undefined;
     handle.classList.remove('is-dragging');
-    if (touch && !wasDragged && mobileReader.matches) setOpen(true);
+    if (touch && !wasDragged && mobileReader.matches) {
+      if (touchEndConsumed || !('ontouchend' in handle)) setOpen(true);
+      else openOnTouchEnd = true;
+    }
   });
+  handle.addEventListener('touchend', event => {
+    if (!mobileReader.matches) return;
+    // Consume the original tap before exposing native controls underneath it.
+    event.preventDefault();
+    touchEndConsumed = event.touches.length === 0;
+    const open = openOnTouchEnd && touchEndConsumed;
+    openOnTouchEnd = false;
+    if (open) setOpen(true);
+  }, { passive: false });
   function cancelDrag(event) {
     if (drag?.id !== event.pointerId) return;
     if (wasDragged) placeHandle(drag.left, drag.top);
@@ -155,7 +164,8 @@ function bindMobileNavigation({ overlay, handle, nav, dismiss, mobileReader, set
     if (mobileReader.matches) setOpen(false);
   });
   mobileReader.addEventListener('change', () => {
-    touchClickUntil = -Infinity;
+    openOnTouchEnd = false;
+    touchEndConsumed = false;
     swipe = undefined;
     movedAcrossToolbar = false;
   });
