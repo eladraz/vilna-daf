@@ -65,6 +65,17 @@
           <div id="mobile-view-controls"></div>
           <button id="btn-install-app" type="button" aria-controls="install-app-help" aria-expanded="false">התקנת האפליקציה</button>
           <div id="install-app-help" hidden></div>
+          <section class="offline-controls" id="offline-controls" aria-labelledby="offline-title">
+            <h3 id="offline-title">קריאה ללא אינטרנט</h3>
+            <p id="offline-status" role="status"></p>
+            <progress id="offline-progress" aria-label="התקדמות ההורדה" hidden></progress>
+            <button id="btn-offline-download" type="button" hidden>הורדת המסכת</button>
+            <button id="btn-offline-remove" type="button" hidden>מחיקת ההורדה</button>
+            <div id="offline-library" hidden>
+              <select id="offline-tractate" aria-label="מסכת שהורדה"></select>
+              <button id="btn-offline-open" type="button">פתיחה</button>
+            </div>
+          </section>
           <details id="mobile-credits">
             <summary>מקורות ורישיונות</summary>
           </details>
@@ -157,6 +168,8 @@
   <script src="js/chavruta/chavruta.js"></script>
   <script src="vilna-daf.js"></script>
   <script src="js/mobile-navigation.js"></script>
+  <script src="js/offline.js"></script>
+  <script src="js/offline-controls.js"></script>
   <script>
     // ── Bootstrap ────────────────────────────────────────────
     (async () => {
@@ -371,7 +384,10 @@
         }
       });
       function setSettingsOpen(open) {
-        if (open) buildPanel();
+        if (open) {
+          buildPanel();
+          if (mobileReader.matches) offlineControls.refresh(currentTractate);
+        }
         panel.hidden = !open;
         settingsBtn.setAttribute('aria-expanded', String(open));
       }
@@ -793,6 +809,7 @@
 
       let currentTractate = null, currentInfo = null;
       let currentPage = 2, currentSide = 'a';
+      const offlineControls = bindOfflineControls({ tractates, open: go });
 
       for (const t of tractates) {
         const opt = document.createElement('option');
@@ -832,6 +849,8 @@
         updateButtons();
         try {
           const model = await renderer.load(tractate, page, side);
+          if (currentTractate !== tractate || currentPage !== page || currentSide !== side) return;
+          if (mobileReader.matches && !compareMode) offlineControls.remember(tractate, page, side);
           indicator.textContent = `${model.tractateHe || tractate} ${VilnaDaf.heb(page)} ${side === 'a' ? 'ע״א' : 'ע״ב'}`;
           // Update URL without reload
           const url = new URL(location);
@@ -883,7 +902,8 @@
         const startSide = (params.get('side') || params.get('amud') || params.get('s') || 'a').toLowerCase();
         await go(startTractate, startPage, startSide);
       } else if (mobileReader.matches && !compareMode) {
-        await go('Berachot', 2, 'a');
+        const saved = await offlineControls.savedStart();
+        await go(saved?.tractate || 'Berachot', saved?.page || 2, saved?.side || 'a');
       } else {
         populatePages(tractates.find(t => t.name_en === 'Berachot'));
       }

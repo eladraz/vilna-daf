@@ -687,6 +687,13 @@ sup.ref-key.key-to { color: #3d2e5c; }
     max-height: max(0px, calc(var(--mobile-visible-height, 100dvh) - var(--mobile-toolbar-end, 9rem) - 0.5rem - env(safe-area-inset-bottom)));
   }
   .mobile-settings { display: grid; gap: 0.5rem; margin-bottom: 0.75rem; }
+  .offline-controls { border-block: 1px solid #6b5f4a; padding-block: 0.45rem; }
+  .offline-controls #offline-title { margin: 0 0 0.4rem; }
+  #offline-status { margin-block: 0.35rem; }
+  #offline-progress:not([hidden]) { display: block; width: 100%; margin-block: 0.4rem; }
+  .offline-controls button { min-height: 36px; }
+  #offline-library:not([hidden]) { display: flex; gap: 0.35rem; margin-block-start: 0.45rem; }
+  #offline-tractate { flex: 1; font-size: 1rem; }
   #mobile-view-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem; }
   #mobile-view-controls button, #btn-install-app { min-height: 36px; }
   #btn-install-app { justify-self: start; }
