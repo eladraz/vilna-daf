@@ -80,6 +80,10 @@ self.addEventListener('install', event => {
       await caches.delete(shellName).catch(() => {});
       throw error;
     }
+    // Take over open pages at once: a waiting worker would keep serving
+    // downloaded data against the previous inventory while new code runs.
+    // js/offline.js reloads controlled pages when the controller changes.
+    await self.skipWaiting();
   })());
 });
 
@@ -152,7 +156,7 @@ async function status() {
   const downloads = {};
   for (const key of await metadata.keys()) {
     const record = await (await metadata.match(key))?.json();
-    if (record?.cacheName.startsWith(packPrefix(record.name)) && await caches.has(record.cacheName)) {
+    if (!record?.partial && record?.cacheName.startsWith(packPrefix(record.name)) && await caches.has(record.cacheName)) {
       downloads[record.name] = publicRecord(record);
     }
   }
@@ -163,13 +167,20 @@ function packPrefix(tractate) {
   return `${prefix}pack:${encodeURIComponent(tractate)}:`;
 }
 
-async function download(tractate, progress) {
+function partialUrl(tractate) {
+  return assetUrl(`.offline-partial/${encodeURIComponent(tractate)}`);
+}
+
+// Downloads at most `limit` missing files of a tractate per call, so no single
+// worker event runs long enough for the browser to kill it.  Files land in a
+// pending pack recorded under .offline-partial/, which survives failures and
+// app restarts: the next call continues where the last one stopped.  The pack
+// becomes the tractate's download only once every file is in it.
+async function download(tractate, limit, progress) {
   if (downloadInProgress || removing.has(tractate)) {
     throw Object.assign(new Error('An offline storage operation is in progress'), { code: 'busy' });
   }
   downloadInProgress = tractate;
-  let cacheName;
-  let committed = false;
   try {
     const inventory = await getInventory();
     if (!Object.hasOwn(inventory.tractates, tractate)) {
@@ -178,28 +189,49 @@ async function download(tractate, progress) {
     const entry = inventory.tractates[tractate];
     const paths = Object.entries(entry.dirs).flatMap(([directory, files]) =>
       files.map(file => `${directory}/${file}`));
+    const metadata = await caches.open(metadataName);
     const old = await getRecord(tractate);
+    let partial = await (await metadata.match(partialUrl(tractate)))?.json();
     const names = await caches.keys();
-    await Promise.all(names.filter(name => name.startsWith(packPrefix(tractate)) && name !== old?.cacheName)
-      .map(name => caches.delete(name)));
     if (old?.revision === entry.revision && names.includes(old.cacheName)) {
+      if (partial) await metadata.delete(partialUrl(tractate));
+      await Promise.all(names.filter(name => name.startsWith(packPrefix(tractate)) && name !== old.cacheName)
+        .map(name => caches.delete(name)));
       progress({ completed: old.files, total: old.files });
-      return publicRecord(old);
+      return { done: true, record: publicRecord(old) };
     }
-    cacheName = `${packPrefix(tractate)}${crypto.randomUUID()}`;
-    const cache = await caches.open(cacheName);
-    await cacheAssets(cache, paths, progress);
+    if (!partial || partial.revision !== entry.revision || !names.includes(partial.cacheName)) {
+      partial = {
+        name: tractate, partial: true, revision: entry.revision,
+        cacheName: `${packPrefix(tractate)}${crypto.randomUUID()}`,
+      };
+      await caches.open(partial.cacheName);
+      await metadata.put(partialUrl(tractate), new Response(JSON.stringify(partial)));
+    }
+    // Drop packs that are neither the current download nor the pending one.
+    await Promise.all(names.filter(name => name.startsWith(packPrefix(tractate)) &&
+      name !== old?.cacheName && name !== partial.cacheName).map(name => caches.delete(name)));
+
+    const cache = await caches.open(partial.cacheName);
+    const have = new Set((await cache.keys()).map(request => request.url));
+    const missing = paths.filter(path => !have.has(assetUrl(path)));
+    const present = paths.length - missing.length;
+    const batch = missing.slice(0, Math.max(1, limit || missing.length));
+    await cacheAssets(cache, batch, ({ completed }) =>
+      progress({ completed: present + completed, total: paths.length }));
+    if (batch.length < missing.length) return { done: false };
+
     const record = {
-      name: tractate, cacheName, files: paths.length, bytes: entry.bytes,
+      name: tractate, cacheName: partial.cacheName, files: paths.length, bytes: entry.bytes,
       downloadedAt: Date.now(), revision: entry.revision,
     };
-    const metadata = await caches.open(metadataName);
     await metadata.put(recordUrl(tractate), new Response(JSON.stringify(record)));
-    committed = true;
-    if (old?.cacheName.startsWith(packPrefix(tractate))) await caches.delete(old.cacheName).catch(() => {});
-    return publicRecord(record);
+    await metadata.delete(partialUrl(tractate));
+    if (old?.cacheName.startsWith(packPrefix(tractate)) && old.cacheName !== record.cacheName) {
+      await caches.delete(old.cacheName).catch(() => {});
+    }
+    return { done: true, record: publicRecord(record) };
   } finally {
-    if (cacheName && !committed) await caches.delete(cacheName).catch(() => {});
     downloadInProgress = undefined;
   }
 }
@@ -212,6 +244,7 @@ async function remove(tractate) {
   try {
     const metadata = await caches.open(metadataName);
     await metadata.delete(recordUrl(tractate));
+    await metadata.delete(partialUrl(tractate));
     const names = await caches.keys();
     await Promise.all(names.filter(name => name.startsWith(packPrefix(tractate))).map(name => caches.delete(name)));
   } finally {
@@ -221,7 +254,7 @@ async function remove(tractate) {
 
 self.addEventListener('message', event => {
   const port = event.ports[0];
-  const { operation, tractate } = event.data || {};
+  const { operation, tractate, limit } = event.data || {};
   if (!port || !['status', 'download', 'remove'].includes(operation)) return;
   event.waitUntil((async () => {
     try {
@@ -229,7 +262,7 @@ self.addEventListener('message', event => {
       await cleanOrphanPacks();
       let result;
       if (operation === 'status') result = await status();
-      if (operation === 'download') result = await download(tractate, progress => port.postMessage({ progress }));
+      if (operation === 'download') result = await download(tractate, limit, progress => port.postMessage({ progress }));
       if (operation === 'remove') await remove(tractate);
       port.postMessage({ result });
     } catch (error) {

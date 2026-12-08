@@ -1,0 +1,20 @@
+name: Offline inventory
+
+# Downloaded tractates are served from the reader's device while their revision in
+# offline-inventory.json matches, so data pushed without rebuilding the inventory
+# would never reach offline readers. Fail loudly when that happens.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check offline-inventory.json and offline-revision.js are up to date
+        run: python3 server/build-offline-inventory.py --check
