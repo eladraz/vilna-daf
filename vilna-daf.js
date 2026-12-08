@@ -579,7 +579,12 @@
       // tsplit/2 stores measured sizes directly. Its first two faces are the translation
       // roles; later entries are explicit Hebrew fallback and print faces.
       if (/^['"]/.test(String(f[0]))) {
-        const stack = hasExplicitRoles && i < 2 ? fam : f[0];
+        let stack = hasExplicitRoles && i < 2 ? fam : f[0];
+        // Older layers can name Rashi script explicitly for Hebrew commentary.
+        // Yiddish uses the square face even when that source is Hebrew.
+        if (lang === 'yi' && /^['"]RashiScript['"]\s*(,|$)/.test(stack)) {
+          stack = tsHebrewCommentaryFamily(lang);
+        }
         out.push([String(stack), Number(f[1])]);
       }
       else out.push([fam, Number(f[1]) * k]);
@@ -1383,6 +1388,10 @@
     FACE_HE_RASHI: 2, FACE_HE_SQ: 3,
   };
 
+  function tsHebrewCommentaryFamily(lang) {
+    return lang === 'yi' ? TS2.HE_SQ : TS2.HE_RASHI;
+  }
+
   function layoutTranslationSheet2(frame, heGeom, sheetUnits, carryIn, k, lang) {
     if (typeof document === 'undefined') throw new Error('layoutTranslationSheet needs a DOM');
     if (!_tsFontsOk) throw new Error('layoutTranslationSheet: await VilnaDaf.tsFontsReady() before the first measurement');
@@ -1478,7 +1487,8 @@
     const rtl = L === 'yi';
     const famG = tsFamily(L), famC = famG;
     const gemWeight = tsGemaraWeight(L, fr.edition);
-    const famOf = f => (f === TS2.FACE_HE_SQ ? TS2.HE_SQ : (f === TS2.FACE_HE_RASHI ? TS2.HE_RASHI : famC));
+    const famHeComm = tsHebrewCommentaryFamily(L);
+    const famOf = f => (f === TS2.FACE_HE_SQ ? TS2.HE_SQ : (f === TS2.FACE_HE_RASHI ? famHeComm : famC));
     const gemRange = su.gem || [0, 0];
     const keyCountAt = {};
     const gemStreamTok = streams.gemara || [];
@@ -1786,7 +1796,7 @@
     const maxBottom = lines.length ? Math.max(...lines.map(l => l.bottom)) : coreTop;
     const sheet = {
       rule: 'tsplit/2', mode: stackMode ? 'combined' : 'classic', lang: L, k, rtl, rho, chapterBox,
-      faces: [[famG, sG], [famC, sC], [TS2.HE_RASHI, sC], [TS2.HE_SQ, sC]],
+      faces: [[famG, sG], [famC, sC], [famHeComm, sC], [TS2.HE_SQ, sC]],
       flows: slots, catch: catchLine, marks,
       lines: lines.map(l => ({ region: l.id, stream: l.stream, face: l.face, baseline: l.baseline,
         x0: l.x0, x1: l.x1, top: l.top, bottom: l.bottom, a: l.a, b: l.b, size: l.size, last: l.last })),

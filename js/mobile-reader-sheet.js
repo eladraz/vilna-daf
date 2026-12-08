@@ -8,6 +8,7 @@ function bindMobileReaderSheet({ panel, close, sectionChanged }) {
     settings: 'פריסה ומפרשים',
     commentary: 'פריסה ומפרשים',
     extras: 'מפרשים נוספים',
+    text: 'שפה וגופן',
     fonts: 'גופן וגדלים',
     language: 'שפה',
     reading: 'הגדרות קריאה',

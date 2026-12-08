@@ -143,7 +143,7 @@
       <div id="lang-menu" class="lang-menu" role="listbox" aria-label="שפת הטקסט" hidden></div>
     </div>
     </div>
-    <button type="button" class="mobile-header-control" id="btn-mobile-font" aria-label="גופן וגדלים" aria-controls="settings-panel">Aa</button>
+    <button type="button" class="mobile-header-control" id="btn-mobile-font" aria-label="שפה, גופן וגדלים" aria-controls="settings-panel">Aa</button>
     <button type="button" class="mobile-header-control" id="btn-mobile-daf" aria-controls="mobile-daf-panel" aria-expanded="false" dir="rtl">
       <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m5 8 5 5 5-5"/>
@@ -311,6 +311,15 @@
 
       // Mirrors what the page really shows (renderer.getPageSelection, design §2.2).
       function buildPanel() {
+        const scrollRegion = panel.querySelector('.reader-sheet-content');
+        const scrollTop = scrollRegion.scrollTop;
+        const active = document.activeElement;
+        let focusSelector;
+        if (panel.hasAttribute('aria-modal') && settingsOptions.contains(active)) {
+          if (active.id) focusSelector = '#' + CSS.escape(active.id);
+          else if (active.name) focusSelector = `[name="${CSS.escape(active.name)}"][value="${CSS.escape(active.value)}"]`;
+          else if (active.dataset.for) focusSelector = `[data-for="${CSS.escape(active.dataset.for)}"]`;
+        }
         const s = renderer.settings;
         const sel = renderer.getPageSelection();
         const printedById = new Map(sel.printed.map(b => [b.id, b]));
@@ -380,7 +389,7 @@
            <button type="button" class="reader-sheet-link reader-extra-link" data-open-reader-section="extras">
              <span class="reader-comment-cue is-extra" aria-hidden="true"></span><strong>מפרשים נוספים</strong><span aria-hidden="true">‹</span>
            </button>`) +
-          (isHe ? group('language', `<h3>שפת המפרשים</h3>
+          (isHe ? group('commentary-language', `<h3>שפת המפרשים</h3>
            <label><input type="radio" name="set-lang" value="he" ${s.lang !== 'en' ? 'checked' : ''}> עברית</label>
            <label><input type="radio" name="set-lang" value="en" ${s.lang === 'en' ? 'checked' : ''}> English</label>`) : '') +
           (isHe && printedSection ? group('extras', printedSection) : '') +
@@ -399,6 +408,11 @@
              <button type="button" class="reader-sheet-link" data-open-reader-section="language"><span aria-hidden="true">◎</span><strong>שפה</strong><span aria-hidden="true">‹</span></button>
              <button type="button" class="reader-sheet-link" data-open-reader-section="reading"><span aria-hidden="true">☷</span><strong>הגדרות קריאה</strong><span aria-hidden="true">‹</span></button>
            </section>`;
+        if (focusSelector) {
+          const next = settingsOptions.querySelector(focusSelector);
+          if (next?.getClientRects().length) next.focus({ preventScroll: true });
+        }
+        scrollRegion.scrollTop = scrollTop;
       }
 
       function fontPatch(name) {
@@ -548,7 +562,7 @@
         closeSettings: () => setSettingsOpen(false),
       });
       for (const [button, section] of [
-        ['btn-mobile-font', 'fonts'], ['btn-mobile-layers', 'commentary'], ['btn-mobile-reading', 'reading'],
+        ['btn-mobile-font', 'text'], ['btn-mobile-layers', 'commentary'], ['btn-mobile-reading', 'reading'],
       ]) {
         document.getElementById(button).addEventListener('click', event => {
           closeDafPicker();

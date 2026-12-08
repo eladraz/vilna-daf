@@ -92,15 +92,15 @@
   #settings-panel .reader-settings-group, #settings-panel .mobile-settings,
   #settings-panel .reader-desktop-label { display: none; }
   #settings-panel:is([data-reader-section="settings"], [data-reader-section="commentary"]) .reader-settings-group[data-reader-section="commentary"],
-  #settings-panel:is([data-reader-section="fonts"], [data-reader-section="language"], [data-reader-section="reading"], [data-reader-section="extras"]) .reader-settings-group {
+  #settings-panel[data-reader-section="text"] .reader-settings-group:is([data-reader-section="language"], [data-reader-section="fonts"]),
+  #settings-panel[data-reader-section="language"] .reader-settings-group:is([data-reader-section="language"], [data-reader-section="commentary-language"]),
+  #settings-panel[data-reader-section="fonts"] .reader-settings-group[data-reader-section="fonts"],
+  #settings-panel[data-reader-section="reading"] .reader-settings-group[data-reader-section="reading"],
+  #settings-panel[data-reader-section="extras"] .reader-settings-group[data-reader-section="extras"] {
     display: contents;
   }
-  #settings-panel[data-reader-section="fonts"] .reader-settings-group:not([data-reader-section="fonts"]),
-  #settings-panel[data-reader-section="language"] .reader-settings-group:not([data-reader-section="language"]),
-  #settings-panel[data-reader-section="reading"] .reader-settings-group:not([data-reader-section="reading"]),
-  #settings-panel[data-reader-section="extras"] .reader-settings-group:not([data-reader-section="extras"]) { display: none; }
   #settings-panel[data-reader-section="reading"] .mobile-settings { display: grid; }
-  #settings-panel [data-reader-section="fonts"] > h3:first-child { display: none; }
+  #settings-panel[data-reader-section="fonts"] [data-reader-section="fonts"] > h3:first-child { display: none; }
   #settings-panel:is([data-reader-section="settings"], [data-reader-section="commentary"]) .reader-sheet-links { display: block; }
   #settings-panel .reader-mobile-label { display: block; }
 
