@@ -5456,36 +5456,49 @@
       if (!before || !after || after[0] >= before[0]) continue;
       // The commentary can be on either physical side, depending on the
       // amud and the language. Look for the shoulder directly below it.
-      const pivot = saved.findIndex(line => line[0] > before[0]);
-      if (pivot <= 0 || pivot + 1 >= saved.length) continue;
-      const lip = saved[pivot - 1];
-      const below = saved[pivot];
+      const next = saved.findIndex(line => line[0] > before[0]);
+      const pivot = next < 0 ? saved.length : next;
+      if (pivot <= 0) continue;
+      const lip = saved[Math.min(pivot - 1, saved.length - 2)];
+      if (!lip) continue;
       const left = before[2] <= lip[1] + TS_INK_GAP;
       const right = before[1] >= lip[2] - TS_INK_GAP;
       if (left === right) continue;
       const edge = left ? 1 : 2;
-      const target = below[edge];
-      if (left ? target >= lip[edge] : target <= lip[edge]) continue;
-      // Require the wider edge to persist, so a short line or isolated
-      // irregular row cannot create a new shoulder.
-      if (left ? saved[pivot + 1][edge] > target : saved[pivot + 1][edge] < target) continue;
-      const x0 = Math.min(target, lip[edge]), x1 = Math.max(target, lip[edge]);
-      if (Object.values(pp.marginPlan?.cols || {}).some(col => x0 < col.x1 && x1 > col.x0)) continue;
+      const extendsEdge = (target, original) => left ? target < original : target > original;
+      const below = saved[pivot]?.[edge];
+      // Keep a persistent saved shoulder when it exists. The short extent
+      // of a final fragment cannot supply the outer edge.
+      const hasShoulder = pivot + 1 < saved.length && extendsEdge(below, lip[edge]) &&
+        !extendsEdge(below, saved[pivot + 1][edge]);
       obstacles ||= [...obstacleBoxes, ...sideBoxes()];
       const clearance = after[0] + bounds(after, false)[1] + TS_INK_GAP;
+      const margins = Object.values(pp.marginPlan?.cols || {});
+      let sideRow = original.length - 1;
       for (let j = pivot - 1; j >= 0; j--) {
         const line = saved[j];
         const [ascent, descent] = bounds(line, true);
         const top = line[0] - ascent, bottom = line[0] + descent;
-        if (line[edge] !== lip[edge] || top < clearance) break;
+        if (top < clearance || (hasShoulder && line[edge] !== lip[edge])) break;
+        while (sideRow > 0 && original[sideRow - 1][0] >= top) sideRow--;
+        // Some sheets end before the saved Gemara reaches full width. Use
+        // the outer edge already occupied by the adjacent commentary at
+        // this height. Keep the preceding edge when the Gemara glyph box
+        // starts above the next band boundary.
+        const adjacent = original[sideRow];
+        const preceding = original[sideRow - 1] || adjacent;
+        const target = hasShoulder ? below : (top < adjacent[0] ? preceding : adjacent)[edge];
+        if (!extendsEdge(target, line[edge])) break;
+        const x0 = Math.min(target, line[edge]), x1 = Math.max(target, line[edge]);
+        if (margins.some(col => x0 < col.x1 && x1 > col.x0)) break;
         if (obstacles.some(box => overlaps(box, x0, x1, top, bottom))) break;
         const widened = lines[j].slice();
         widened[edge] = target;
         lines[j] = widened;
-        movedShoulders.add(pivot);
+        if (hasShoulder) movedShoulders.add(pivot);
       }
     }
-    if (!movedShoulders.size) return gemara;
+    if (lines.every((line, i) => line === saved[i])) return gemara;
 
     // A saved shoulder can also carry extra leading reserved for the last
     // commentary row. Close only a displaced jump in an otherwise continuous
