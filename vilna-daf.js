@@ -391,6 +391,7 @@
       if (!L.streams || typeof L.streams !== 'object' || !Array.isArray(L.regions) || L.regions.length !== lp.regions.length) bad();
       const streams = new Map();
       const gemSegs = new Set();
+      const commentaryHeads = new Map();
       for (const name of Object.keys(L.streams)) {
         const want = L.streams[name] || {};
         // <name>@<daf><side>: the same stream of the neighbouring amud (spec §8.1).
@@ -405,6 +406,20 @@
         const toks = layoutTokenStream(got.value);
         if (toks.length !== want.n || fnv1a64(toks.map(t => t.text).join(' ')) !== want.h) bad();
         streams.set(name, toks);
+        if (lang !== 'he' && want.lang !== 'he' && /^(?:rashi|tosafot)(?:@|$)/.test(name)) {
+          const heads = new Set();
+          let seg, sub, awaitingWord = false;
+          toks.forEach((token, i) => {
+            if (token.seg !== seg || token.sub !== sub) {
+              seg = token.seg; sub = token.sub; awaitingWord = true;
+            }
+            if (awaitingWord && /[\p{L}\p{N}]/u.test(token.text)) {
+              heads.add(i);
+              awaitingWord = false;
+            }
+          });
+          commentaryHeads.set(name, heads);
+        }
         info.set(name, { stream: name, block: got.block, title: got.entry.title || null,
           license: got.entry.license || null, special: !!got.entry.special, page: suffix });
       }
@@ -482,6 +497,9 @@
         }
         if (lang !== 'he' && ['gemara', 'inner', 'outer'].includes(shared.id)) {
           const breaks = new Set();
+          const isCommentary = shared.id !== 'gemara';
+          const runInEnds = new Set();
+          if (isCommentary) out.commentaryHeads = new Set();
           let offset = 0, currentStream = null, streamEnd = null;
           const lineEnds = [];
           for (const [line, ln] of lr.lines.entries()) {
@@ -490,14 +508,23 @@
               const toks = streams.get(stream);
               if (currentStream !== null && currentStream !== stream) breaks.add(offset);
               currentStream = stream;
-              streamEnd = b === toks.length || !!toks[b]?.paragraph;
-              for (let t = a; t < b; t++, offset++) if (toks[t]?.paragraph) breaks.add(offset);
+              const heads = isCommentary && commentaryHeads.get(stream);
+              streamEnd = b === toks.length || (!heads && !!toks[b]?.paragraph);
+              for (let t = a; t < b; t++, offset++) {
+                if (heads) {
+                  if (heads.has(t)) out.commentaryHeads.add(offset);
+                  const tok = toks[t], next = toks[t + 1];
+                  if (next && (tok.seg !== next.seg || tok.sub !== next.sub || next.paragraph)) runInEnds.add(offset + 1);
+                } else if (toks[t]?.paragraph) breaks.add(offset);
+              }
             }
             lineEnds.push({ line, offset });
           }
           if (streamEnd) breaks.add(offset);
           out.paragraphStarts = breaks;
           out.finalLines = new Set(lineEnds.filter(end => breaks.has(end.offset)).map(end => end.line));
+          if (runInEnds.size) out.commentaryRunInLines = new Set(lineEnds
+            .filter(end => runInEnds.has(end.offset) && !breaks.has(end.offset)).map(end => end.line));
         }
         regions.push(out);
       });
@@ -789,7 +816,7 @@
   let _tsFontsOk = false, _tsUnstable = 0;
   function tsFontsLoaded() { return typeof document !== 'undefined' && !!document.fonts && document.fonts.status === 'loaded'; }
   async function loadTranslationFonts(lang, edition) {
-    const weights = new Set([400, tsGemaraWeight(lang, edition)]);
+    const weights = new Set([400, 700, tsGemaraWeight(lang, edition)]);
     await Promise.all([...weights].map(weight =>
       document.fonts.load(`${weight} 16px ${tsFamily(lang)}`, TS_FONT_SAMPLE).catch(() => null)));
   }
@@ -3638,13 +3665,45 @@
   // their own trailing colons (Vilna style), each an inline span for hover.
   function buildCommHTML(layer, model) {
     const segs = model[layer] || [];
+    const translated = model.settings?.textLang && model.settings.textLang !== 'he' && !model.sources?.[layer]?.fallbackFrom;
     let h = '';
     segs.forEach((comments, i) => {
       for (const c of comments) {
-        h += `<span class="comment" data-layer="${layer}" data-seg="${i + 1}" tabindex="0">${c}</span> `;
+        h += `<span class="comment" data-layer="${layer}" data-seg="${i + 1}" tabindex="0">${translated ? runInCommentary(c) : c}</span> `;
       }
     });
     return h;
+  }
+
+  function runInCommentary(html) {
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const body = template.content;
+    for (const br of body.querySelectorAll('br')) br.replaceWith(' ');
+    for (const block of body.querySelectorAll('p, div')) block.replaceWith(' ', ...block.childNodes, ' ');
+    for (const bold of body.querySelectorAll('b, strong')) bold.replaceWith(...bold.childNodes);
+    const first = /\S*[\p{L}\p{N}]\S*/u.exec(body.textContent);
+    if (first) {
+      let offset = 0;
+      const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+      const parts = [];
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const end = offset + node.length;
+        if (offset < first.index + first[0].length && end > first.index) {
+          parts.push([node, Math.max(0, first.index - offset), Math.min(node.length, first.index + first[0].length - offset)]);
+        }
+        offset = end;
+      }
+      for (const [node, start, end] of parts) boldCommentaryWord(node, start, end);
+    }
+    return template.innerHTML;
+  }
+
+  function boldCommentaryWord(node, start, end) {
+    const range = document.createRange();
+    range.setStart(node, start);
+    range.setEnd(node, end);
+    range.surroundContents(el('span', 'comment-entry-word'));
   }
 
   // Margins show only the short Hebrew ref citation (as in the printed
@@ -4792,6 +4851,7 @@
 
   function buildStrictLine(ln, i, region, lookup, layer, ws) {
     const [bl, x0, x1, content] = ln;
+    let wordIndex = ws.idx + 1;
     const rf = region.face != null ? region.face : 0;
     const vl = el('div', `vl f${rf}`);
     vl.dataset.line = String(i);
@@ -4827,6 +4887,17 @@
       }
       appendRunText(vr, t == null ? '' : String(t), ws, lookup, layer);
       vl.appendChild(vr);
+    }
+    if (region.commentaryHeads?.size) {
+      const walker = document.createTreeWalker(vl, NodeFilter.SHOW_TEXT);
+      const heads = [];
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        for (const match of node.data.matchAll(/\S+/g)) {
+          if (region.commentaryHeads.has(wordIndex)) heads.push([node, match.index, match.index + match[0].length]);
+          wordIndex++;
+        }
+      }
+      for (const [node, start, end] of heads.reverse()) boldCommentaryWord(node, start, end);
     }
     return vl;
   }
@@ -5276,8 +5347,16 @@
   // supplies each slot's baseline and column edges.
   // Keep region-level word indices (and therefore source links) unchanged.
   function repackTranslatedRegion(region, faces, lang, edition, flowKeys) {
-    const lines = region.lines;
-    if (!['gemara', 'inner', 'outer'].includes(region.id) || !Array.isArray(lines) || lines.length < 2) return region;
+    const original = region.lines;
+    if (!['gemara', 'inner', 'outer'].includes(region.id) || !Array.isArray(original) || original.length < 2) return region;
+    const lines = region.commentaryRunInLines?.size
+      ? original.map((line, i) => {
+        const prev = original[i - 1], next = original[i + 1];
+        if (!region.commentaryRunInLines.has(i) || !prev || !next ||
+            prev[1] !== next[1] || prev[2] !== next[2] || line[1] < prev[1] || line[2] > prev[2]) return line;
+        // Only restore a shortened row surrounded by the same saved band.
+        return [line[0], prev[1], prev[2], ...line.slice(3)];
+      }) : original;
     const faceIndex = lines[0]?.[3]?.[0]?.[0];
     const face = faces[faceIndex];
     if (!face || face.wf.css !== tsFamily(lang)) return region;
@@ -5317,7 +5396,8 @@
     const tracking = lang === 'yi' ? 0 : lang === 'ko' ? TRANSLATED_SPACING.hangulLetterMax : TRANSLATED_SPACING.letterMax;
     const sums = [0], letters = [0];
     for (let i = 0; i < words.length; i++) {
-      sums.push(sums[i] + tsAdvance(face.wf.css, size, words[i], weight) + (keyWidths.get(i) || 0));
+      const wordWeight = region.commentaryHeads?.has(i) ? 700 : weight;
+      sums.push(sums[i] + tsAdvance(face.wf.css, size, words[i], wordWeight) + (keyWidths.get(i) || 0));
       letters.push(letters[i] + graphemeCount(words[i]));
     }
     // Dynamic programming over the fixed Vilna line slots. Prefer breaks
@@ -5625,7 +5705,12 @@
             paragraphStarts.add(count);
             blockFinalLines.add(original.length - 1);
           }
-          const packed = repackTranslatedRegion({ ...region, lines: original, paragraphStarts, finalLines: blockFinalLines },
+          const commentaryHeads = new Set([...region.commentaryHeads || []]
+            .filter(p => p >= offset && p < offset + count).map(p => p - offset));
+          const commentaryRunInLines = new Set([...region.commentaryRunInLines || []]
+            .filter(line => line >= first && line < bounds[i]).map(line => line - first));
+          const packed = repackTranslatedRegion({ ...region, lines: original, paragraphStarts,
+            finalLines: blockFinalLines, commentaryHeads, commentaryRunInLines },
             faces, ms.lang, edition, flowKeys);
           lines.push(...packed.lines);
           for (const line of packed.finalLines || []) finalLines.add(first + line);
@@ -6079,18 +6164,24 @@
     };
     // Column state: free stretches (between obstacles) and the cursor (stretch k, y).
     const state = {};
-    for (const side of ['R', 'L']) {
-      const col = plan.cols[side];
-      if (!col) continue;
-      const x0 = col.x0, x1 = col.x1;
-      const top = col.top, bottom = opt.colBottom;
-      const blocked = obst.filter(o => o.r > x0 - STACK.PAD_X && o.l < x1 + STACK.PAD_X && o.b > top && o.t < bottom)
+    const bottom = opt.colBottom;
+    const touches = (o, x0, x1) => o.r > x0 - STACK.PAD_X && o.l < x1 + STACK.PAD_X;
+    const makeColumn = (side, col, top) => {
+      const { x0, x1 } = col;
+      const blocked = obst.filter(o => touches(o, x0, x1) && o.b > top && o.t < bottom)
         .map(o => [o.t - STACK.GAP, o.b + STACK.GAP]).sort((p, q) => p[0] - q[0]);
       const free = [];
       let cur = top;
       for (const [a, b] of blocked) { if (a > cur && a - cur >= STACK.MIN_FREE) free.push([cur, a]); cur = Math.max(cur, b); }
       if (bottom - cur >= STACK.MIN_FREE) free.push([cur, bottom]);
-      state[side] = { side, col, x0, x1, W: x1 - x0, free, k: 0, y: free.length ? free[0][0] : bottom, above: false };
+      return { side, col, x0, x1, W: x1 - x0, free, k: 0, y: free.length ? free[0][0] : bottom, above: false };
+    };
+    for (const side of ['R', 'L']) {
+      const other = plan.cols[side === 'R' ? 'L' : 'R'];
+      const col = plan.cols[side] || (opt.translated && other && {
+        x0: plan.pw - other.x1, x1: plan.pw - other.x0, top: other.top,
+      });
+      if (col) state[side] = makeColumn(side, col, col.top);
     }
     const goNext = st => { st.k++; if (st.k < st.free.length) st.y = st.free[st.k][0]; };
     // The cursor never moves up: a block that went on below a fixed block keeps its place above the next one.
@@ -6195,16 +6286,22 @@
     // Then the free core area under the last printed line of the sheet (a short last sheet), in columns of
     // about 120 pt between the margin columns, in reading order; only then the continuation sheet.
     if (still.length && state.L && state.R) {
-      const ax0 = state.L.x1 + 2 * STACK.GAP, ax1 = state.R.x0 - 2 * STACK.GAP, bottom = opt.colBottom;
+      const ax0 = state.L.x1 + 2 * STACK.GAP, ax1 = state.R.x0 - 2 * STACK.GAP;
       const inArea = obst.filter(o => o.r > ax0 && o.l < ax1 && o.t < bottom);
-      const top = (inArea.length ? Math.max(...inArea.map(o => o.b)) : state.L.col.top) + 3 * STACK.GAP;
-      if (bottom - top >= 30 && ax1 - ax0 >= 60) {
+      const areaTop = (inArea.length ? Math.max(...inArea.map(o => o.b)) : state.L.col.top) + 3 * STACK.GAP;
+      if (ax1 - ax0 >= 60 && (opt.translated || bottom - areaTop >= 30)) {
         const n = Math.max(1, Math.floor((ax1 - ax0 + 3 * STACK.GAP) / (120 + 3 * STACK.GAP)));
         const w = (ax1 - ax0 - (n - 1) * 3 * STACK.GAP) / n;
         const area = [];
         for (let i = 0; i < n; i++) {
-          const x0 = ax0 + i * (w + 3 * STACK.GAP);
-          area.push({ side: 'B', col: { x0, x1: x0 + w, top }, x0, x1: x0 + w, W: w, free: [[top, bottom]], k: 0, y: top, above: false });
+          const x0 = ax0 + i * (w + 3 * STACK.GAP), x1 = x0 + w;
+          const busy = opt.translated ? inArea.filter(o => touches(o, x0, x1)) : inArea;
+          const top = opt.translated ? Math.max(state.L.col.top, ...busy.map(o => o.b)) + 3 * STACK.GAP : areaTop;
+          if (bottom - top >= 30) {
+            const col = { x0, x1, top };
+            area.push(opt.translated ? makeColumn('B', col, top) :
+              { side: 'B', col, x0, x1, W: w, free: [[top, bottom]], k: 0, y: top, above: false });
+          }
         }
         if (opt.dir === 'rtl') area.reverse();
         let ai = 0;
@@ -6280,7 +6377,10 @@
       items[side].push(mkItem(id, ref.face != null ? ref.face : 0, ref.titleFace != null ? ref.titleFace : null));
       seen.add(id);
     }
-    const colBottom = ms ? TSHEET.CORE_BOTTOM : Math.max(lowestPt, ...Object.values(plan.cols).flatMap(c => c.blocks.map(b => b.bottom)));
+    // Use the full printable height on translated sheets, retaining a
+    // bottom inset equal to the top inset of the translated text frame.
+    const colBottom = ms ? Math.max(TSHEET.CORE_BOTTOM, pp.page.h - TSHEET.CORE_TOP) :
+      Math.max(lowestPt, ...Object.values(plan.cols).flatMap(c => c.blocks.map(b => b.bottom)));
     const fontVars = ms ? { '--font-gemara': tsFamily(ms.lang), '--font-rashi': tsFamily(ms.lang) } : null;
     // Every face the stack text needs is loaded before it is measured (a late face would reflow it).
     const sample = [...new Set(Object.values(items).flat().flatMap(it => [it.title || '', ...(it.nodes || []).map(n => n.textContent)])
@@ -6307,7 +6407,7 @@
     await document.fonts.ready;
     probe.remove();
     const res = stackMargins(sheet, plan, items, ppt, { colBottom, dir: ms ? ms.dir : 'rtl', fontVars,
-      spill: !ms || ms.last, contLabel: ms ? ` ${ms.titles.cont}` : ' (המשך)' });
+      translated: !!ms, spill: true, contLabel: ms ? ` ${ms.titles.cont}` : ' (המשך)' });
     const moved = [];
     for (const lo of res.leftover) {
       if (ms && !ms.last) { carry[lo.item.id] = lo.nodes; continue; }

@@ -250,6 +250,8 @@ html, body { overflow-x: hidden; }
   font-weight: var(--translation-gemara-weight);
 }
 
+.comment-entry-word { font-weight: 700; }
+
 /* Dibbur hamatchil */
 .stream-rashi b, .stream-tosafot b,
 .stream-rashi strong, .stream-tosafot strong {
