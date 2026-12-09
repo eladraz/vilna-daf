@@ -716,6 +716,19 @@
     const sig = Number(fr.stretch) || TSHEET.SIGMA;
     const x0f = fr.x0f != null ? Number(fr.x0f) : TSHEET.X0F;
     const plan = marginPlanOf(lp, x => x0f + (x - TSHEET.X0F) * sig);
+    // Compact tables reserve indices 0–3 for explicit run faces. The shared Hebrew
+    // page still supplies the margin face sizes in its own index order.
+    const compactFaces = layer.build.rule === 'tsplit/2' && layer.faces.length === 4 &&
+      layer.faces.every(([stack]) => /^['"]/.test(String(stack)));
+    const firstMarginFace = faces.length;
+    const marginFace = index => index == null ? null : firstMarginFace + index;
+    if (compactFaces) {
+      for (const [, size] of lp.faces) faces.push([tsFamily(lang), Number(size) * Number(layer.build.k)]);
+      if (plan) for (const column of Object.values(plan.cols)) for (const block of column.blocks) {
+        block.face = marginFace(block.face);
+        block.titleFace = marginFace(block.titleFace);
+      }
+    }
     if (layer.marginText != null && (typeof layer.marginText !== 'object' || Array.isArray(layer.marginText))) return bad('schema');
     for (const [si, sh] of layer.sheets.entries()) {
       if (!sh || !Array.isArray(sh.regions)) return bad('schema');
@@ -726,6 +739,14 @@
         streams: layer.streams, faces, regions: sh.regions, marginText: si === 0 ? (layer.marginText || null) : null,
       }, opts);
       if (!page) return bad('hydrate');
+      if (compactFaces) for (const region of page.regions) {
+        if (region.kind === 'margin') {
+          region.face = marginFace(region.face);
+          if (region.titleFace != null) region.titleFace = marginFace(region.titleFace);
+        } else {
+          region.face = region.id === 'inner' || region.id === 'outer' ? 1 : 0;
+        }
+      }
       page.carryIn = sh.carryIn || null;
       // tsplit/2: headings, dividers and column titles (block ids from the engine's closed list, never text)
       if (sh.marks != null) {
@@ -2616,6 +2637,17 @@
   /** A layout that exists but is rejected: the page falls back to adaptive with this diagnostic reason. */
   function layoutUnusable(reason) { return { layoutUnusable: true, reason: String(reason || 'unknown') }; }
 
+  // Shekalim has no scanned Vilna base. Its saved translations share this frame
+  // and carry the complete text geometry in their individual layer files.
+  function shekalimTranslationBase(page, side) {
+    const ids = ['header.title', 'header.daf', 'chapterWord', 'gemara', 'inner', 'outer', 'catchword'];
+    return {
+      schema: LAYOUT_SCHEMA, profileId: 'vilna-ref1', tractateKey: 'Shekalim', daf: Number(page), side,
+      page: { w: 643.575, h: 992.575 }, faces: [['FrankRuhl', 13.68], ['RashiScript', 11.16]],
+      regions: ids.map(id => ({ id, face: id === 'inner' || id === 'outer' ? 1 : 0 })),
+    };
+  }
+
   /**
    * Published layout (no local profiles): index → edition profile → page (+ sibling layer for a
    * translation) → neighbouring offline stores that the layer references → hydration.
@@ -2646,8 +2678,9 @@
       if (!layer) return null;
       if (layer.schema !== LAYOUT_LAYER_SCHEMA && layer.schema !== LAYOUT_LAYER2_SCHEMA) return layoutUnusable('schema');
     }
+    const fullWidthTranslation = tractate === 'Shekalim' && lang !== 'he';
     const [lp, edition, store] = await Promise.all([
-      fetchJSONQuiet(`${dir}/${daf}.json`),
+      fullWidthTranslation ? shekalimTranslationBase(page, side) : fetchJSONQuiet(`${dir}/${daf}.json`),
       layoutEdition(base, id),
       Promise.resolve(storeP).then(s => s, () => null),
     ]);
@@ -2674,7 +2707,7 @@
         // The box shows the chapter's name in the target language (data/offline/chapter-names.json); the Hebrew chapter word if the
         // table has no entry. The Gemara flow itself starts at its first token.
         const names = await loadChapterNames();
-        const text = chapterNameIn(names, tractate, lang, { at: `${page}${side}` }) || hebrewChapterWord(lp);
+        const text = chapterNameIn(names, tractate, lang, { at: `${page}${side}` }) || (fullWidthTranslation ? store?.page?.chapter?.name : hebrewChapterWord(lp));
         if (text) p0.ornaments = [{ k: 'image', b: p0.chapterBoxGeom, text, fam: tsFamily(lang) }];
       }
       const gemaraSrc = store && store.printSources && store.printSources.gemara;
@@ -6014,7 +6047,13 @@
     // Fit the active translation before writing its lines. Do not fetch fonts
     // unique to other languages on the viewer's rendering path.
     await loadTranslationFonts(lang, edition);
-    const T = TSHEET_I18N[lang] || TSHEET_I18N.en;
+    const T = Object.assign({}, TSHEET_I18N[lang] || TSHEET_I18N.en);
+    // Shekalim's two Yerushalmi commentaries occupy the positions normally called Rashi and Tosafot.
+    // Use the source's actual names on translated strict sheets; Hebrew adaptive pages already do so.
+    if (model.columnLabels) for (const block of ['rashi', 'tosafot']) {
+      const title = columnLabel(model, block, isLtrLang(lang));
+      if (title) T[block] = title;
+    }
     const tractateTitle = (lang === 'yi' ? model.tractateHe : model.tractate) || pages[0].tractateKey.replace(/_/g, ' ');
     const full = buildKeyIndex(model);
     const home = new Map();
