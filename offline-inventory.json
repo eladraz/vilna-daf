@@ -1,5 +1,5 @@
 {
-  "revision": "2261575f0dc3770c356d00c5",
+  "revision": "f0186ef014129be41bb4553d",
   "shell": [
     "LICENSE.md",
     "assets/app-icon-192.png",
@@ -11381,7 +11381,7 @@
       "revision": "7bade586d6a7b72d4efea73d"
     },
     "Zevachim": {
-      "bytes": 23500932,
+      "bytes": 41128124,
       "dirs": {
         "data/offline/Zevachim": [
           "100a.json",
@@ -11864,7 +11864,7 @@
           "9b.json"
         ]
       },
-      "revision": "a7981f4c2658ebac11ab9c03"
+      "revision": "9cd0833353ec0078c246dcd6"
     }
   },
   "version": 1
