@@ -306,11 +306,17 @@
   function layoutTokenStream(value) {
     const out = [];
     const leaf = (x, seg, sub) => {
-      const t = String(x == null ? '' : x)
-        .replace(/<br\s*\/?>/gi, ' ')
-        .replace(/<[^>]*>/g, '')
-        .replace(/&(nbsp|amp|lt|gt|quot|#39);/g, (m, k) => LAYOUT_ENTITIES[k]);
-      for (const text of t.split(/\s+/)) if (text) out.push({ text, seg, sub });
+      const paragraphs = String(x == null ? '' : x).split(/<br\s*\/?>/gi);
+      let paragraph = false;
+      for (const [index, part] of paragraphs.entries()) {
+        const plain = part.replace(/<[^>]*>/g, '')
+          .replace(/&(nbsp|amp|lt|gt|quot|#39);/g, (m, k) => LAYOUT_ENTITIES[k]);
+        paragraph ||= index > 0;
+        for (const text of plain.split(/\s+/)) if (text) {
+          out.push({ text, seg, sub, paragraph });
+          paragraph = false;
+        }
+      }
     };
     const deep = (x, seg, sub) => {
       if (Array.isArray(x)) for (const y of x) deep(y, seg, sub);
@@ -473,6 +479,25 @@
             }
           });
           out.segStarts = starts;
+        }
+        if (lang !== 'he' && ['gemara', 'inner', 'outer'].includes(shared.id)) {
+          const breaks = new Set();
+          let offset = 0, currentStream = null, streamEnd = null;
+          const lineEnds = [];
+          for (const [line, ln] of lr.lines.entries()) {
+            if (!Array.isArray(ln[3])) continue;
+            for (const run of ln[3]) for (const [stream, a, b] of run[1]?.r || []) {
+              const toks = streams.get(stream);
+              if (currentStream !== null && currentStream !== stream) breaks.add(offset);
+              currentStream = stream;
+              streamEnd = b === toks.length || !!toks[b]?.paragraph;
+              for (let t = a; t < b; t++, offset++) if (toks[t]?.paragraph) breaks.add(offset);
+            }
+            lineEnds.push({ line, offset });
+          }
+          if (streamEnd) breaks.add(offset);
+          out.paragraphStarts = breaks;
+          out.finalLines = new Set(lineEnds.filter(end => breaks.has(end.offset)).map(end => end.line));
         }
         regions.push(out);
       });
@@ -739,7 +764,9 @@
 
   // Builders can supply the edition in frame.edition; older builder inputs use the published Vilna weight.
   function tsGemaraWeight(lang, edition) {
-    if (lang !== 'yi') return lang === 'he' ? 400 : 600;
+    if (lang === 'he') return 400;
+    if (lang === 'ko') return 600;
+    if (lang !== 'yi') return 500;
     return edition ? webFontFor(edition, 'sq-text').wght : 650;
   }
 
@@ -761,15 +788,14 @@
     '가나다라마바사아자차카타파하 수장';
   let _tsFontsOk = false, _tsUnstable = 0;
   function tsFontsLoaded() { return typeof document !== 'undefined' && !!document.fonts && document.fonts.status === 'loaded'; }
+  async function loadTranslationFonts(lang, edition) {
+    const weights = new Set([400, tsGemaraWeight(lang, edition)]);
+    await Promise.all([...weights].map(weight =>
+      document.fonts.load(`${weight} 16px ${tsFamily(lang)}`, TS_FONT_SAMPLE).catch(() => null)));
+  }
   async function tsFontsReady() {
     if (typeof document === 'undefined' || !document.fonts) return false;
-    const fams = new Set();
-    for (const st of Object.values(TSHEET.FAMILY)) {
-      for (const n of st.split(',')) fams.add(n.trim().replace(/^['"]|['"]$/g, ''));
-    }
-    for (const fam of fams) {
-      try { await document.fonts.load(`16px "${fam}"`, TS_FONT_SAMPLE); } catch (e) { /* a missing family is reported by the font check */ }
-    }
+    await Promise.all(['en', 'ko', 'yi'].map(lang => loadTranslationFonts(lang)));
     await document.fonts.ready;
     _tsAdv.clear(); _tsInk.clear(); _tsBase.clear();
     _tsFontsOk = tsFontsLoaded();
@@ -4228,6 +4254,10 @@
     // The stylesheet keys its translation-only font fallbacks off this; the
     // Hebrew page must keep the exact pre-translation stacks.
     sheet.dataset.textLang = s.textLang && s.textLang !== 'he' ? s.textLang : 'he';
+    if (sheet.dataset.textLang !== 'he') {
+      sheet.lang = sheet.dataset.textLang;
+      sheet.style.setProperty('--translation-gemara-weight', String(tsGemaraWeight(sheet.lang)));
+    }
     if (s.fontScale && s.fontScale !== 1) sheet.style.setProperty('--us', String(s.fontScale));
     const commFam = fontFamilyCSS(s.commFont, 'rashi');
     const gemFam = fontFamilyCSS(s.gemaraFont, 'frank');
@@ -4632,7 +4662,7 @@
   const KNOWN_FAMILIES = new Set(['FrankRuhl', 'RashiScript']);
   const _fontFaceLoads = {};
   const FIT = { wsMin: -0.12, wsMax: 1.2, lsMin: -0.03, lsMax: 0.06, tolPx: 0.25, sxTolPx: 0.3 };
-  const TRANSLATED_SPACING = { wordMin: -0.12, wordMax: 0.20, hangulLetterMax: 0.04 };
+  const TRANSLATED_SPACING = { wordMin: -0.12, wordMax: 0.52, hangulLetterMax: 0.04, hangulOutlierLetterMax: 0.08, letterMax: 0.035, scaleMin: 0.92, scaleMax: 1.055 };
 
   /**
    * Measured fallback web-font fit per script, used only for a typeface the
@@ -4765,6 +4795,7 @@
     const rf = region.face != null ? region.face : 0;
     const vl = el('div', `vl f${rf}`);
     vl.dataset.line = String(i);
+    if (region.finalLines?.has(i)) vl.dataset.paragraphEnd = '1';
     vl.dataset.bl = String(bl);
     vl.dataset.x0 = String(x0);
     vl.dataset.x1 = String(x1);
@@ -5126,7 +5157,7 @@
       if (!u.n0 || u.target <= 0) continue;
       const d = u.target - u.n0;
       if (u.shrinkOnly) { if (d < 0) u.mode = 'sx'; continue; }
-      if (Math.abs(d) < FIT.tolPx) continue;
+      if (Math.abs(d) < (translated ? 0.01 : FIT.tolPx)) continue;
       if (!translated && u.anchored && u.spaces) {
         // Words already sit at their reference widths and the print's gaps are
         // uniform, so the whole difference is word gap — whatever its size.
@@ -5140,12 +5171,18 @@
         const wordMin = TRANSLATED_SPACING.wordMin * u.fs, wordMax = TRANSLATED_SPACING.wordMax * u.fs;
         if (d > 0) {
           const hangul = /[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/.test(u.text);
-          const letters = hangul ? Math.max(0, u.chars - u.spaces - 1) : 0;
-          const letterMax = TRANSLATED_SPACING.hangulLetterMax * u.fs;
-          // Sparse and final lines remain at their natural reading edge.
-          if (d > wordMax * u.spaces + letterMax * letters) continue;
-          if (letters) u.ls = Math.min(letterMax, d / (letters + 2 * u.spaces));
-          if (u.spaces) u.ws = Math.min(wordMax, (d - u.ls * letters) / u.spaces);
+          const letters = sheet.lang === 'yi' ? 0 : Math.max(0, u.chars - 1);
+          const hangulLimit = u.spaces && d > u.spaces * u.fs + TRANSLATED_SPACING.hangulLetterMax * letters * u.fs
+            ? TRANSLATED_SPACING.hangulOutlierLetterMax : TRANSLATED_SPACING.hangulLetterMax;
+          const letterMax = (hangul ? hangulLimit : TRANSLATED_SPACING.letterMax) * u.fs;
+          if (u.box.dataset.paragraphEnd) continue;
+          u.letterMax = letterMax;
+          u.letters = letters;
+          // Allocate spacing within the preferred range before changing glyph width.
+          const extra = Math.min(d, wordMax * u.spaces + letterMax * letters);
+          if (letters) u.ls = Math.min(letterMax, extra / (letters + 6 * u.spaces));
+          if (u.spaces) u.ws = Math.min(wordMax, (extra - u.ls * letters) / u.spaces);
+          if (letters && u.ws === wordMax) u.ls = Math.min(letterMax, (extra - u.ws * u.spaces) / letters);
         } else if (u.spaces) u.ws = Math.max(wordMin, ws0);
         else continue;
         u.mode = 'tj';
@@ -5175,9 +5212,13 @@
     for (const u of units) {
       if (u.mode === 'tj') {
         const r = u.target - u.n1;
+        const oldWs = u.ws;
         if (u.spaces) u.ws = clampN(u.ws + r / u.spaces,
           TRANSLATED_SPACING.wordMin * u.fs, TRANSLATED_SPACING.wordMax * u.fs);
-        else u.ls = clampN(u.ls + r / Math.max(1, u.chars - 1), 0, TRANSLATED_SPACING.hangulLetterMax * u.fs);
+        if (u.letters) {
+          const residual = r - (u.ws - oldWs) * u.spaces;
+          u.ls = clampN(u.ls + residual / u.letters, 0, u.letterMax);
+        }
       } else if (u.mode === 'ws') {
         const ws = u.ws + (u.target - u.n1) / u.spaces;
         if (u.wide || (ws >= FIT.wsMin * u.fs && ws <= FIT.wsMax * u.fs)) u.ws = ws;
@@ -5193,7 +5234,16 @@
     for (const u of units) {
       if (!u.n2 || u.target <= 0) continue;
       const r = u.target - u.n2;
-      const fitResidual = translated ? r < -FIT.sxTolPx : u.mode !== 'none' && Math.abs(r) > FIT.sxTolPx;
+      const justify = translated && u.mode === 'tj' && u.spaces && !u.box.dataset.paragraphEnd;
+      const expand = justify && r > 0.01;
+      if (expand && u.target / u.n2 > TRANSLATED_SPACING.scaleMax) {
+        // Keep the glyph expansion bounded. A remaining gap is assigned to
+        // whitespace, never to letter spacing or to the entire line box.
+        u.ws += (u.target / TRANSLATED_SPACING.scaleMax - u.n2) / u.spaces;
+        setSpacing(u);
+        u.n2 = u.measure();
+      }
+      const fitResidual = translated ? r < -(justify ? 0.01 : FIT.sxTolPx) || expand : u.mode !== 'none' && Math.abs(r) > FIT.sxTolPx;
       if (u.shrinkOnly ? r < 0 : fitResidual) {
         u.sx = u.target / u.n2;
         u.mode = 'sx';
@@ -5222,12 +5272,12 @@
     return o;
   }
 
-  // Repack plain translated streams that were split into consecutive sparse
-  // lines. The layer still supplies each slot's baseline and column edges.
+  // Optimize breaks in plain translated streams. The published layer still
+  // supplies each slot's baseline and column edges.
   // Keep region-level word indices (and therefore source links) unchanged.
   function repackTranslatedRegion(region, faces, lang, edition, flowKeys) {
     const lines = region.lines;
-    if (!['gemara', 'inner', 'outer'].includes(region.id) || !Array.isArray(lines) || lines.length < 4) return region;
+    if (!['gemara', 'inner', 'outer'].includes(region.id) || !Array.isArray(lines) || lines.length < 2) return region;
     const faceIndex = lines[0]?.[3]?.[0]?.[0];
     const face = faces[faceIndex];
     if (!face || face.wf.css !== tsFamily(lang)) return region;
@@ -5263,33 +5313,74 @@
         keyWidths.set(index, (keyCounts.get(mark.seg) || 0) * size * TSHEET.KEY_EM);
       }
     }
-    const sparse = slots.map(slot => {
-      const gaps = Math.max(0, slot.end - slot.start - 1);
-      let width = tsAdvance(face.wf.css, size, words.slice(slot.start, slot.end).join(' '), weight);
-      for (let i = slot.start; keyWidths.size && i < slot.end; i++) width += keyWidths.get(i) || 0;
-      return slot.width - width > Math.max(slot.width * 0.32, gaps * TRANSLATED_SPACING.wordMax * size);
-    });
-    const firstSparse = sparse.findIndex((short, i) => short && sparse[i + 1] && i < slots.length - 2);
-    if (firstSparse < 0) return region;
-
-    let end = slots[firstSparse].start;
-    const packed = lines.slice(0, firstSparse);
-    const starts = (region.segStarts || []).filter(mark => mark.line < firstSparse);
-    for (let i = firstSparse; i < slots.length; i++) {
-      const start = end;
-      let width = 0;
-      while (end < words.length) {
-        const next = width + tsAdvance(face.wf.css, size, words[end], weight) +
-          (keyWidths.get(end) || 0) + (end > start ? space : 0);
-        if (next > slots[i].width) break;
-        width = next;
-        if (marks.has(end)) starts.push({ line: i, word: end - start, seg: marks.get(end) });
-        end++;
+    const paragraphStarts = region.paragraphStarts || new Set();
+    const tracking = lang === 'yi' ? 0 : lang === 'ko' ? TRANSLATED_SPACING.hangulLetterMax : TRANSLATED_SPACING.letterMax;
+    const sums = [0], letters = [0];
+    for (let i = 0; i < words.length; i++) {
+      sums.push(sums[i] + tsAdvance(face.wf.css, size, words[i], weight) + (keyWidths.get(i) || 0));
+      letters.push(letters[i] + graphemeCount(words[i]));
+    }
+    // Dynamic programming over the fixed Vilna line slots. Prefer breaks
+    // that reach both edges with bounded spacing and never cross paragraphs.
+    const chooseBreaks = minScale => {
+      const choices = Array.from({ length: slots.length }, () => new Map());
+      let following = new Map([[words.length, 0]]);
+      for (let i = slots.length - 1; i >= 0; i--) {
+        const current = new Map([[words.length, 0]]);
+        const target = slots[i].width;
+        for (let a = 0; a < words.length; a++) {
+          let best = Infinity;
+          for (let b = a + 1; b <= words.length; b++) {
+            const gaps = b - a - 1;
+            const natural = sums[b] - sums[a] + gaps * space;
+            const deficit = (target - natural) / size;
+            const tightened = natural + gaps * TRANSLATED_SPACING.wordMin * size;
+            const scale = tightened > 0 ? target / tightened : 1;
+            if (scale < minScale) break;
+            const final = paragraphStarts.has(b);
+            const next = following.get(b);
+            if (next !== undefined) {
+              const room = gaps * TRANSLATED_SPACING.wordMax + Math.max(0, letters[b] - letters[a] - 1) * tracking;
+              const expansion = gaps ? target * (1 - 1 / TRANSLATED_SPACING.scaleMax) / size : 0;
+              const excess = final ? 0 : Math.max(0, deficit - room - expansion);
+              const stress = deficit < 0 ? deficit / Math.max(1, gaps + target / size * .1) : final ? 0 :
+                deficit / Math.max(1, gaps + (letters[b] - letters[a]) * tracking * 5);
+              const contraction = Math.max(0, TRANSLATED_SPACING.scaleMin - scale);
+              const cost = next + 1 + 18000 * contraction ** 2 + 120 * (excess / Math.max(1, gaps)) ** 3 + 8 * stress ** 2 +
+                (!gaps && a > 0 ? (final ? 3 : 16) : 0);
+              if (cost < best) { best = cost; choices[i].set(a, b); }
+            }
+            if (final) break;
+          }
+          if (Number.isFinite(best)) current.set(a, best);
+        }
+        following = current;
       }
+      return following.has(0) ? choices : null;
+    };
+    const choices = chooseBreaks(.90) || chooseBreaks(.86);
+    if (!choices) {
+      // If the original slot set cannot be rebroken, keep the textual
+      // paragraph endings even when its original breaks must be retained.
+      const finalLines = new Set();
+      slots.forEach((slot, i) => {
+        if (paragraphStarts.has(slot.end)) finalLines.add(i);
+      });
+      return { ...region, finalLines };
+    }
+
+    let end = 0;
+    const packed = [], starts = [], finalLines = new Set();
+    for (let i = 0; i < slots.length; i++) {
+      const start = end;
+      end = choices[i].get(start) ?? start;
+      for (let w = start; w < end; w++) {
+        if (marks.has(w)) starts.push({ line: i, word: w - start, seg: marks.get(w) });
+      }
+      if (paragraphStarts.has(end)) finalLines.add(i);
       packed.push([...lines[i].slice(0, 3), [[faceIndex, words.slice(start, end).join(' ')]]]);
     }
-    if (end !== words.length) return region;
-    return role === 'gemara' ? { ...region, lines: packed, segStarts: starts } : { ...region, lines: packed };
+    return { ...region, lines: packed, finalLines, ...(role === 'gemara' ? { segStarts: starts } : {}) };
   }
 
   async function renderStrict(container, rawModel, pp, edition, env) {
@@ -5360,10 +5451,39 @@
     // A translated sheet shows only the apparatus entries whose anchor segment it holds (renderStrictSheets).
     if (ms && flowKeys) for (const b of Object.keys(flowKeys)) flowKeys[b].entries = flowKeys[b].entries.filter(e => ms.keep(b, e));
     if (ms) {
-      // Stacked commentary headings and dividers occupy fixed slots within a column.
-      const stacked = new Set((pp.marks || []).filter(m => m.t !== 'title').map(m => m.region));
-      pp = { ...pp, regions: pp.regions.map(r => stacked.has(r.id)
-        ? r : repackTranslatedRegion(r, faces, ms.lang, edition, flowKeys)) };
+      const repack = region => {
+        const headings = (pp.marks || []).filter(m => m.t === 'head' && m.region === region.id);
+        if (!headings.length || !region.lines?.length) return repackTranslatedRegion(region, faces, ms.lang, edition, flowKeys);
+        // Keep each commentary under its own heading and above the next divider.
+        const starts = headings.map(m => region.lines.findIndex(line => line[0] > m.y)).filter(i => i > 0);
+        const bounds = [0, ...new Set(starts), region.lines.length];
+        const lines = [], finalLines = new Set();
+        let offset = 0;
+        for (let i = 1; i < bounds.length; i++) {
+          const first = bounds[i - 1];
+          const original = region.lines.slice(first, bounds[i]);
+          const count = original.reduce((n, line) => {
+            const runs = line[3];
+            const text = Array.isArray(runs) ? runs.map(run => run[1]).join('') : runs;
+            return n + (text?.match(/\S+/g)?.length || 0);
+          }, 0);
+          const paragraphStarts = new Set([...region.paragraphStarts || []]
+            .filter(p => p >= offset && p <= offset + count).map(p => p - offset));
+          const blockFinalLines = new Set([...region.finalLines || []]
+            .filter(line => line >= first && line < bounds[i]).map(line => line - first));
+          if (i < bounds.length - 1) {
+            paragraphStarts.add(count);
+            blockFinalLines.add(original.length - 1);
+          }
+          const packed = repackTranslatedRegion({ ...region, lines: original, paragraphStarts, finalLines: blockFinalLines },
+            faces, ms.lang, edition, flowKeys);
+          lines.push(...packed.lines);
+          for (const line of packed.finalLines || []) finalLines.add(first + line);
+          offset += count;
+        }
+        return { ...region, lines, finalLines };
+      };
+      pp = { ...pp, regions: pp.regions.map(repack) };
     }
     // Margin stacks (spec §9.12) replace the fixed apparatus slots on a layout page: on a Hebrew page when any
     // apparatus block has entries (pd mode shows none, so a pd page is unchanged), on every translated sheet.
@@ -5650,10 +5770,7 @@
     const lang = env.lang || 'en';
     // Fit the active translation before writing its lines. Do not fetch fonts
     // unique to other languages on the viewer's rendering path.
-    const weights = new Set([400, tsGemaraWeight(lang, edition)]);
-    await Promise.all([...weights].map(async weight => {
-      try { await document.fonts.load(`${weight} 16px ${tsFamily(lang)}`, TS_FONT_SAMPLE); } catch (error) { /* fallback face */ }
-    }));
+    await loadTranslationFonts(lang, edition);
     const T = TSHEET_I18N[lang] || TSHEET_I18N.en;
     const tractateTitle = (lang === 'yi' ? model.tractateHe : model.tractate) || pages[0].tractateKey.replace(/_/g, ' ');
     const full = buildKeyIndex(model);
@@ -6616,6 +6733,11 @@
     for (const f of fams) {
       jobs.push(document.fonts.load(`16px ${f}`, probe).catch(() => null));
       jobs.push(document.fonts.load(`700 16px ${f}`, probe).catch(() => null));
+    }
+    const gemara = sheet.querySelector('.stream-gemara');
+    if (gemara && sheet.dataset.textLang !== 'he') {
+      const {fontWeight, fontFamily} = getComputedStyle(gemara);
+      jobs.push(document.fonts.load(`${fontWeight} 16px ${fontFamily}`, probe).catch(() => null));
     }
     await Promise.all(jobs);
     await document.fonts.ready;

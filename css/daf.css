@@ -241,10 +241,14 @@ html, body { overflow-x: hidden; }
 }
 
 .page-sheet[data-text-lang]:not([data-text-lang="he"]) .stream {
-  text-align: start;
-  text-align-last: auto;
+  text-align: justify;
+  text-align-last: start;
+  text-wrap: pretty;
+  hyphens: auto;
 }
-.page-sheet[data-text-lang]:not([data-text-lang="he"], [data-text-lang="yi"]) .stream-gemara { font-weight: 600; }
+.page-sheet[data-text-lang]:not([data-text-lang="he"], [data-text-lang="yi"]) .stream-gemara:not([lang="he"]) {
+  font-weight: var(--translation-gemara-weight);
+}
 
 /* Dibbur hamatchil */
 .stream-rashi b, .stream-tosafot b,
@@ -1156,7 +1160,12 @@ html.vilna-compare .catchword { opacity: 1; }
 .page-sheet.tsheet-ltr .vl:not(.vl-he) .vr-abs { transform-origin: left center; }
 .page-sheet.tsheet-ltr .vl.vl-he, .page-sheet.tsheet-ltr .vl.vl-he .vr { direction: rtl; text-align: right; }
 .page-sheet.tsheet .tsheet-block { text-align: center; font-weight: 700; color: #333; }
-.page-sheet.tsheet .marg-tnote[lang="he"] { direction: rtl; text-align: right; }
+.page-sheet.tsheet .marg-tnote[lang="he"] { direction: rtl; }
+.page-sheet:is(.tsheet, .apparatus-cont[lang]:not([lang="he"])) .vapp-body,
+.page-sheet[data-text-lang]:not([data-text-lang="he"]) .daf-margin .marg-note {
+  text-align: justify;
+  text-align-last: start;
+}
 
 /* ═══════════ Viewer zoom + side-by-side sheets (screen only) ═══════════
    index.html scales every sheet together (transform + compensating margins) and
