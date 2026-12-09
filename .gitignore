@@ -37,6 +37,10 @@ TESTS.md
 tzuras-hadaf-render-spec.md
 .py
 
-# Data: only the optional offline pack is versioned; everything else under data/ is local
+# Data: the offline pack and the page layouts are versioned; everything else under data/ is local
 /data/*
 !/data/offline/
+!/data/vilna-layout/
+# tsplit/2 layers (*.cm.json) stay local until approved; build reports are local
+/data/vilna-layout/**/*.cm.json
+/data/vilna-layout/**/translation-exceptions.json
