@@ -41,6 +41,5 @@ tzuras-hadaf-render-spec.md
 /data/*
 !/data/offline/
 !/data/vilna-layout/
-# tsplit/2 layers (*.cm.json) stay local until approved; build reports are local
-/data/vilna-layout/**/*.cm.json
+# Layout build reports are local
 /data/vilna-layout/**/translation-exceptions.json
