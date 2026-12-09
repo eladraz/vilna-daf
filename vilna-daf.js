@@ -739,7 +739,7 @@
 
   // Builders can supply the edition in frame.edition; older builder inputs use the published Vilna weight.
   function tsGemaraWeight(lang, edition) {
-    if (lang !== 'yi') return 400;
+    if (lang !== 'yi') return lang === 'he' ? 400 : 600;
     return edition ? webFontFor(edition, 'sq-text').wght : 650;
   }
 
@@ -4632,6 +4632,7 @@
   const KNOWN_FAMILIES = new Set(['FrankRuhl', 'RashiScript']);
   const _fontFaceLoads = {};
   const FIT = { wsMin: -0.12, wsMax: 1.2, lsMin: -0.03, lsMax: 0.06, tolPx: 0.25, sxTolPx: 0.3 };
+  const TRANSLATED_SPACING = { wordMin: -0.12, wordMax: 0.20, hangulLetterMax: 0.04 };
 
   /**
    * Measured fallback web-font fit per script, used only for a typeface the
@@ -5126,7 +5127,7 @@
       const d = u.target - u.n0;
       if (u.shrinkOnly) { if (d < 0) u.mode = 'sx'; continue; }
       if (Math.abs(d) < FIT.tolPx) continue;
-      if (u.anchored && u.spaces) {
+      if (!translated && u.anchored && u.spaces) {
         // Words already sit at their reference widths and the print's gaps are
         // uniform, so the whole difference is word gap — whatever its size.
         u.ws = d / u.spaces; u.mode = 'ws'; u.wide = true;
@@ -5136,24 +5137,19 @@
       const wsMin = FIT.wsMin * u.fs, wsMax = FIT.wsMax * u.fs;
       const ws0 = u.spaces ? d / u.spaces : NaN;
       if (translated) {
-        // Word gaps may tighten by up to 0.12 em (the key letters inserted in a line add width to it).
-        const lo = d < 0 ? -0.12 * u.fs : wsMin;
-        if (u.spaces && ws0 >= lo && ws0 <= wsMax) { u.ws = ws0; u.mode = 'ws'; setSpacing(u); continue; }
-        // Full justification (spec §10.4b): a line the layout set to its band's full width (every line but the
-        // last of a paragraph) fills it, however few its words. Hangul text spreads the extra space over its
-        // letters as well as its word gaps (letter gap : word gap = 1 : 2, letter gap at most 0.15 em); other
-        // scripts open the word gaps only. A one-word line of a non-Hangul script keeps its natural width.
+        const wordMin = TRANSLATED_SPACING.wordMin * u.fs, wordMax = TRANSLATED_SPACING.wordMax * u.fs;
         if (d > 0) {
-          const n = Math.max(1, u.chars - u.spaces);
-          if (/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/.test(u.text)) {
-            u.ls = Math.min(0.15 * u.fs, d / (n + 2 * u.spaces));
-            u.ws = u.spaces ? (d - u.ls * n) / u.spaces : 0;
-            if (!u.spaces) u.ls = Math.min(0.15 * u.fs, d / n);
-          } else if (u.spaces) u.ws = ws0;
-          else continue;
-          u.mode = 'tj'; u.wide = true;
-          setSpacing(u);
-        }
+          const hangul = /[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/.test(u.text);
+          const letters = hangul ? Math.max(0, u.chars - u.spaces - 1) : 0;
+          const letterMax = TRANSLATED_SPACING.hangulLetterMax * u.fs;
+          // Sparse and final lines remain at their natural reading edge.
+          if (d > wordMax * u.spaces + letterMax * letters) continue;
+          if (letters) u.ls = Math.min(letterMax, d / (letters + 2 * u.spaces));
+          if (u.spaces) u.ws = Math.min(wordMax, (d - u.ls * letters) / u.spaces);
+        } else if (u.spaces) u.ws = Math.max(wordMin, ws0);
+        else continue;
+        u.mode = 'tj';
+        setSpacing(u);
         continue;
       }
       if (u.spaces && ws0 >= wsMin && ws0 <= wsMax) { u.ws = ws0; u.mode = 'ws'; }
@@ -5179,8 +5175,9 @@
     for (const u of units) {
       if (u.mode === 'tj') {
         const r = u.target - u.n1;
-        if (u.spaces) u.ws += r / u.spaces;
-        else u.ls = Math.min(0.15 * u.fs, u.ls + r / Math.max(1, u.chars));
+        if (u.spaces) u.ws = clampN(u.ws + r / u.spaces,
+          TRANSLATED_SPACING.wordMin * u.fs, TRANSLATED_SPACING.wordMax * u.fs);
+        else u.ls = clampN(u.ls + r / Math.max(1, u.chars - 1), 0, TRANSLATED_SPACING.hangulLetterMax * u.fs);
       } else if (u.mode === 'ws') {
         const ws = u.ws + (u.target - u.n1) / u.spaces;
         if (u.wide || (ws >= FIT.wsMin * u.fs && ws <= FIT.wsMax * u.fs)) u.ws = ws;
@@ -5225,6 +5222,76 @@
     return o;
   }
 
+  // Repack plain translated streams that were split into consecutive sparse
+  // lines. The layer still supplies each slot's baseline and column edges.
+  // Keep region-level word indices (and therefore source links) unchanged.
+  function repackTranslatedRegion(region, faces, lang, edition, flowKeys) {
+    const lines = region.lines;
+    if (!['gemara', 'inner', 'outer'].includes(region.id) || !Array.isArray(lines) || lines.length < 4) return region;
+    const faceIndex = lines[0]?.[3]?.[0]?.[0];
+    const face = faces[faceIndex];
+    if (!face || face.wf.css !== tsFamily(lang)) return region;
+    const role = region.id;
+    const weight = role === 'gemara' ? tsGemaraWeight(lang, edition) : face.wf.wght;
+    const size = face.size * face.wf.sizeScale;
+    if (!(size > 0)) return region;
+    const words = [];
+    const slots = [];
+    for (const line of lines) {
+      const runs = line?.[3];
+      const run = runs?.[0];
+      if (!Array.isArray(runs) || runs.length !== 1 || !Array.isArray(run) ||
+          run.length !== 2 || run[0] !== faceIndex || typeof run[1] !== 'string' ||
+          !(line[2] > line[1])) return region;
+      const text = run[1].trim();
+      const start = words.length;
+      if (text) words.push(...text.split(/\s+/));
+      slots.push({ start, end: words.length, width: line[2] - line[1] });
+    }
+
+    const space = tsAdvance(face.wf.css, size, ' ', weight);
+    const marks = new Map();
+    const keyCounts = new Map();
+    const keyWidths = new Map();
+    if (role === 'gemara') {
+      for (const block of Object.values(flowKeys || {})) {
+        for (const entry of block.entries) keyCounts.set(entry.segNum, (keyCounts.get(entry.segNum) || 0) + 1);
+      }
+      for (const mark of region.segStarts || []) {
+        const index = slots[mark.line].start + mark.word;
+        marks.set(index, mark.seg);
+        keyWidths.set(index, (keyCounts.get(mark.seg) || 0) * size * TSHEET.KEY_EM);
+      }
+    }
+    const sparse = slots.map(slot => {
+      const gaps = Math.max(0, slot.end - slot.start - 1);
+      let width = tsAdvance(face.wf.css, size, words.slice(slot.start, slot.end).join(' '), weight);
+      for (let i = slot.start; keyWidths.size && i < slot.end; i++) width += keyWidths.get(i) || 0;
+      return slot.width - width > Math.max(slot.width * 0.32, gaps * TRANSLATED_SPACING.wordMax * size);
+    });
+    const firstSparse = sparse.findIndex((short, i) => short && sparse[i + 1] && i < slots.length - 2);
+    if (firstSparse < 0) return region;
+
+    let end = slots[firstSparse].start;
+    const packed = lines.slice(0, firstSparse);
+    const starts = (region.segStarts || []).filter(mark => mark.line < firstSparse);
+    for (let i = firstSparse; i < slots.length; i++) {
+      const start = end;
+      let width = 0;
+      while (end < words.length) {
+        const next = width + tsAdvance(face.wf.css, size, words[end], weight) +
+          (keyWidths.get(end) || 0) + (end > start ? space : 0);
+        if (next > slots[i].width) break;
+        width = next;
+        if (marks.has(end)) starts.push({ line: i, word: end - start, seg: marks.get(end) });
+        end++;
+      }
+      packed.push([...lines[i].slice(0, 3), [[faceIndex, words.slice(start, end).join(' ')]]]);
+    }
+    if (end !== words.length) return region;
+    return role === 'gemara' ? { ...region, lines: packed, segStarts: starts } : { ...region, lines: packed };
+  }
+
   async function renderStrict(container, rawModel, pp, edition, env) {
     // env.multi: one sheet of a translated layer/2 page (renderStrictSheets); absent for every other page.
     const ms = env.multi || null;
@@ -5261,10 +5328,9 @@
     });
     const gemWeight = ms ? tsGemaraWeight(ms.lang, edition) : 400;
     const css = faces.map((f, i) => {
-      // Historical layers may share a face index across columns. Apply the Gemara
-      // weight by region so they keep regular commentary and explicit Hebrew runs.
-      const weightRule = ms?.lang === 'yi' && f.wf.css === tsFamily('yi')
-        ? `.page-sheet.tsheet[lang="yi"] .vregion:is([data-vregion="gemara"],[data-vregion="catchword"]) .f${i}{font-weight:${gemWeight};}`
+      // Historical layers can share a face index across columns.
+      const weightRule = ms && f.wf.css === tsFamily(ms.lang)
+        ? `.page-sheet.tsheet .vregion:is([data-vregion="gemara"],[data-vregion="catchword"]) .f${i}{font-weight:${gemWeight};}`
         : '';
       return `.page-sheet.policy-strict .f${i}{font-family:${f.wf.css};font-weight:${f.wf.wght};` +
         `font-size:calc(var(--pt) * ${(f.size * f.wf.sizeScale).toFixed(4)});}` +
@@ -5293,6 +5359,12 @@
     const flowKeys = isLayout || pp.regions.some(r => r.flow) ? buildKeyIndex(rawModel) : null;
     // A translated sheet shows only the apparatus entries whose anchor segment it holds (renderStrictSheets).
     if (ms && flowKeys) for (const b of Object.keys(flowKeys)) flowKeys[b].entries = flowKeys[b].entries.filter(e => ms.keep(b, e));
+    if (ms) {
+      // Stacked commentary headings and dividers occupy fixed slots within a column.
+      const stacked = new Set((pp.marks || []).filter(m => m.t !== 'title').map(m => m.region));
+      pp = { ...pp, regions: pp.regions.map(r => stacked.has(r.id)
+        ? r : repackTranslatedRegion(r, faces, ms.lang, edition, flowKeys)) };
+    }
     // Margin stacks (spec §9.12) replace the fixed apparatus slots on a layout page: on a Hebrew page when any
     // apparatus block has entries (pd mode shows none, so a pd page is unchanged), on every translated sheet.
     const plan = isLayout && flowKeys ? pp.marginPlan || null : null;
@@ -5412,8 +5484,7 @@
   }
 
   /**
-   * Engine labels of a translated sheet (spec §10.6): the sheet marker "<Tractate> <daf> · j/N" and, on
-   * each commentary column that starts here, its title, or "(cont.)" when the column continues.
+   * Commentary headings and dividers of a translated tsplit/2 sheet.
    */
   function addTranslatedMarks2(sheet, pp, ms) {
     const regionOf = id => (pp.regions || []).find(r => r && r.id === id && Array.isArray(r.lines) && r.lines.some(Array.isArray));
@@ -5429,7 +5500,7 @@
         const t = el('div', `tsheet-title f${rg.face != null ? rg.face : 1}`);
         t.dataset.mark = 'title';
         t.dataset.block = m.block;
-        t.textContent = m.cont ? ms.titles.cont : ms.titles[m.block];
+        t.textContent = label(m);
         t.style.left = `calc(var(--pt) * ${x0.toFixed(3)})`;
         t.style.top = 'calc(var(--pt) * 30)';
         t.style.fontSize = 'calc(var(--pt) * 6.5)';
@@ -5462,11 +5533,19 @@
   }
 
   function addTranslatedSheetMarks(sheet, pp, ms) {
-    const head = el('div', 'tsheet-head f0');
-    head.textContent = `${pp.tractateKey} ${pp.daf}${pp.side} · ${ms.j + 1}/${ms.N}`;
-    head.style.left = 'calc(var(--pt) * 58)';
-    head.style.top = 'calc(var(--pt) * 14)';
-    head.style.fontSize = 'calc(var(--pt) * 7)';
+    const head = el('header', 'tsheet-running-head');
+    const title = el('span', 'tsheet-head tsheet-head-title f0');
+    title.textContent = ms.tractateTitle;
+    const folio = el('span', 'tsheet-head tsheet-head-folio f0');
+    folio.textContent = ms.lang === 'yi'
+      ? `${heb(pp.daf)} ${pp.side === 'a' ? 'ע״א' : 'ע״ב'}`
+      : `${pp.daf}${pp.side}`;
+    folio.style[pp.side === 'a' ? 'left' : 'right'] = 'calc(var(--pt) * 58)';
+    const count = el('span', 'tsheet-head tsheet-head-count f0');
+    count.dir = 'ltr';
+    count.textContent = `${ms.j + 1}/${ms.N}`;
+    count.style[pp.side === 'a' ? 'right' : 'left'] = 'calc(var(--pt) * 58)';
+    head.append(title, folio, count);
     sheet.appendChild(head);
     if (pp.marks) { addTranslatedMarks2(sheet, pp, ms); return; }
     for (const id of ['inner', 'outer']) {
@@ -5475,7 +5554,8 @@
       const x0 = Math.min(...rg.lines.filter(Array.isArray).map(l => +l[1]));
       const stream = id === 'inner' ? 'rashi' : 'tosafot';
       const t = el('div', `tsheet-title f${rg.face != null ? rg.face : 1}`);
-      t.textContent = pp.carryIn && pp.carryIn[stream] ? ms.titles.cont : ms.titles[stream];
+      const name = ms.titles[stream];
+      t.textContent = pp.carryIn && pp.carryIn[stream] ? `${name} ${ms.titles.cont}` : name;
       t.style.left = `calc(var(--pt) * ${x0.toFixed(3)})`;
       t.style.top = 'calc(var(--pt) * 30)';
       t.style.fontSize = 'calc(var(--pt) * 6.5)';
@@ -5568,7 +5648,14 @@
   async function renderStrictSheets(container, model, pages, edition, env) {
     const N = pages.length;
     const lang = env.lang || 'en';
+    // Fit the active translation before writing its lines. Do not fetch fonts
+    // unique to other languages on the viewer's rendering path.
+    const weights = new Set([400, tsGemaraWeight(lang, edition)]);
+    await Promise.all([...weights].map(async weight => {
+      try { await document.fonts.load(`${weight} 16px ${tsFamily(lang)}`, TS_FONT_SAMPLE); } catch (error) { /* fallback face */ }
+    }));
     const T = TSHEET_I18N[lang] || TSHEET_I18N.en;
+    const tractateTitle = (lang === 'yi' ? model.tractateHe : model.tractate) || pages[0].tractateKey.replace(/_/g, ' ');
     const full = buildKeyIndex(model);
     const home = new Map();
     for (const b of APP_BLOCKS) {
@@ -5607,7 +5694,7 @@
     const sheets = [], fit = [];
     let pxPerPt = null;
     for (let j = 0; j < N; j++) {
-      const ms = { j, N, lang, dir, titles: T, last: j === N - 1, carryMoved, carryUnslotted, carry, marginPt,
+      const ms = { j, N, lang, dir, titles: T, tractateTitle, last: j === N - 1, carryMoved, carryUnslotted, carry, marginPt,
         keep: (b, e) => home.get(`${b}|${e.id}`) === j };
       const out = await renderStrict(container, model, pages[j], edition, Object.assign({}, env, { multi: ms }));
       pxPerPt = out.pxPerPt;
