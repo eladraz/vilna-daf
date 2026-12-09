@@ -5383,6 +5383,143 @@
     return { ...region, lines: packed, finalLines, ...(role === 'gemara' ? { segStarts: starts } : {}) };
   }
 
+  // Read the selection box around the same face and baseline used by
+  // strict lines. Font fallback and rounding depend on the rendered size.
+  function translatedLineBounds(faces, pxPerPt, gemWeight) {
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;white-space:nowrap;line-height:normal;font-synthesis:none;' +
+      'font-kerning:none;font-variant-ligatures:none;text-rendering:geometricPrecision;';
+    const span = document.createElement('span'), marker = document.createElement('span');
+    marker.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline;';
+    probe.append(marker, span);
+    const range = document.createRange();
+    const cache = new Map();
+    const bounds = (line, gemara) => {
+      let ascent = 0, descent = 0;
+      for (const run of Array.isArray(line[3]) ? line[3] : []) {
+        const face = faces[run[0]], text = run[1];
+        if (!face || typeof text !== 'string' || !text.trim()) continue;
+        const key = JSON.stringify([run[0], gemara, text]);
+        let extents = cache.get(key);
+        if (!extents) {
+          const size = face.size * face.wf.sizeScale;
+          span.style.fontFamily = face.wf.css;
+          span.style.fontWeight = gemara ? gemWeight : face.wf.wght;
+          span.style.fontSize = `${size * pxPerPt}px`;
+          span.textContent = text;
+          tsHost().appendChild(probe);
+          range.selectNodeContents(span);
+          const rect = range.getBoundingClientRect(), y = marker.getBoundingClientRect().top;
+          probe.remove();
+          extents = rect.height > 0
+            ? [(y - rect.top) / pxPerPt, (rect.bottom - y) / pxPerPt]
+            : [Infinity, Infinity];
+          cache.set(key, extents);
+        }
+        const shift = Number(run[5]) || 0;
+        ascent = Math.max(ascent, extents[0] - shift);
+        descent = Math.max(descent, extents[1] + shift);
+      }
+      return [ascent, descent];
+    };
+    return bounds;
+  }
+
+  // Pull a saved Gemara shoulder up when reflow frees its neighboring
+  // commentary early. The saved shoulder supplies the outer edge, so a
+  // short logical final line is never treated as a wider column envelope.
+  function openTranslatedShoulders(gemara, pp, packedRegions, bounds) {
+    const saved = gemara.lines;
+    if (!saved?.length) return gemara;
+    const occupied = line => Array.isArray(line?.[3]) &&
+      line[3].some(run => typeof run[1] === 'string' && run[1].trim());
+    const lastOccupied = lines => lines?.reduce((last, line) => occupied(line) ? line : last, null);
+    const overlaps = (box, left, right, top, bottom) => box &&
+      left < box[2] && right > box[0] && top < box[3] && bottom > box[1];
+    const lines = saved.slice();
+    const movedShoulders = new Set();
+    const obstacleBoxes = [
+      ...(pp.ornaments || []).map(o => o.b),
+      ...(pp.marks || []).filter(m => m.x && Number.isFinite(m.y))
+        .map(m => [m.x[0], m.y, m.x[1], m.y + (m.h || 0)]),
+    ];
+    let obstacles;
+    const sideBoxes = () => packedRegions.filter(r => r.id !== 'gemara').flatMap(r =>
+      (r.lines || []).filter(occupied).map(line => {
+        const [ascent, descent] = bounds(line, false);
+        return [line[1], line[0] - ascent, line[2], line[0] + descent + TS_INK_GAP];
+      }));
+    for (const id of ['inner', 'outer']) {
+      const original = pp.regions.find(r => r.id === id)?.lines;
+      const packed = packedRegions.find(r => r.id === id)?.lines;
+      const before = lastOccupied(original), after = lastOccupied(packed);
+      if (!before || !after || after[0] >= before[0]) continue;
+      // The commentary can be on either physical side, depending on the
+      // amud and the language. Look for the shoulder directly below it.
+      const pivot = saved.findIndex(line => line[0] > before[0]);
+      if (pivot <= 0 || pivot + 1 >= saved.length) continue;
+      const lip = saved[pivot - 1];
+      const below = saved[pivot];
+      const left = before[2] <= lip[1] + TS_INK_GAP;
+      const right = before[1] >= lip[2] - TS_INK_GAP;
+      if (left === right) continue;
+      const edge = left ? 1 : 2;
+      const target = below[edge];
+      if (left ? target >= lip[edge] : target <= lip[edge]) continue;
+      // Require the wider edge to persist, so a short line or isolated
+      // irregular row cannot create a new shoulder.
+      if (left ? saved[pivot + 1][edge] > target : saved[pivot + 1][edge] < target) continue;
+      const x0 = Math.min(target, lip[edge]), x1 = Math.max(target, lip[edge]);
+      if (Object.values(pp.marginPlan?.cols || {}).some(col => x0 < col.x1 && x1 > col.x0)) continue;
+      obstacles ||= [...obstacleBoxes, ...sideBoxes()];
+      const clearance = after[0] + bounds(after, false)[1] + TS_INK_GAP;
+      for (let j = pivot - 1; j >= 0; j--) {
+        const line = saved[j];
+        const [ascent, descent] = bounds(line, true);
+        const top = line[0] - ascent, bottom = line[0] + descent;
+        if (line[edge] !== lip[edge] || top < clearance) break;
+        if (obstacles.some(box => overlaps(box, x0, x1, top, bottom))) break;
+        const widened = lines[j].slice();
+        widened[edge] = target;
+        lines[j] = widened;
+        movedShoulders.add(pivot);
+      }
+    }
+    if (!movedShoulders.size) return gemara;
+
+    // A saved shoulder can also carry extra leading reserved for the last
+    // commentary row. Close only a displaced jump in an otherwise continuous
+    // column, and taper the shift into the ordinary leading below it.
+    const pitches = saved.slice(1).flatMap((line, i) =>
+      line[1] === saved[i][1] && line[2] === saved[i][2] ? [line[0] - saved[i][0]] : []);
+    pitches.sort((a, b) => a - b);
+    const leading = pitches[Math.floor(pitches.length / 2)];
+    if (leading > 0) {
+      for (const pivot of [...movedShoulders].sort((a, b) => a - b)) {
+        const prev = lines[pivot - 1], first = lines[pivot];
+        if (prev[1] !== first[1] || prev[2] !== first[2]) continue;
+        let shift = first[0] - prev[0] - leading;
+        if (shift < leading * .25) continue;
+        let end = pivot + 1;
+        while (end < lines.length && lines[end][1] === first[1] && lines[end][2] === first[2]) end++;
+        if (end - pivot < 3) continue;
+        const recovery = Math.max(leading * .10, shift / (end - pivot - 1));
+        const shifted = [];
+        for (let j = pivot; shift > .01 && j < end; j++) {
+          const line = lines[j], y = line[0] - shift;
+          const [ascent, descent] = bounds(line, true);
+          if (obstacles.some(box => overlaps(box, line[1], line[2], y - ascent, y + descent))) break;
+          shifted.push([y, ...line.slice(1)]);
+          shift -= recovery;
+        }
+        // Leave a saved jump in place if a nearby obstacle prevents the
+        // smaller adjustments from reaching the original baseline rhythm.
+        if (shift <= .01) shifted.forEach((line, i) => { lines[pivot + i] = line; });
+      }
+    }
+    return { ...gemara, lines };
+  }
+
   async function renderStrict(container, rawModel, pp, edition, env) {
     // env.multi: one sheet of a translated layer/2 page (renderStrictSheets); absent for every other page.
     const ms = env.multi || null;
@@ -5483,7 +5620,15 @@
         }
         return { ...region, lines, finalLines };
       };
-      pp = { ...pp, regions: pp.regions.map(repack) };
+      const regions = pp.regions.map(region => region.id === 'gemara' ? region : repack(region));
+      const gemara = regions.findIndex(region => region.id === 'gemara');
+      if (gemara >= 0) {
+        const saved = regions[gemara];
+        const widened = openTranslatedShoulders(saved, pp, regions, translatedLineBounds(faces, pxPerPt, gemWeight));
+        const packed = repack(widened);
+        regions[gemara] = widened !== saved && packed.lines === widened.lines ? repack(saved) : packed;
+      }
+      pp = { ...pp, regions };
     }
     // Margin stacks (spec §9.12) replace the fixed apparatus slots on a layout page: on a Hebrew page when any
     // apparatus block has entries (pd mode shows none, so a pd page is unchanged), on every translated sheet.
