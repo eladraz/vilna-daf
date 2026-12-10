@@ -1,0 +1,17 @@
+{
+  "cases": 24,
+  "policies": [
+    "strict-vilna"
+  ],
+  "apparatus_totals": {
+    "unplaced": 0,
+    "duplicated": 0,
+    "offSheet": 0,
+    "overlap": 0,
+    "ornamentCross": 0,
+    "marginTextUnplaced": 0,
+    "marginTextDuplicated": 0
+  },
+  "layout_checks": 300,
+  "layout_failures": 0
+}

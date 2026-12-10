@@ -1,0 +1,26 @@
+[
+  {
+    "file": "data/offline/Horayot/4b.json.gz",
+    "base_sha256": "0b0b7161a471660f5cd6e48a74da7ca96c20f37c89134bbc6566866c21e1d143",
+    "staged_sha256": "c443f1446347975de26355ed8f4a14a1528f1dfa8caddf3d1190f13c43c1aa2d",
+    "proposals": [
+      "e1659570bf501c6d9b0e52b120f3dcadc08ab6167e6c3ee7160cf359931f098c"
+    ]
+  },
+  {
+    "file": "data/offline/Horayot/7a.json.gz",
+    "base_sha256": "477949a415437f1a323c6e3369e26333adad42baa707226f553ee7f72cd0a9e1",
+    "staged_sha256": "fc15155df4463f7ed67e4f12a2ef81dd37a9dfc3a8548a7819f52c79ee64b0d3",
+    "proposals": [
+      "5c461a093b81f1ca4ae1cc881a335b1b5faa5a7df33e2854fd708b5d63692b33"
+    ]
+  },
+  {
+    "file": "data/offline/Horayot/9a.json.gz",
+    "base_sha256": "50732f8b00225010a1681e1678c7da195e16bfc1c998fb2ccd713a0b732a16c2",
+    "staged_sha256": "5eb7fce74ed0f688b704c4da7b268e465de949da66441eb14a8a615ec8cda024",
+    "proposals": [
+      "02e2613256e38cc125507b78eb580d166eb830b62fd19f22723a4541cb0ee46b"
+    ]
+  }
+]

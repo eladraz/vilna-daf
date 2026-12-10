@@ -1,5 +1,5 @@
 {
-  "revision": "a5427cf5338c563b08d5b98f",
+  "revision": "88a3e6c1975cf6fc03d50724",
   "shell": [
     "LICENSE.md",
     "assets/app-icon-192.png",
@@ -14423,7 +14423,7 @@
       "revision": "7eaeb639ab12f8d81ffc0444"
     },
     "Horayot": {
-      "bytes": 2256050,
+      "bytes": 2256527,
       "dirs": {
         "data/offline/Horayot": [
           "10a.json.gz",
@@ -14630,7 +14630,7 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "01586789145b264a463e2675"
+      "revision": "64f80d9d6f01a479a414778f"
     },
     "Keritot": {
       "bytes": 4250478,
