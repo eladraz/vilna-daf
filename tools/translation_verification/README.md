@@ -68,3 +68,20 @@ The corpus revision used for the initial benchmark and review is `fe568f97de77d7
 For audit batches, export audit jobs into a separate empty directory and collect them with the independent provider execution identity in `--reviewer`. Supply a separate SQLite database for each primary model configuration when comparing configurations. A normal incremental review intentionally reuses an existing validated result regardless of which model performed it. The CI workflow performs deterministic checks and emits a job count. The local persistent review store supplies the semantic receipts.
 
 The [project report](results/REPORT.md) links the frozen experiments and release data. For an executable replay of experiment scores, use `summarize.py`, `benchmark_rates.py`, and `experiment_report.py`; `usage.py` also requires `tiktoken`. Regenerating the later holdout on the original corpus uses `holdout.py --root /path/to/baseline --out work/holdout_dataset.jsonl`. The approved corpus commit and follow-up commit record original text history. `ledger.py` imports an applied ledger only when the integrated gzip bytes agree with its hashes.
+
+### Continuing local Work reviews
+
+From the repository root on branch `translation-verification`, run
+`python3 -u tools/translation_verification/continuous.py --workers 4 --first-tractate Horayot`.
+A detached terminal can keep the process running between chat sessions. It uses
+the local Codex ChatGPT login. Each accepted job commits to the same SQLite
+database used by `verify.py`. Restarting the command reuses those checkpoints.
+Each tractate and language goes through primary review and then separate
+correction audit sessions. These are diagnostic model assessments. The runner
+does not apply edits or grant publication approval.
+
+The active detached session is named `corpus` on tmux socket `vilna-verification`.
+Its progress log is `data/offline-work/translation-verifier/continuous/runner.log`.
+The `rejected` directory beside that log records jobs requiring intervention
+after three invalid replies. Correct the underlying issue and remove the
+individual rejection marker before rerunning its assignment.

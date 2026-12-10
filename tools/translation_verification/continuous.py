@@ -1,0 +1,144 @@
+"""Run primary and independent audit jobs on the local ChatGPT-authenticated Codex CLI."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import fcntl
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+
+from batch import RESULT, AUDIT_RESULT
+from verify import open_db, ingest_line, json_text
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+STATE = ROOT / "data/offline-work/translation-verifier"
+DB = STATE / "reviews.sqlite3"
+
+
+def on_branch():
+    name = subprocess.check_output(["git", "-C", str(ROOT), "branch", "--show-current"], text=True).strip()
+    if name != "translation-verification":
+        raise RuntimeError("verification checkout changed branch")
+
+
+def chat_env():
+    env = os.environ.copy()
+    for name in ("OPENAI_API_KEY", "CODEX_API_KEY", "OPENAI_BASE_URL"):
+        env.pop(name, None)
+    status = subprocess.run(["codex", "login", "status"], env=env, capture_output=True, text=True)
+    if status.returncode or "Logged in using ChatGPT" not in status.stdout + status.stderr:
+        raise RuntimeError("ChatGPT login required")
+    return env
+
+
+def plan(action, tractate, language, directory):
+    path = directory / (action + ".jsonl")
+    subprocess.run([sys.executable, str(HERE / "verify.py"), "--root", str(ROOT), "--db", str(DB),
+                    action, "--tractate", tractate, "--language", language, "--output", str(path)]
+                   + (["--max-chars", "160000"] if action == "plan" else []), cwd=ROOT, check=True)
+    return [json.loads(line) for line in path.read_text().splitlines()]
+
+
+def prompt_for(job):
+    audit = job["kind"] == "audit"
+    keys = ("job_id", "language", "segment", "context", "proposal") if audit else (
+        "job_id", "language", "masechet", "daf", "amud", "segments", "context")
+    payload = {k: job[k] for k in keys}
+    return (job["prompt"] + "\n" + job.get("glossary", "") +
+            "\nUse only the supplied text, no tools. Inspect every owned segment. "
+            "Use exact source and target spans, and check the assembled sentence.\n" + json_text(payload))
+
+
+def run_job(job, directory, env, model, effort):
+    jid = job["job_id"]
+    audit = job["kind"] == "audit"
+    reviewer = "codex-work-auditor" if audit else "codex-work-primary"
+    instructions = prompt_for(job)
+    retry_note = ""
+    delay = 60
+    with tempfile.TemporaryDirectory(dir=directory) as name:
+        cwd = Path(name)
+        schema = cwd / "schema.json"
+        schema.write_text(json_text(AUDIT_RESULT if audit else RESULT))
+        command = ["codex", "exec", "--ignore-user-config", "--ephemeral", "--skip-git-repo-check",
+                   "-C", name, "-s", "read-only", "-c", 'forced_login_method="chatgpt"',
+                   "-m", model, "-c", 'model_reasoning_effort="' + effort + '"',
+                   "--output-schema", str(schema), "-o", str(cwd / "answer"), "-"]
+        invalid = 0
+        while True:
+            on_branch()
+            with open_db(DB, readonly=True) as db:
+                if db.execute("SELECT 1 FROM verification_receipt WHERE job_id=?", (jid,)).fetchone():
+                    return
+            (cwd / "answer").unlink(missing_ok=True)
+            started = time.monotonic()
+            try:
+                with (cwd / "worker.log").open("w") as log:
+                    proc = subprocess.run(command, input=instructions + retry_note, text=True,
+                                          stdout=log, stderr=log, env=env, timeout=900)
+                if proc.returncode:
+                    # Do not treat outages or subscription limits as successful reviews.
+                    raise OSError("Codex exited " + str(proc.returncode))
+            except (OSError, subprocess.TimeoutExpired) as exc:
+                print(f"worker unavailable {jid[:12]}: {exc}; retry in {delay}s", flush=True)
+                time.sleep(delay)
+                delay = min(3600, delay * 2)
+                continue
+            try:
+                result = json.loads((cwd / "answer").read_text())
+                if not isinstance(result, dict) or result.get("job_id") != jid:
+                    raise ValueError("job_id differs from the assignment")
+                envelope = dict(model=model, effort=effort, reviewer=reviewer,
+                                usage={"elapsed_seconds": round(time.monotonic() - started, 3)}, result=result)
+                with open_db(DB) as db, db:
+                    db.execute("BEGIN IMMEDIATE")
+                    ingest_line(db, json_text(envelope))
+                return
+            except (ValueError, KeyError, TypeError, OSError) as exc:
+                retry_note = "\nPrevious response failed validation: " + str(exc)[:500]
+                invalid += 1
+                if invalid == 3:
+                    (directory / "rejected" / jid).write_text(str(exc))
+                    print("quarantined invalid receipt " + jid, flush=True)
+                    return
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--workers", type=int, default=3)
+    p.add_argument("--model", default="gpt-6.2-sol")
+    p.add_argument("--effort", choices=("low", "medium", "high"), default="high")
+    p.add_argument("--first-tractate", default="Berachot")
+    args = p.parse_args()
+    if args.workers < 1:
+        p.error("workers must be positive")
+    on_branch()
+    env = chat_env()
+    directory = STATE / "continuous"
+    directory.mkdir(exist_ok=True, parents=True)
+    (directory / "rejected").mkdir(exist_ok=True)
+    tractates = sorted(path.name for path in (ROOT / "data/offline").iterdir() if path.is_dir() and any(path.glob("*.json.gz")))
+    tractates.remove(args.first_tractate)
+    with (directory / "runner.lock").open("w") as lock, ThreadPoolExecutor(args.workers) as pool:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        for tractate in [args.first_tractate, *tractates]:
+            for language in ("en", "ru", "es", "fr", "yi", "ko"):
+                for action in ("plan", "audit"):
+                    on_branch()
+                    jobs = plan(action, tractate, language, directory)
+                    jobs = [j for j in jobs if not (directory / "rejected" / j["job_id"]).exists()]
+                    print(tractate, language, action, "jobs", len(jobs), flush=True)
+                    futures = [pool.submit(run_job, j, directory, env, args.model, args.effort) for j in jobs]
+                    for index, future in enumerate(as_completed(futures), 1):
+                        future.result()
+                        if index == 1 or index % 10 == 0 or index == len(jobs):
+                            print(tractate, language, action, index, "/", len(jobs), flush=True)
+        print("Queue exhausted. Invalid receipts, if any, remain quarantined.", flush=True)
+
+
+if __name__ == "__main__":
+    main()
