@@ -1,5 +1,5 @@
 {
-  "revision": "b1eea06c343b0f8f9539d5e3",
+  "revision": "fa9693e23e6fd1465c731e75",
   "shell": [
     "LICENSE.md",
     "assets/app-icon-192.png",
@@ -2579,7 +2579,7 @@
       "revision": "935ce42f04430c874676f76c"
     },
     "Berachot": {
-      "bytes": 22949084,
+      "bytes": 22951201,
       "dirs": {
         "data/offline/Berachot": [
           "10a.json.gz",
@@ -3586,7 +3586,7 @@
           "9b.yi.json"
         ]
       },
-      "revision": "6124806053f8cc6c8a57ffb0"
+      "revision": "33d987f00fa85c982a861eaf"
     },
     "Chagigah": {
       "bytes": 2731626,
