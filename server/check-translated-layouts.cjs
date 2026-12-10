@@ -1,18 +1,28 @@
 // Run from any directory with node server/check-translated-layouts.cjs [tractate].
 const fs = require('node:fs');
 const path = require('node:path');
+const { gunzipSync } = require('node:zlib');
 
 const root = path.resolve(__dirname, '..');
 require(path.join(root, 'vilna-daf.js'));
-const { layoutTokenStream, fnv1a64, tractateKey } = globalThis.VilnaDaf;
+const { decodeVlpPair, layoutTokenStream, fnv1a64, tractateKey } = globalThis.VilnaDaf;
 const offline = path.join(root, 'data/offline');
 const layouts = path.join(root, 'data/vilna-layout');
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const edition = read(path.join(layouts, 'index.json')).default;
+const packed = read(path.join(layouts, edition, 'profile.json')).translationPacking === 'vlp1';
+const utf8 = new TextDecoder('utf-8', { fatal: true });
+const modes = ['classic', 'combined'];
 
 function checkTractate(tractate) {
   const directory = path.join(offline, tractate);
-  const amudim = fs.readdirSync(directory).filter(name => /^\d+[ab]\.json$/.test(name));
+  const sourceFiles = new Map();
+  for (const filename of fs.readdirSync(directory)) {
+    const match = filename.match(/^(\d+[ab])\.json(\.gz)?$/);
+    if (!match) continue;
+    const [, at, compressed] = match;
+    if (compressed || !sourceFiles.has(at)) sourceFiles.set(at, filename);
+  }
   const stores = new Map();
   const signatures = new Map();
   const folder = path.join(layouts, edition, tractateKey(tractate));
@@ -20,7 +30,15 @@ function checkTractate(tractate) {
   let failures = 0;
 
   function store(at) {
-    if (!stores.has(at)) stores.set(at, read(path.join(directory, at + '.json')));
+    if (!stores.has(at)) {
+      const filename = sourceFiles.get(at);
+      if (!filename) throw Error('Missing source for ' + at);
+      const file = path.join(directory, filename);
+      const source = filename.endsWith('.gz')
+        ? JSON.parse(utf8.decode(gunzipSync(fs.readFileSync(file))))
+        : read(file);
+      stores.set(at, source);
+    }
     return stores.get(at);
   }
 
@@ -38,9 +56,7 @@ function checkTractate(tractate) {
     return signatures.get(key);
   }
 
-  function checkLayer(at, lang, mode) {
-    const suffix = mode === 'combined' ? '.cm.json' : '.json';
-    const layer = read(path.join(folder, at + '.' + lang + suffix));
+  function checkLayer(layer, at, lang, mode) {
     if (!layer.sheets?.length || layer.lang !== lang || layer.daf + layer.side !== at ||
         (layer.build?.mode || 'classic') !== mode) throw Error('Wrong page or layout mode');
     for (const [name, declared] of Object.entries(layer.streams)) {
@@ -93,14 +109,27 @@ function checkTractate(tractate) {
     }
   }
 
-  for (const filename of amudim) {
-    const at = filename.slice(0, -5);
+  for (const at of sourceFiles.keys()) {
     for (const lang of Object.keys(store(at).langs)) {
       if (lang === 'he' || !signature(at, 'gemara', lang).n) continue;
-      for (const mode of ['classic', 'combined']) {
+      const file = path.join(folder, at + '.' + lang);
+      let pair;
+      if (packed) {
+        try {
+          const bytes = gunzipSync(fs.readFileSync(file + '.vlp'));
+          pair = decodeVlpPair(JSON.parse(utf8.decode(bytes)));
+        } catch (error) {
+          console.error(tractate, at, lang, error.message);
+          checked += modes.length;
+          failures += modes.length;
+          continue;
+        }
+      }
+      for (const [index, mode] of modes.entries()) {
         checked++;
         try {
-          checkLayer(at, lang, mode);
+          const layer = packed ? pair[index] : read(file + (mode === 'combined' ? '.cm.json' : '.json'));
+          checkLayer(layer, at, lang, mode);
         } catch (error) {
           console.error(tractate, at, lang, mode, error.message);
           failures++;

@@ -268,10 +268,8 @@ tests: `node server/test-server.mjs`).
 ├── css/daf.css          # Stylesheet (fonts, layout, highlights)
 ├── fonts/               # FrankRuehl + Noto Rashi Hebrew WOFF2
 ├── data/
-│   ├── tractates.json   # Tractate metadata
-│   └── Berachot/        # Pre-fetched daf JSON (one file per amud)
-│       ├── 2a.json
-│       └── ...
+│   ├── offline/Berachot/2a.json.gz  # Hebrew and translated source texts
+│   └── vilna-layout/                # Hebrew page geometry and translated layouts
 ├── scripts/
 │   └── fetch_daf.py     # Pre-fetch dapim from Sefaria into data/
 ├── harness/             # Acceptance matrix (check.mjs + run.sh)
@@ -314,10 +312,11 @@ Hebrew-only header, < 2 s cached load, and relaxation convergence (≤ 8 rounds)
 
 The library itself (`vilna-daf.js`, `index.html`, `css/`, `js/`, `fonts/`) needs no data files: every
 page is fetched live from Sefaria. Add the folder **`data/offline/`** next to it to serve every page
-offline instead. It has one file per amud, `data/offline/<Tractate>/<daf><a|b>.json` (schema
+offline instead. It has one file per amud, `data/offline/<Tractate>/<daf><a|b>.json.gz` (gzip-compressed JSON, schema
 `vilna-offline/1`). Each file holds the texts in every language (`langs.he`, `langs.en`, `langs.ru`,
 `langs.yi`, `langs.fr`, `langs.es`, `langs.ko`, …), the page metadata (chapter and Masoret HaShas / Ein Mishpat / Torah Or links) and the source and
 licence of each block (`sources`). The loader tries the pack first and falls back to Sefaria per page.
+For tools that edit plain JSON, run `python3 server/compress-amud-data.py --unpack --tractate Berachot`, edit the pages, then run the same command without `--unpack` and rebuild the offline inventory.
 Set another location with `new VilnaDaf({offlineBase: 'path/to/offline'})`, or turn it off with
 `offlineBase: false`.
 

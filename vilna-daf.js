@@ -2566,12 +2566,85 @@
     return SEFARIA_MAP[spaced] ? spaced : s;
   }
 
-  async function fetchJSONQuiet(url) {
+  async function fetchJSONQuiet(url, read = response => response.json()) {
     try {
       const r = await fetch(url);
       if (!r.ok) return null;
-      return await r.json();
+      return await read(r);
     } catch (e) { return null; }
+  }
+
+  // vlp1 compact translation payload. Each packed file contains [classic, combined].
+  // $LC stores the four columns of a region's line table; run starts are deltas from
+  // the preceding end for that stream, reset for each region.
+  function decodeVlpPair(pair) {
+    if (!Array.isArray(pair) || pair.length !== 2) throw new Error('vlp: expected [classic,combined]');
+    function expand(layer) {
+      if (!layer || typeof layer !== 'object' || !Array.isArray(layer.sheets)) throw new Error('vlp: invalid layer');
+      for (const sheet of layer.sheets) {
+        if (!sheet || !Array.isArray(sheet.regions)) throw new Error('vlp: invalid sheet');
+        for (const region of sheet.regions) {
+          if (region == null) continue;
+          if (typeof region !== 'object' || Array.isArray(region)) throw new Error('vlp: invalid region');
+          if (region.$LC === undefined) continue;
+          if (region.lines !== undefined) throw new Error('vlp: conflicting lines');
+          const lc = region.$LC;
+          if (!Array.isArray(lc) || lc.length !== 4 || !lc.every(Array.isArray)) throw new Error('vlp: invalid $LC');
+          const [ys, lefts, rights, ops] = lc;
+          if (ys.length !== lefts.length || ys.length !== rights.length || ys.length !== ops.length) throw new Error('vlp: $LC column length mismatch');
+          const ends = Object.create(null);
+          region.lines = ys.map((y, i) => {
+            if (![y, lefts[i], rights[i]].every(Number.isFinite) || !Array.isArray(ops[i])) throw new Error('vlp: invalid line');
+            const op = ops[i];
+            let content;
+            if (op.length === 1 && Array.isArray(op[0])) {
+              // Literal op is [runs], the complete original line contents.
+              content = op[0];
+            } else {
+              if (op.length !== 4) throw new Error('vlp: invalid ref op');
+              const [face, stream, delta, length] = op;
+              if (!Number.isSafeInteger(face) || face < 0 || typeof stream !== 'string' || !stream ||
+                  !Number.isSafeInteger(delta) || !Number.isSafeInteger(length) || length < 0) throw new Error('vlp: invalid ref op');
+              const start = (ends[stream] || 0) + delta, end = start + length;
+              if (!Number.isSafeInteger(start) || start < 0 || !Number.isSafeInteger(end) || end < start) throw new Error('vlp: invalid ref range');
+              ends[stream] = end;
+              content = [[face, { r: [[stream, start, end]] }]];
+            }
+            return [y, lefts[i], rights[i], content];
+          });
+          delete region.$LC;
+        }
+      }
+      return layer;
+    }
+    return pair.map(expand);
+  }
+
+  async function readCompressedJSON(response) {
+    const data = new Uint8Array(await response.arrayBuffer());
+    let decoded = data;
+    // Fetch already decompresses HTTP Content-Encoding: gzip. Raw compressed
+    // assets (including cached responses) still start with the gzip magic.
+    if (data[0] === 0x1f && data[1] === 0x8b) {
+      if (typeof DecompressionStream === 'function') {
+        const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
+        decoded = new Uint8Array(await new Response(stream).arrayBuffer());
+      } else {
+        if (!global.pako || typeof global.pako.ungzip !== 'function') {
+          await import('./js/vendor/pako-inflate-1.0.11.min.js');
+        }
+        decoded = global.pako.ungzip(data);
+      }
+    }
+    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(decoded));
+  }
+
+  function fetchVlpPair(url) {
+    return fetchJSONQuiet(url, async response => decodeVlpPair(await readCompressedJSON(response)));
+  }
+
+  async function fetchPageJSON(url) {
+    return await fetchJSONQuiet(`${url}.gz`, readCompressedJSON) ?? await fetchJSONQuiet(url);
   }
 
   const _profileIndex = {};
@@ -2664,11 +2737,24 @@
     let layer = null;
     // Translation layers never apply under ?license=pd (T7, spec §10.4): no request, adaptive as before.
     if (lang !== 'he' && licenseMode === 'pd') return null;
+    const editionRequest = layoutEdition(base, id);
     if (lang !== 'he') {
-      // Commentary layout (v2 7.3): classic file <daf>.<lang>.json, combined file <daf>.<lang>.cm.json; 'auto' reads the
-      // classic file and follows its build.auto. A forced mode without a layer is adaptive.
-      if (commLayout === 'combined') layer = await fetchJSONQuiet(`${dir}/${daf}.${lang}.cm.json`);
-      else {
+      const edition = await editionRequest;
+      if (edition?.translationPacking === 'vlp1') {
+        const pair = await fetchVlpPair(`${dir}/${daf}.${lang}.vlp`);
+        if (pair) {
+          const [classic, combined] = pair;
+          const preferCombined = commLayout === 'combined' ||
+            (commLayout === 'auto' && classic.build?.auto === 'combined');
+          layer = preferCombined ? combined : classic;
+          if (!layer.sheets.length && commLayout === 'auto') layer = classic;
+          if (!layer.sheets.length) layer = null;
+        }
+      }
+      // A stale client may know vlp1 before the packed asset has reached its cache/CDN.
+      // Preserve the old JSON path as a compatibility fallback.
+      if (!layer && commLayout === 'combined') layer = await fetchJSONQuiet(`${dir}/${daf}.${lang}.cm.json`);
+      else if (!layer) {
         layer = await fetchJSONQuiet(`${dir}/${daf}.${lang}.json`);
         if (layer && commLayout !== 'classic' && layer.build && layer.build.auto === 'combined') {
           const cm = await fetchJSONQuiet(`${dir}/${daf}.${lang}.cm.json`);
@@ -2680,8 +2766,8 @@
     }
     const fullWidthTranslation = tractate === 'Shekalim' && lang !== 'he';
     const [lp, edition, store] = await Promise.all([
-      fullWidthTranslation ? shekalimTranslationBase(page, side) : fetchJSONQuiet(`${dir}/${daf}.json`),
-      layoutEdition(base, id),
+      fullWidthTranslation ? shekalimTranslationBase(page, side) : fetchPageJSON(`${dir}/${daf}.json`),
+      editionRequest,
       Promise.resolve(storeP).then(s => s, () => null),
     ]);
     if (!lp) return null;
@@ -2785,7 +2871,7 @@
   // Tractate catalogue (built in; the library needs no data files to run).
   const TRACTATES = [{"name_en":"Berachot","name_he":"ברכות","sefaria_name":"Berakhot","last_page":64,"ends_on_b":false,"first_page":2},{"name_en":"Shabbat","name_he":"שבת","sefaria_name":"Shabbat","last_page":157,"ends_on_b":true,"first_page":2},{"name_en":"Eiruvin","name_he":"עירובין","sefaria_name":"Eiruvin","last_page":105,"ends_on_b":false,"first_page":2},{"name_en":"Pesachim","name_he":"פסחים","sefaria_name":"Pesachim","last_page":121,"ends_on_b":true,"first_page":2},{"name_en":"Shekalim","name_he":"שקלים","sefaria_name":"Shekalim","last_page":22,"ends_on_b":true,"first_page":2},{"name_en":"Yoma","name_he":"יומא","sefaria_name":"Yoma","last_page":88,"ends_on_b":false,"first_page":2},{"name_en":"Sukkah","name_he":"סוכה","sefaria_name":"Sukkah","last_page":56,"ends_on_b":true,"first_page":2},{"name_en":"Beitzah","name_he":"ביצה","sefaria_name":"Beitzah","last_page":40,"ends_on_b":true,"first_page":2},{"name_en":"Rosh Hashanah","name_he":"ראש השנה","sefaria_name":"Rosh Hashanah","last_page":35,"ends_on_b":false,"first_page":2},{"name_en":"Taanit","name_he":"תענית","sefaria_name":"Taanit","last_page":31,"ends_on_b":false,"first_page":2},{"name_en":"Megillah","name_he":"מגילה","sefaria_name":"Megillah","last_page":32,"ends_on_b":false,"first_page":2},{"name_en":"Moed Katan","name_he":"מועד קטן","sefaria_name":"Moed Katan","last_page":29,"ends_on_b":false,"first_page":2},{"name_en":"Chagigah","name_he":"חגיגה","sefaria_name":"Chagigah","last_page":27,"ends_on_b":false,"first_page":2},{"name_en":"Yevamot","name_he":"יבמות","sefaria_name":"Yevamot","last_page":122,"ends_on_b":true,"first_page":2},{"name_en":"Ketubot","name_he":"כתובות","sefaria_name":"Ketubot","last_page":112,"ends_on_b":true,"first_page":2},{"name_en":"Nedarim","name_he":"נדרים","sefaria_name":"Nedarim","last_page":91,"ends_on_b":true,"first_page":2},{"name_en":"Nazir","name_he":"נזיר","sefaria_name":"Nazir","last_page":66,"ends_on_b":true,"first_page":2},{"name_en":"Sotah","name_he":"סוטה","sefaria_name":"Sotah","last_page":49,"ends_on_b":true,"first_page":2},{"name_en":"Gittin","name_he":"גיטין","sefaria_name":"Gittin","last_page":90,"ends_on_b":true,"first_page":2},{"name_en":"Kiddushin","name_he":"קידושין","sefaria_name":"Kiddushin","last_page":82,"ends_on_b":true,"first_page":2},{"name_en":"Bava Kamma","name_he":"בבא קמא","sefaria_name":"Bava Kamma","last_page":119,"ends_on_b":true,"first_page":2},{"name_en":"Bava Metzia","name_he":"בבא מציעא","sefaria_name":"Bava Metzia","last_page":119,"ends_on_b":false,"first_page":2},{"name_en":"Bava Batra","name_he":"בבא בתרא","sefaria_name":"Bava Batra","last_page":176,"ends_on_b":true,"first_page":2},{"name_en":"Sanhedrin","name_he":"סנהדרין","sefaria_name":"Sanhedrin","last_page":113,"ends_on_b":true,"first_page":2},{"name_en":"Makkot","name_he":"מכות","sefaria_name":"Makkot","last_page":24,"ends_on_b":true,"first_page":2},{"name_en":"Shevuot","name_he":"שבועות","sefaria_name":"Shevuot","last_page":49,"ends_on_b":true,"first_page":2},{"name_en":"Avodah Zarah","name_he":"עבודה זרה","sefaria_name":"Avodah Zarah","last_page":76,"ends_on_b":true,"first_page":2},{"name_en":"Horayot","name_he":"הוריות","sefaria_name":"Horayot","last_page":14,"ends_on_b":false,"first_page":2},{"name_en":"Zevachim","name_he":"זבחים","sefaria_name":"Zevachim","last_page":120,"ends_on_b":true,"first_page":2},{"name_en":"Menachot","name_he":"מנחות","sefaria_name":"Menachot","last_page":110,"ends_on_b":false,"first_page":2},{"name_en":"Chullin","name_he":"חולין","sefaria_name":"Chullin","last_page":142,"ends_on_b":false,"first_page":2},{"name_en":"Bechorot","name_he":"בכורות","sefaria_name":"Bechorot","last_page":61,"ends_on_b":false,"first_page":2},{"name_en":"Arachin","name_he":"ערכין","sefaria_name":"Arachin","last_page":34,"ends_on_b":false,"first_page":2},{"name_en":"Temurah","name_he":"תמורה","sefaria_name":"Temurah","last_page":34,"ends_on_b":false,"first_page":2},{"name_en":"Keritot","name_he":"כריתות","sefaria_name":"Keritot","last_page":28,"ends_on_b":true,"first_page":2},{"name_en":"Meilah","name_he":"מעילה","sefaria_name":"Meilah","last_page":22,"ends_on_b":false,"first_page":2},{"name_en":"Niddah","name_he":"נידה","sefaria_name":"Niddah","last_page":73,"ends_on_b":false,"first_page":2}];
 
-  // Optional offline data pack: data/offline/<Tractate>/<daf><side>.json (schema vilna-offline/1)
+  // Optional offline data pack: data/offline/<Tractate>/<daf><side>.json.gz (schema vilna-offline/1)
   // holds every text in every language plus the page metadata (chapter, links). When the pack is
   // absent (404, network error, foreign schema) the loader resolves to null and the page is fetched
   // live from Sefaria. Base path is set with `new VilnaDaf({offlineBase})`; offlineBase:false disables it.
@@ -2828,7 +2914,7 @@
       return hit;
     }
     const p = !OFFLINE_BASE ? Promise.resolve(null)
-      : fetchJSONQuiet(`${OFFLINE_BASE}/${encodeURIComponent(tractate)}/${page}${side}.json`)
+      : fetchPageJSON(`${OFFLINE_BASE}/${encodeURIComponent(tractate)}/${page}${side}.json`)
         .then(j => (j && OFFLINE_SCHEMAS.includes(j.schema) ? j : null), () => null);
     _textStoreMemo.set(key, p);
     while (_textStoreMemo.size > TEXT_STORE_MEMO_MAX) {
@@ -8287,6 +8373,7 @@
   VilnaDaf.layoutTranslationSheet = layoutTranslationSheet;
   VilnaDaf.tsFontsReady = tsFontsReady;
   VilnaDaf.exportSheetLines = exportSheetLines;
+  VilnaDaf.decodeVlpPair = decodeVlpPair;
   VilnaDaf._internals = { // for tests
     parseMasoretRefs, parseVerseCitation, heNum, buildPrintedAnchors,
     solve, normalizeModel, stripHtml, sanitizeHtml,
