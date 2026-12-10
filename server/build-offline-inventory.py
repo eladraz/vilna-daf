@@ -55,7 +55,7 @@ def main():
     shared = {"index.html", "manifest.webmanifest", "vilna-daf.js", "LICENSE.md"}
 
     for path, digest in sorted(data_files.items()):
-        if path.suffix != ".json":
+        if not (path.name.endswith((".json", ".json.gz")) or (path.suffix == ".vlp" and LAYOUT in path.parents)):
             continue
         if path.parent == TEXT or path == LAYOUT / "index.json" or (
             LAYOUT in path.parents and path.parent.parent == LAYOUT and path.name == "profile.json"

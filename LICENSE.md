@@ -113,7 +113,7 @@ Removing or obscuring the Sefaria attribution is not permitted.
 Texts under `data/offline/` come from [Sefaria](https://www.sefaria.org) and keep the licence of the
 Sefaria version they were taken from. Each block records it in `sources` (`title`, `license`,
 `pd`, and `special: true` for anything that is not Public Domain / CC0, so it can be found and
-removed: `grep -l '"special":true' data/offline/*/*.json`).
+removed: `zgrep -l '"special":true' data/offline/*/*.json.gz`).
 
 - **Public Domain / CC0:** "Vilna Edition" Hebrew (Rashi, Tosafot, Gilyon HaShas, Rav Nissim
   Gaon, Rabbeinu Chananel, most pages; Rashbam on Bava Batra and Pesachim; Ran on Nedarim);

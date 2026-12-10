@@ -1,5 +1,5 @@
 {
-  "revision": "255f0869fc6027e6c95197a4",
+  "revision": "120d80d1aa6e918b8aadee4a",
   "shell": [
     "LICENSE.md",
     "assets/app-icon-192.png",
@@ -37,6 +37,7 @@
     "js/mobile-reader-sheet.js",
     "js/offline-controls.js",
     "js/offline.js",
+    "js/vendor/pako-inflate-1.0.11.min.js",
     "manifest.webmanifest",
     "vilna-daf.js"
   ],
