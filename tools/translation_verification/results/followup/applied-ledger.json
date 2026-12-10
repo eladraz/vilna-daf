@@ -1,0 +1,54 @@
+[
+  {
+    "file": "data/offline/Horayot/3a.json.gz",
+    "base_sha256": "b0a163b3c9b15e026ba24152f7ff6e0e3e638048f712406c52b1dc0197f5b8b6",
+    "staged_sha256": "2d6ab4f95564f242083960e6fd228e97d7b7671e20914e940b485f6be5bfb304",
+    "proposals": [
+      "0b6b4258dd6efb537c6c4c6050204e08cd79c07a87c2aca2ff68dcb3bd317f5c",
+      "956a716ee32b85669e7bb297e6ba308b1aff3d429facff64cb761dd441925fd9"
+    ]
+  },
+  {
+    "file": "data/offline/Horayot/4b.json.gz",
+    "base_sha256": "a6875bfda676021e7ba422cca4f569aa417ef6ced31e9529f1d85d3963c26173",
+    "staged_sha256": "57d2014751f7e75b70b383dbaac6eacb91f6cb09a982514ae3c60348d2a1e09b",
+    "proposals": [
+      "71320831dd26ef9108a495bb8c1fec1345ae787de2f0db50d20ad7c63b2da605",
+      "a1d73d94d431f46bd6b2965593b5c74cd9b8c675371b82cac30116127cccc6f9",
+      "449e4ca5b4fd90c4e42fe2cec4d1af518d1e2577848f04f6c7c3029a60fc3955",
+      "946e90a83490f50d1c497b6b4f3405c6d6ad31a65e3d2489c27a7a5daf32cea2"
+    ]
+  },
+  {
+    "file": "data/offline/Horayot/7a.json.gz",
+    "base_sha256": "54da5cff9e04ce447eeb9db355a349a9faf82ad242332a16045aa2a99afae53e",
+    "staged_sha256": "20674cd0044ed1aa7fa9d3f60514afedb0c00baf1ec9ed9cc4a4ee16b19d3fec",
+    "proposals": [
+      "f903814d6619e1ccb4578b0947d05656f50a935b58fe952b895d7b486c4c60b1"
+    ]
+  },
+  {
+    "file": "data/offline/Horayot/9a.json.gz",
+    "base_sha256": "63e411a25875cdc8eead363cdc46a6a7cf02b211b7f15b996201649303d05d7d",
+    "staged_sha256": "4f08d519fb1387c5293a621381f70e5b7eed5e00a3f81d3f3d60ebf174e1c502",
+    "proposals": [
+      "68794d7336b143ec5db7ab10489145e79581c27c755624760200a2846cc4b0b4"
+    ]
+  },
+  {
+    "file": "data/offline/Horayot/10a.json.gz",
+    "base_sha256": "5b1bf3d45a09e09789f3f6a8c6e2ea90b1af071de39cc73fbcfbff99108e3467",
+    "staged_sha256": "6255c88a090421460073c905d309272d790372e7eec0a9094690b07eb23ba9b9",
+    "proposals": [
+      "2811c72a44e67a7c942a6a27d42bf6ee8ae18f5724d13743d218e071051f6765"
+    ]
+  },
+  {
+    "file": "data/offline/Horayot/14a.json.gz",
+    "base_sha256": "9ffcd2b31108c8e4fce7b85f9e706432d66326b37a2d324b73777d9d316b02cc",
+    "staged_sha256": "af56ea15162e109f81aa4cca7cd2c7cd20794e048a8add00b41ca8aa16f23742",
+    "proposals": [
+      "23980138e5618545e368f82a39f54408c20ddcee3061d62ccfb25d7cfef76686"
+    ]
+  }
+]
