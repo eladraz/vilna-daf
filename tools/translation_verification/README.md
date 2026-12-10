@@ -72,7 +72,7 @@ The [project report](results/REPORT.md) links the frozen experiments and release
 ### Continuing local Work reviews
 
 From the repository root on branch `translation-verification`, run
-`python3 -u tools/translation_verification/continuous.py --workers 4 --first-tractate Horayot`.
+`python3 -u tools/translation_verification/continuous.py --workers 10 --first-tractate Horayot`.
 A detached terminal can keep the process running between chat sessions. It uses
 the local Codex ChatGPT login. Each accepted job commits to the same SQLite
 database used by `verify.py`. Restarting the command reuses those checkpoints.

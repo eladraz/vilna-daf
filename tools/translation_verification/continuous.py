@@ -1,6 +1,7 @@
 """Run primary and independent audit jobs on the local ChatGPT-authenticated Codex CLI."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from collections import deque
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import fcntl
 import json
 import os
@@ -107,9 +108,44 @@ def run_job(job, directory, env, model, effort):
                     return
 
 
+def dispatch(scopes, workers, pool, directory, env, model, effort):
+    stages = deque((tractate, language, "plan") for tractate, language in scopes)
+    pending = {}
+    progress = {}
+    while stages or pending:
+        # Plan the next independent group while current workers are still busy.
+        while stages and len(pending) <= 2 * workers:
+            stage = stages.popleft()
+            tractate, language, action = stage
+            on_branch()
+            jobs = [j for j in plan(action, tractate, language, directory)
+                    if not (directory / "rejected" / j["job_id"]).exists()]
+            print(*stage, "jobs", len(jobs), flush=True)
+            if jobs:
+                progress[stage] = [0, len(jobs)]
+                for job in jobs:
+                    pending[pool.submit(run_job, job, directory, env, model, effort)] = stage
+            elif action == "plan":
+                stages.appendleft((tractate, language, "audit"))
+        if pending:
+            done, _ = wait(pending, return_when=FIRST_COMPLETED)
+            for future in done:
+                stage = pending.pop(future)
+                future.result()
+                counts = progress[stage]
+                counts[0] += 1
+                current, total = counts
+                if current == 1 or current % 10 == 0 or current == total:
+                    print(*stage, current, "/", total, flush=True)
+                if current == total:
+                    del progress[stage]
+                    if stage[2] == "plan":
+                        stages.appendleft((*stage[:2], "audit"))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--workers", type=int, default=3)
+    p.add_argument("--workers", type=int, default=10)
     p.add_argument("--model", default="gpt-6.2-sol")
     p.add_argument("--effort", choices=("low", "medium", "high"), default="high")
     p.add_argument("--first-tractate", default="Berachot")
@@ -125,18 +161,9 @@ def main():
     tractates.remove(args.first_tractate)
     with (directory / "runner.lock").open("w") as lock, ThreadPoolExecutor(args.workers) as pool:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        for tractate in [args.first_tractate, *tractates]:
-            for language in ("en", "ru", "es", "fr", "yi", "ko"):
-                for action in ("plan", "audit"):
-                    on_branch()
-                    jobs = plan(action, tractate, language, directory)
-                    jobs = [j for j in jobs if not (directory / "rejected" / j["job_id"]).exists()]
-                    print(tractate, language, action, "jobs", len(jobs), flush=True)
-                    futures = [pool.submit(run_job, j, directory, env, args.model, args.effort) for j in jobs]
-                    for index, future in enumerate(as_completed(futures), 1):
-                        future.result()
-                        if index == 1 or index % 10 == 0 or index == len(jobs):
-                            print(tractate, language, action, index, "/", len(jobs), flush=True)
+        scopes = ((tractate, language) for tractate in [args.first_tractate, *tractates]
+                  for language in ("ko", "en", "ru", "es", "fr", "yi"))
+        dispatch(scopes, args.workers, pool, directory, env, args.model, args.effort)
         print("Queue exhausted. Invalid receipts, if any, remain quarantined.", flush=True)
 
 
