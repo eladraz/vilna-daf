@@ -28,6 +28,10 @@ Only the token inventory and chunk study require `tiktoken` with the public `o20
 
 Each Work verifier receives the job's prompt, glossary, owned segments and neighbors. The response envelope records the actual reviewer, model, effort, measured usage (or null) and the structured result. Collection checks assignment equality, duplicate IDs, exact excerpts, confidence range, categories and markup-preserving edits. A receipt replay is idempotent; conflicting responses are rejected. Auditors use a separate identity and see the original and proposed versions. Save receipts with the input Git revision, model and prompt hashes to reproduce a run. SQLite stores receipts and per-segment results. Back up the database between machines. `report` includes unresolved issues and current fingerprints. Proposed replacements can coexist with a request for deeper review. Only a separate audit may approve one.
 
+## Parallel Work reviews
+
+Generate one plan against the shared database, then run `python3 "$V/shard_jobs.py" "$W/jobs.jsonl" "$W/shards" --workers 2`. Give one file to each worker. The splitter assigns the longest jobs first using owned source and target character counts, keeps their context and IDs intact, and rejects overlapping ownership. Use a new destination for each run. After workers finish, use the existing `ingest` command for each receipt file. Replan against the same database after an interruption to pick up only unfinished segments.
+
 ## Incremental verification
 
 Run `verify.py plan --changed-since <base-commit> --output changed.jsonl` after editing page files. The plan revisits affected segments and their changed neighbors. After a prompt or glossary edit run an unfiltered plan to invalidate old fingerprints. Deleting a translation removes it from current coverage. Retain prior receipts as history. The included GitHub Actions job runs the unit tests and offline dry run on pull requests touching the corpus or verifier. Semantic execution needs a separately configured runner and persistent database shared between runs.

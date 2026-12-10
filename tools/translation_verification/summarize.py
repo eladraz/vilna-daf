@@ -31,18 +31,25 @@ def main(args):
     (result/'comparison.json').write_text(json.dumps(comparisons,indent=2,sort_keys=True)+'\n')
     counts=defaultdict(Counter); errors=Counter(); categories=Counter(); audit=Counter()
     reviewed=set()
-    for receipt in frozen(result/'pilot-primary.jsonl.gz') if (result/'pilot-primary.jsonl.gz').exists() else []:
-        r=receipt['result'];ids=set(r['checked_segment_ids'])
-        if ids & reviewed: raise ValueError('duplicate ownership')
-        reviewed.update(ids)
-        k=(r['masechet'],r['language']);counts[k]['reviewed']+=len(ids)
-        counts[k]['candidate_errors']+=len(r['errors'])
-        for e in r['errors']:
-            errors[e['severity']]+=1;categories[e['category']]+=1
-            if e['requires_deeper_review']:counts[k]['deeper_review']+=1
+    # Each new run directory holds first-pass receipts on previously uncovered slots.
+    # Follow-up receipts are counted separately below.
+    runs=sorted((result/'primary-runs').glob('*/primary.jsonl.gz'))
+    primary_files=[result/'pilot-primary.jsonl.gz',*runs]
+    for path in primary_files:
+        for receipt in frozen(path) if path.exists() else []:
+            r=receipt['result'];ids=set(r['checked_segment_ids'])
+            if ids & reviewed: raise ValueError('duplicate ownership')
+            reviewed.update(ids)
+            k=(r['masechet'],r['language']);counts[k]['reviewed']+=len(ids)
+            counts[k]['candidate_errors']+=len(r['errors'])
+            for e in r['errors']:
+                errors[e['severity']]+=1;categories[e['category']]+=1
+                if e['requires_deeper_review']:counts[k]['deeper_review']+=1
 
-    for receipt in frozen(result/'pilot-audit.jsonl.gz') if (result/'pilot-audit.jsonl.gz').exists() else []:
-        audit[receipt['result']['verdict']]+=1
+    audit_files=[result/'pilot-audit.jsonl.gz',*(path.with_name('audit.jsonl.gz') for path in runs)]
+    for path in audit_files:
+        for receipt in frozen(path) if path.exists() else []:
+            audit[receipt['result']['verdict']]+=1
     with (result/'coverage.csv').open('w',newline='') as f:
         w=csv.writer(f);w.writerow(['tractate','language','source_slots','present','eligible','reviewed','pending_eligible','reviewed_percent_eligible','candidate_errors'])
         for tract,langs in sorted(inventory['per_tractate'].items()):
