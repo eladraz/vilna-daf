@@ -1,0 +1,12 @@
+{
+  "tractate": "Horayot",
+  "language": "fr",
+  "counts": {
+    "deeper_review_requested": 6,
+    "deterministic_flagged": 6,
+    "issue": 31,
+    "pass": 420,
+    "records": 451
+  },
+  "all_owned_ids": 451
+}

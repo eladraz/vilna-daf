@@ -1,0 +1,85 @@
+{
+  "eligible": 459773,
+  "production_reviewed": 451,
+  "pending_eligible": 459322,
+  "reviewed_percent": 0.09809188447342493,
+  "production_findings": 47,
+  "candidate_findings_per_1000_reviewed": 104.21286031042129,
+  "severity": {
+    "high": 12,
+    "medium": 33,
+    "low": 1,
+    "critical": 1
+  },
+  "category": {
+    "logic": 5,
+    "semantic": 15,
+    "terminology": 11,
+    "idiom": 1,
+    "attribution": 2,
+    "omission": 3,
+    "translation": 1,
+    "halachic": 6,
+    "reference": 2,
+    "unsupported_addition": 1
+  },
+  "audit_verdicts": {
+    "approve": 17,
+    "reject": 20
+  },
+  "raw_source_target_tokens": 63220288,
+  "input_only_short_batch_sol_usd": 63.220288,
+  "actual_work_cost": null,
+  "api_jobs_submitted": 0,
+  "remaining_error_rate": null,
+  "reason": "Independent quality sample is too small and lacks human adjudication.",
+  "distinct_changed_segments": 43,
+  "baseline_revision": "fe568f97de77d71eb8e7b0ec29ea82a69dd75eae",
+  "followup_review_stages": {
+    "last-generation.audit.receipts.jsonl.gz": {
+      "approve": 9,
+      "uncertain": 1
+    },
+    "last-generation.receipts.jsonl.gz": {
+      "reviewed": 24,
+      "findings": 14
+    },
+    "neighbor-check.receipts.jsonl.gz": {
+      "reviewed": 8,
+      "findings": 0
+    },
+    "postedit.audit.receipts.jsonl.gz": {
+      "reject": 6,
+      "approve": 7
+    },
+    "postedit.receipts.jsonl.gz": {
+      "reviewed": 70,
+      "findings": 19
+    },
+    "release.audit.receipts.jsonl.gz": {
+      "approve": 3
+    },
+    "release.receipts.jsonl.gz": {
+      "reviewed": 20,
+      "findings": 5
+    },
+    "resid.audit.receipts.jsonl.gz": {
+      "approve": 4,
+      "reject": 2
+    },
+    "resid.receipts.jsonl.gz": {
+      "reviewed": 6,
+      "findings": 7
+    }
+  },
+  "short_sol_batch_no_findings_scenario": {
+    "input_tokens": 148069923,
+    "output_tokens": 9944603,
+    "usd": 197.792938,
+    "usd_per_eligible_segment": 0.0004301969406641973,
+    "usd_per_catalog_daf": 0.0733653330860534,
+    "usd_per_detected_error": null,
+    "includes_reasoning": false,
+    "cache_hits_assumed": 0
+  }
+}

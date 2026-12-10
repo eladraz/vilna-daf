@@ -1,0 +1,44 @@
+{
+  "en": {
+    "empty_response_tokens": 1708858,
+    "input_tokens": 34387166,
+    "prefix_tokens": 8972535,
+    "requests": 9165,
+    "segments": 80569
+  },
+  "es": {
+    "empty_response_tokens": 1567736,
+    "input_tokens": 21448907,
+    "prefix_tokens": 8250033,
+    "requests": 8427,
+    "segments": 74348
+  },
+  "fr": {
+    "empty_response_tokens": 1567605,
+    "input_tokens": 21892822,
+    "prefix_tokens": 8250033,
+    "requests": 8427,
+    "segments": 74348
+  },
+  "ko": {
+    "empty_response_tokens": 1641762,
+    "input_tokens": 22790907,
+    "prefix_tokens": 8250033,
+    "requests": 8427,
+    "segments": 74348
+  },
+  "ru": {
+    "empty_response_tokens": 1817208,
+    "input_tokens": 24617527,
+    "prefix_tokens": 9115469,
+    "requests": 9311,
+    "segments": 81812
+  },
+  "yi": {
+    "empty_response_tokens": 1641434,
+    "input_tokens": 22932594,
+    "prefix_tokens": 8250033,
+    "requests": 8427,
+    "segments": 74348
+  }
+}

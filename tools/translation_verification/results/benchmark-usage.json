@@ -1,0 +1,86 @@
+{
+  "luna-high": {
+    "cached_tokens": null,
+    "checked": 600,
+    "cost_per_error": null,
+    "input_tokens_billed": null,
+    "output_tokens_billed": null,
+    "reasoning_tokens": null,
+    "visible_input_record_tokens": 191557,
+    "visible_output_record_tokens": 20668,
+    "work_cost": null,
+    "worker_active_seconds": null
+  },
+  "luna-low": {
+    "cached_tokens": null,
+    "checked": 600,
+    "cost_per_error": null,
+    "input_tokens_billed": null,
+    "output_tokens_billed": null,
+    "reasoning_tokens": null,
+    "visible_input_record_tokens": 191557,
+    "visible_output_record_tokens": 32523,
+    "work_cost": null,
+    "worker_active_seconds": null
+  },
+  "luna-medium": {
+    "cached_tokens": null,
+    "checked": 600,
+    "cost_per_error": null,
+    "input_tokens_billed": null,
+    "output_tokens_billed": null,
+    "reasoning_tokens": null,
+    "visible_input_record_tokens": 191557,
+    "visible_output_record_tokens": 34802,
+    "work_cost": null,
+    "worker_active_seconds": null
+  },
+  "sol-high": {
+    "cached_tokens": null,
+    "checked": 600,
+    "cost_per_error": null,
+    "input_tokens_billed": null,
+    "output_tokens_billed": null,
+    "reasoning_tokens": null,
+    "visible_input_record_tokens": 191557,
+    "visible_output_record_tokens": 62737,
+    "work_cost": null,
+    "worker_active_seconds": null
+  },
+  "sol-medium": {
+    "cached_tokens": null,
+    "checked": 600,
+    "cost_per_error": null,
+    "input_tokens_billed": null,
+    "output_tokens_billed": null,
+    "reasoning_tokens": null,
+    "visible_input_record_tokens": 191557,
+    "visible_output_record_tokens": 65699,
+    "work_cost": null,
+    "worker_active_seconds": null
+  },
+  "terra-medium": {
+    "cached_tokens": null,
+    "checked": 600,
+    "cost_per_error": null,
+    "input_tokens_billed": null,
+    "output_tokens_billed": null,
+    "reasoning_tokens": null,
+    "visible_input_record_tokens": 191557,
+    "visible_output_record_tokens": 37832,
+    "work_cost": null,
+    "worker_active_seconds": null
+  },
+  "terra-medium-retry": {
+    "cached_tokens": null,
+    "checked": 60,
+    "cost_per_error": null,
+    "input_tokens_billed": null,
+    "output_tokens_billed": null,
+    "reasoning_tokens": null,
+    "visible_input_record_tokens": 17907,
+    "visible_output_record_tokens": 3638,
+    "work_cost": null,
+    "worker_active_seconds": null
+  }
+}

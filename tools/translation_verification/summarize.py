@@ -56,6 +56,21 @@ def main(args):
                  category=categories,audit_verdicts=audit,raw_source_target_tokens=text_tokens,
                  input_only_short_batch_sol_usd=text_tokens/1e6,actual_work_cost=None,api_jobs_submitted=0,
                  remaining_error_rate=None,reason='Independent quality sample is too small and lacks human adjudication.')
+    applied=set()
+    for app in result.rglob('application.json'):
+        applied.update(json.loads(app.read_text())['changed_segments'])
+    summary['distinct_changed_segments']=len(applied)
+    summary['baseline_revision']='fe568f97de77d71eb8e7b0ec29ea82a69dd75eae'
+    summary['followup_review_stages']={}
+    followup=result/'followup'
+    for path in sorted(followup.glob('*.receipts.jsonl.gz')):
+        receipts=frozen(path)
+        stages=summary['followup_review_stages']
+        if receipts and 'verdict' in receipts[0]['result']:
+            stages[path.name]=dict(Counter(r['result']['verdict'] for r in receipts))
+        else:
+            stages[path.name]=dict(reviewed=sum(len(r['result']['checked_segment_ids']) for r in receipts),
+                                   findings=sum(len(r['result']['errors']) for r in receipts))
     if (result/'api-scenario.json').exists():
         api=json.loads((result/'api-scenario.json').read_text())
         total_input=sum(v['input_tokens'] for v in api.values())
