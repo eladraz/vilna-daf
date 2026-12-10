@@ -1,0 +1,92 @@
+{
+  "Horayot/10a/gemara/0/fr": {
+    "0": {
+      "verdict": "approve",
+      "reason": "The segment starts mid-sentence: after עבר ממשיחותו in 9b §11, ואחר כך חטא מביא פר supplies the bull for the post-office sin. Rashi and Steinsaltz read צריכא למימר as a question about the reverse sequence, which the localized replacement restores."
+    }
+  },
+  "Horayot/10a/gemara/4/fr": {
+    "0": {
+      "verdict": "approve",
+      "reason": "Rashi explicitly distinguishes the times of sin and discovery. חייבים and פטורים concern liability to bring the private sin-offering here, and the replacement makes the discovery condition explicit in both clauses."
+    }
+  },
+  "Horayot/10a/gemara/6/fr": {
+    "0": {
+      "verdict": "approve",
+      "reason": "לאשמת is a construct phrase indicating resultant guilt, and the bracketed words come from Leviticus 4:3. Rashi explains that the exclusion applies to the office-specific bull while the pre-appointment sinner remains subject to the ordinary rule. The replacement fixes both senses locally."
+    }
+  },
+  "Horayot/10a/gemara/8/fr": {
+    "0": {
+      "verdict": "approve",
+      "reason": "Rashi explicitly ties שאין מביא חטאתו משעבר to leaving office and then sinning. Mishnah 9b §10 allows the royal goat for a sin in office even if the offering comes after departure. The proposal fixes this timing ambiguity and retains the suggested inference about sins before appointment."
+    },
+    "1": {
+      "verdict": "approve",
+      "reason": "The citation המשיח יחטא contains no phrase corresponding to “d’une faute”, and מביא refers to the priest’s bull. In the pre-appointment argument, הדיוט refers to his earlier ordinary status. “Encore” preserves the distinct rule for a sin after leaving office."
+    }
+  },
+  "Horayot/10a/gemara/10/fr": {
+    "0": {
+      "verdict": "approve",
+      "reason": "The original reverses the embedded conclusion שלא יביא. The replacement restores both levels of the rhetorical question. Specifying the bull and goat and the timing of the sin also avoids implying that a king may never bring his goat after leaving office, contrary to 9b §10."
+    }
+  },
+  "Horayot/10a/gemara/12/fr": {
+    "0": {
+      "verdict": "approve",
+      "reason": "אשר נשיא יחטא cites the prince, while אם הכהן המשיח יחטא cites the priest. Rashi confirms that the comparison makes the first passage contingent on a sin occurring. The localized correction restores both offices and makes the conditional comparison legible."
+    }
+  },
+  "Horayot/10a/gemara/15/fr": {
+    "0": {
+      "verdict": "approve",
+      "reason": "The old text drops והלא דין הוא and therefore hides the question that §16 answers. The replacement restores the analogical proposal and correctly locates the cutoff at the promulgation of the law, as Rashi and Steinsaltz explain."
+    }
+  },
+  "Horayot/10a/gemara/16/fr": {
+    "0": {
+      "verdict": "approve",
+      "reason": "אדם כי יהיה is the start of Leviticus 13:2, and מן הדבור ואילך states the baraita’s inference. The proposal ends the quote at the correct point and brackets the supplied object."
+    }
+  },
+  "Horayot/10a/gemara/17/fr": {
+    "0": {
+      "verdict": "approve",
+      "reason": "משום דהוה ליה חולה אידחי ליה מנשיאותיה challenges the initial exclusion. The following Rav Avdimi limits it to the ruler afflicted with tsaraat. The proposed question restores that argumentative turn."
+    },
+    "1": {
+      "verdict": "approve",
+      "reason": "The argument explicitly derives former servitude from the word החפשית, and Rashi says that the king had borne responsibility for the public. The replacement directly recovers the free/service wordplay in the explanatory clause."
+    }
+  },
+  "Horayot/10a/gemara/19/fr": {
+    "0": {
+      "verdict": "approve",
+      "reason": "The preceding question already expresses Rabban Gamliel’s astonishment. עד שאתה תמה עלי תמה על redirects it toward the two disciples, which the French “avant de” construction conveys without the erroneous wait-until relation."
+    }
+  },
+  "Horayot/10a/gemara/20/fr": {
+    "0": {
+      "verdict": "approve",
+      "reason": "Steinsaltz glosses כשעלה as leaving the ship and שלח as summoning the disciples. The replacement correctly fixes the landing and the repeated summons."
+    }
+  },
+  "Horayot/6a/gemara/4/fr": {
+    "0": {
+      "verdict": "approve",
+      "reason": "Rashi’s לא אזלא למיתה confirms that במיתה gives the animal’s fate. The replacement describes letting the private offering die after its owner’s death and leaves the communal exception in the following text intact."
+    }
+  },
+  "Horayot/12b/gemara/6/fr": {
+    "0": {
+      "verdict": "approve",
+      "reason": "The preceding discussion contrasts the ordinary priest with the High Priest who serves in eight garments. The proposal gives מרובה בגדים its institutional meaning instead of describing somebody who has a lot of clothes."
+    },
+    "1": {
+      "verdict": "approve",
+      "reason": "The same phrase at §4 is glossed as the homicide’s release from the city of refuge upon the priest’s death. The proposed wording correctly specifies involuntary homicide and the disagreement over whether this particular priest’s death ends the exile."
+    }
+  }
+}
