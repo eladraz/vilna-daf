@@ -1,0 +1,42 @@
+[
+  {
+    "budget": 1000,
+    "requests": 600,
+    "input_tokens": 647481,
+    "oversize_singletons": 308,
+    "prefix_tokens_per_request": 759,
+    "semantic_recall": null
+  },
+  {
+    "budget": 4000,
+    "requests": 68,
+    "input_tokens": 243693,
+    "oversize_singletons": 0,
+    "prefix_tokens_per_request": 759,
+    "semantic_recall": null
+  },
+  {
+    "budget": 8000,
+    "requests": 30,
+    "input_tokens": 214851,
+    "oversize_singletons": 0,
+    "prefix_tokens_per_request": 759,
+    "semantic_recall": null
+  },
+  {
+    "budget": 16000,
+    "requests": 15,
+    "input_tokens": 203466,
+    "oversize_singletons": 0,
+    "prefix_tokens_per_request": 759,
+    "semantic_recall": null
+  },
+  {
+    "budget": 32000,
+    "requests": 9,
+    "input_tokens": 198912,
+    "oversize_singletons": 0,
+    "prefix_tokens_per_request": 759,
+    "semantic_recall": null
+  }
+]
