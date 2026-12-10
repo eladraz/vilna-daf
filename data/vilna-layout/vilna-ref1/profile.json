@@ -1,6 +1,7 @@
 {
   "schema": "vilna-profile-edition/1",
   "profileId": "vilna-ref1",
+  "translationPacking": "vlp1",
   "edition": {
     "name": "Vilna (Romm) page layout — geometry only"
   },
