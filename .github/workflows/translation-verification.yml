@@ -1,0 +1,23 @@
+name: Translation verification
+on:
+  pull_request:
+    paths:
+      - 'data/offline/**'
+      - 'tools/translation_verification/**'
+      - '.github/workflows/translation-verification.yml'
+permissions:
+  contents: read
+jobs:
+  local-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Test verifier and count changed review assignments
+        env:
+          BASE_REVISION: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 -m unittest discover -s tools/translation_verification
+          python3 tools/translation_verification/verify.py report --changed-since "$BASE_REVISION" --summary-only
+          python3 tools/translation_verification/verify.py plan --changed-since "$BASE_REVISION" --dry-run --max-chars 160000

@@ -13,7 +13,7 @@ def _strings(value):
     return []
 
 
-def iter_records(root: Path, *, tractates=(), dafs=(), languages=()):
+def iter_records(root: Path, *, tractates=(), dafs=(), languages=(), pages=None):
     root = Path(root)
     tractate_filter = {str(v).casefold() for v in tractates}
     daf_filter = {str(v).casefold() for v in dafs}
@@ -30,6 +30,8 @@ def iter_records(root: Path, *, tractates=(), dafs=(), languages=()):
         if not match:
             continue
         daf, amud = int(match.group(1)), match.group(2)
+        if pages is not None and (tractate, f'{daf}{amud}') not in pages:
+            continue
         if daf_filter and f'{daf}{amud}'.casefold() not in daf_filter:
             continue
         with gzip.open(path, 'rt', encoding='utf-8') as f:

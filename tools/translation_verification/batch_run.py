@@ -18,12 +18,14 @@ def run(args):
         fcntl.flock(lock,fcntl.LOCK_EX)
         db.execute('CREATE TABLE IF NOT EXISTS submissions (sha TEXT PRIMARY KEY,file_id TEXT,batch_id TEXT,state TEXT)')
         active=0
+        for batch_id, in db.execute('SELECT batch_id FROM submissions WHERE batch_id IS NOT NULL'):
+            if client.batches.retrieve(batch_id).status in ('in_progress','validating','finalizing','cancelling'):
+                active+=1
         for path in files:
             digest=hashlib.sha256(path.read_bytes()).hexdigest()
             row=db.execute('SELECT file_id,batch_id,state FROM submissions WHERE sha=?',(digest,)).fetchone()
             if row and row[1]:
                 batch=client.batches.retrieve(row[1])
-                if batch.status in ('in_progress','validating','finalizing','cancelling'): active+=1
                 for kind in ('output','error'):
                     dest=path.with_suffix('.'+kind+'.jsonl')
                     fid=getattr(batch,kind+'_file_id',None)

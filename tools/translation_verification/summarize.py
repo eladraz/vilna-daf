@@ -1,0 +1,63 @@
+"""Aggregate frozen benchmark receipts and production coverage for the baseline revision."""
+import argparse
+import csv
+import gzip
+import json
+from collections import Counter,defaultdict
+from pathlib import Path
+from benchmark import DIR,materialize,score
+from inventory import compressed
+
+MODELS={'luna':'gpt-6-luna','terra':'gpt-6.1-terra','sol':'gpt-6.2-sol'}
+def frozen(path):
+    with gzip.open(path,'rt',encoding='utf8') as stream:return [json.loads(line) for line in stream]
+
+def main(args):
+    result=args.results
+    inventory=json.loads((result/'inventory.json').read_text())
+    _,gold=materialize(args.root,DIR/'benchmark_dataset.jsonl')
+    comparisons={}
+    for f in sorted((result/'benchmark').glob('*.jsonl.gz')):
+        mode=f.name.split('.')[0]
+        predictions=frozen(f)
+        m=score(predictions,gold)
+        family,effort=mode.split('-')[:2]
+        m.update(model=MODELS[family],effort=effort,provider='Work',actual_input_tokens=None,
+                 actual_output_tokens=None,actual_reasoning_tokens=None,actual_cached_tokens=None,actual_cost=None)
+        comparisons[mode]=m
+    (result/'comparison.json').write_text(json.dumps(comparisons,indent=2,sort_keys=True)+'\n')
+    counts=defaultdict(Counter); errors=Counter(); categories=Counter(); audit=Counter()
+    reviewed=set(); detailed=[]
+    for receipt in frozen(result/'pilot-primary.jsonl.gz') if (result/'pilot-primary.jsonl.gz').exists() else []:
+        r=receipt['result'];ids=set(r['checked_segment_ids'])
+        if ids & reviewed: raise ValueError('duplicate ownership')
+        reviewed.update(ids)
+        k=(r['masechet'],r['language']);counts[k]['reviewed']+=len(ids)
+        counts[k]['candidate_errors']+=len(r['errors'])
+        for e in r['errors']:
+            errors[e['severity']]+=1;categories[e['category']]+=1
+            if e['requires_deeper_review']:counts[k]['deeper_review']+=1
+            detailed.append(e)
+    for receipt in frozen(result/'pilot-audit.jsonl.gz') if (result/'pilot-audit.jsonl.gz').exists() else []:
+        audit[receipt['result']['verdict']]+=1
+    with (result/'coverage.csv').open('w',newline='') as f:
+        w=csv.writer(f);w.writerow(['tractate','language','source_slots','present','eligible','reviewed','pending_eligible','reviewed_percent_eligible','candidate_errors'])
+        for tract,langs in sorted(inventory['per_tractate'].items()):
+            for lang,stats in sorted(langs.items()):
+                e=stats.get('eligible',0);c=counts[tract,lang]
+                w.writerow([tract,lang,stats['slots'],stats['present'],e,c['reviewed'],e-c['reviewed'],round(100*c['reviewed']/e,4) if e else '',c['candidate_errors']])
+    eligible=sum(k['eligible'] for k in inventory['per_language'].values())
+    text_tokens=sum(k['source_tokens']+k['target_tokens'] for k in inventory['per_language'].values())
+    summary=dict(eligible=eligible,production_reviewed=len(reviewed),pending_eligible=eligible-len(reviewed),
+                 reviewed_percent=100*len(reviewed)/eligible,production_findings=sum(errors.values()),severity=errors,
+                 category=categories,audit_verdicts=audit,raw_source_target_tokens=text_tokens,
+                 input_only_short_batch_sol_usd=text_tokens/1e6,actual_work_cost=None,api_jobs_submitted=0,
+                 remaining_error_rate=None,reason='Independent quality sample is too small and lacks human adjudication.')
+    (result/'quality.json').write_text(json.dumps(summary,indent=2)+'\n')
+    return summary
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--root',type=Path,default=DIR.parents[1])
+    p.add_argument('--results',type=Path,default=DIR/'results')
+    main(p.parse_args())

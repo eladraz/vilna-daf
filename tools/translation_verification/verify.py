@@ -184,7 +184,7 @@ def catalog_records(args, guide):
                    [re.fullmatch(r"data/offline/([^/]+)/(\d+[ab])\.json(?:\.gz)?", name)] if m}
         if not changed:
             return
-    selected = iter_records(args.root, tractates=args.tractate, dafs=args.daf, languages=args.language)
+    selected = iter_records(args.root, tractates=args.tractate, dafs=args.daf, languages=args.language, pages=changed)
     for key, raw_group in groupby(selected, key=group_key):
         if changed is not None and (key[0], str(key[2])+key[3]) not in changed:
             continue
