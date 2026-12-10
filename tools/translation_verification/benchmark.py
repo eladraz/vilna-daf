@@ -1,5 +1,8 @@
 """Recreate a blinded evaluation and score localized predictions on controlled edits."""
 import argparse
+import io
+import subprocess
+import tarfile
 from collections import Counter, defaultdict
 from functools import lru_cache
 import gzip
@@ -13,7 +16,9 @@ def digest(s):
     return hashlib.sha256(s.encode()).hexdigest()
 
 def read(path):
-    with Path(path).open(encoding="utf8") as handle:
+    path=Path(path)
+    opener=gzip.open if path.suffix=='.gz' else open
+    with opener(path,"rt",encoding="utf8") as handle:
         return [json.loads(line) for line in handle if line.strip()]
 
 def write(path, records):
@@ -21,14 +26,25 @@ def write(path, records):
         for r in records:
             print(json.dumps(r, ensure_ascii=False), file=out)
 
-def materialize(root, dataset):
+BASELINE = "fe568f97de77d71eb8e7b0ec29ea82a69dd75eae"
+
+def materialize(root, dataset, revision=None):
+    records=read(dataset)
+    by_path={}
+    if revision:
+        names=sorted({'data/offline/'+r['tractate']+'/'+r['at']+'.json.gz' for r in records})
+        archive=subprocess.check_output(['git','-C',str(root),'archive',revision,'--',*names])
+        with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+            by_path={item.name:tar.extractfile(item).read() for item in tar if item.isfile()}
     @lru_cache(maxsize=64)
     def page(t, at):
-        with gzip.open(root / "data/offline" / t / (at+".json.gz"), "rt", encoding="utf8") as f:
+        name="data/offline/"+t+"/"+at+".json.gz"
+        if revision: return json.loads(gzip.decompress(by_path[name]))
+        with gzip.open(root/name, "rt", encoding="utf8") as f:
             return json.load(f)
     strip = lambda s: re.sub("<[^>]+>", "", s).strip()
     blind, gold = [], {}
-    for r in read(dataset):
+    for r in records:
         d = page(r["tractate"],r["at"])
         i = r["index"]
         he = d["langs"]["he"]["gemara"]
@@ -64,7 +80,7 @@ def score(predictions, gold):
             raise ValueError("unexpected or repeated case "+sid)
         seen.add(sid)
         g=gold[sid]; inj=g["injection"]; text=g["candidate"]
-        if p["verdict"] not in ("ok","error","uncertain") or not isinstance(p["errors"],list) or (p["verdict"]=="ok" and p["errors"]):
+        if p["verdict"] not in ("ok","error","uncertain") or not isinstance(p["errors"],list) or (p["verdict"]=="ok" and p["errors"]) or (p["verdict"]=="error" and not p["errors"]):
             raise ValueError("invalid verdict "+sid)
         totals["uncertain"] += p["verdict"]=="uncertain"
         located=restored=False
@@ -109,9 +125,10 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root",type=Path,default=DIR.parents[1])
     p.add_argument("--dataset",type=Path,default=DIR/"benchmark_dataset.jsonl")
+    p.add_argument("--revision",default=BASELINE,help="Git revision for frozen source and neighbors")
     p.add_argument("--blind-output",type=Path)
     p.add_argument("--predictions",type=Path)
     a=p.parse_args()
-    inputs,key=materialize(a.root,a.dataset)
+    inputs,key=materialize(a.root,a.dataset,a.revision)
     if a.blind_output:write(a.blind_output,inputs)
     if a.predictions:print(json.dumps(score(read(a.predictions),key),ensure_ascii=False,indent=2))

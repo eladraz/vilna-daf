@@ -17,6 +17,14 @@ class BenchmarkTests(unittest.TestCase):
         result={'id':'a','verdict':'error','errors':[dict(segment_id='a',source_span='אסר',incorrect_span='permitted',replacement='forbade')]}
         self.assertEqual(score([result],self.gold)['critical_exact_repair_recall'],1)
         self.assertEqual(score([],self.gold)['uninspected'],1)
+    def test_independent_audit_export(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);source=root/'jobs'
+            source.write_text(json.dumps(dict(kind='audit',job_id='x',prompt='read',language='fr',
+                                              segment={},context=[],proposal={})))
+            export(source,root/'out','m','high')
+            r=json.loads((root/'out'/'batch-0001.jsonl').read_text())
+            self.assertEqual(set(r['body']['text']['format']['schema']['required']),{'job_id','verdict','reason'})
     def test_batch_export(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder); source=root/'jobs'

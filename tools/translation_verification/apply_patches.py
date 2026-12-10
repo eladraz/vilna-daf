@@ -11,16 +11,25 @@ import sys
 import tempfile
 from verify import hash_text
 
-def materialize(root, db, tractate, output):
+def materialize(root, db, tractate, output, extra_dbs=(), selected=None):
     if output.exists(): raise ValueError('staging destination already exists')
+    selected=selected or {}
     with tempfile.TemporaryDirectory(dir=output.parent) as work:
         tree=Path(work)/'tree';tree.mkdir()
         approved=Path(work)/'approved'
-        subprocess.run([sys.executable,str(Path(__file__).with_name('verify.py')),'--root',str(root),
-                        '--db',str(db),'patches','--approved-only','--tractate',tractate,'--output',str(approved)],check=True)
+        choices=defaultdict(dict)
+        for database in (db,*extra_dbs):
+            subprocess.run([sys.executable,str(Path(__file__).with_name('verify.py')),'--root',str(root),
+                            '--db',str(database),'patches','--approved-only','--tractate',tractate,'--output',str(approved)],check=True)
+            for line in approved.read_text().splitlines():
+                patch=json.loads(line)
+                choices[patch['id']][patch['proposal_id']]=patch
         pages=defaultdict(list)
-        for line in approved.read_text().splitlines():
-            patch=json.loads(line)
+        for sid,options in choices.items():
+            if len(options)>1 and sid not in selected:raise ValueError('choose one audited proposal for '+sid)
+            key=selected.get(sid,next(iter(options)))
+            if key not in options:raise ValueError('unknown approved proposal for '+sid)
+            patch=options[key]
             pages[patch['provenance']['file']].append(patch)
         ledger=[]
         for name,patches in pages.items():
@@ -48,7 +57,9 @@ if __name__=='__main__':
     p.add_argument('--db',type=Path,default=Path('data/offline-work/translation-verifier/reviews.sqlite3'))
     p.add_argument('--tractate',required=True)
     p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--also-db',type=Path,action='append',default=[])
+    p.add_argument('--select',type=Path,help='JSON map of conflicting segment IDs to approved proposal IDs')
     a=p.parse_args()
     if a.root.resolve()==a.out.resolve() or (a.root/'data/offline').resolve() in a.out.resolve().parents:
         p.error('choose a staging directory outside the published corpus')
-    print(materialize(a.root,a.db,a.tractate,a.out))
+    print(materialize(a.root,a.db,a.tractate,a.out,a.also_db,json.loads(a.select.read_text()) if a.select else {}))

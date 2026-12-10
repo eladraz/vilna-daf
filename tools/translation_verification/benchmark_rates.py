@@ -2,11 +2,11 @@
 from collections import defaultdict
 import json
 from pathlib import Path
-from benchmark import DIR,materialize,score
+from benchmark import BASELINE,DIR,materialize,score
 from summarize import frozen
 
 def run(root,out):
-    _,gold=materialize(root,DIR/'benchmark_dataset.jsonl')
+    _,gold=materialize(root,DIR/'benchmark_dataset.jsonl',BASELINE)
     pred={p.name.split('.')[0]:{r['id']:r for r in frozen(p)} for p in (out/'benchmark').glob('*.gz')}
     baseline={m:v for m,v in pred.items() if 'retry' not in m}
     ids=set.intersection(*(set(v) for v in baseline.values()))

@@ -664,6 +664,9 @@ def report(args, guide):
             item = {
                 "id": record["id"], "status": status, "deterministic": flags,
                 "fingerprint": record["fingerprint"],
+                "translator_model": record["provenance"].get("original_translator_model"),
+                "source_edition": record["provenance"].get("source_title"),
+                "translation_edition": record["provenance"].get("target_title"),
                 "source_sha256": record["source_sha256"], "target_sha256": record["target_sha256"],
             }
             if reviewed:

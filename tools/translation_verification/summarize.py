@@ -5,8 +5,8 @@ import gzip
 import json
 from collections import Counter,defaultdict
 from pathlib import Path
-from benchmark import DIR,materialize,score
-from inventory import compressed
+from benchmark import BASELINE,DIR,materialize,score
+
 
 MODELS={'luna':'gpt-6-luna','terra':'gpt-6.1-terra','sol':'gpt-6.2-sol'}
 def frozen(path):
@@ -15,19 +15,22 @@ def frozen(path):
 def main(args):
     result=args.results
     inventory=json.loads((result/'inventory.json').read_text())
-    _,gold=materialize(args.root,DIR/'benchmark_dataset.jsonl')
+    _,gold=materialize(args.root,DIR/'benchmark_dataset.jsonl',BASELINE)
     comparisons={}
     for f in sorted((result/'benchmark').glob('*.jsonl.gz')):
         mode=f.name.split('.')[0]
         predictions=frozen(f)
         m=score(predictions,gold)
+        excluded=set(json.loads((DIR/'benchmark_exclusions.json').read_text())['ids'])
+        sensitivity=score([row for row in predictions if row['id'] not in excluded],{k:v for k,v in gold.items() if k not in excluded})
+        m['sensitivity_excluding_five_negative_forms']={k:sensitivity.get(k,0) for k in ('injected','located','critical','critical_located')}
         family,effort=mode.split('-')[:2]
         m.update(model=MODELS[family],effort=effort,provider='Work',actual_input_tokens=None,
                  actual_output_tokens=None,actual_reasoning_tokens=None,actual_cached_tokens=None,actual_cost=None)
         comparisons[mode]=m
     (result/'comparison.json').write_text(json.dumps(comparisons,indent=2,sort_keys=True)+'\n')
     counts=defaultdict(Counter); errors=Counter(); categories=Counter(); audit=Counter()
-    reviewed=set(); detailed=[]
+    reviewed=set()
     for receipt in frozen(result/'pilot-primary.jsonl.gz') if (result/'pilot-primary.jsonl.gz').exists() else []:
         r=receipt['result'];ids=set(r['checked_segment_ids'])
         if ids & reviewed: raise ValueError('duplicate ownership')
@@ -37,7 +40,7 @@ def main(args):
         for e in r['errors']:
             errors[e['severity']]+=1;categories[e['category']]+=1
             if e['requires_deeper_review']:counts[k]['deeper_review']+=1
-            detailed.append(e)
+
     for receipt in frozen(result/'pilot-audit.jsonl.gz') if (result/'pilot-audit.jsonl.gz').exists() else []:
         audit[receipt['result']['verdict']]+=1
     with (result/'coverage.csv').open('w',newline='') as f:
@@ -49,10 +52,18 @@ def main(args):
     eligible=sum(k['eligible'] for k in inventory['per_language'].values())
     text_tokens=sum(k['source_tokens']+k['target_tokens'] for k in inventory['per_language'].values())
     summary=dict(eligible=eligible,production_reviewed=len(reviewed),pending_eligible=eligible-len(reviewed),
-                 reviewed_percent=100*len(reviewed)/eligible,production_findings=sum(errors.values()),severity=errors,
+                 reviewed_percent=100*len(reviewed)/eligible,production_findings=sum(errors.values()),candidate_findings_per_1000_reviewed=1000*sum(errors.values())/len(reviewed) if reviewed else None,severity=errors,
                  category=categories,audit_verdicts=audit,raw_source_target_tokens=text_tokens,
                  input_only_short_batch_sol_usd=text_tokens/1e6,actual_work_cost=None,api_jobs_submitted=0,
                  remaining_error_rate=None,reason='Independent quality sample is too small and lacks human adjudication.')
+    if (result/'api-scenario.json').exists():
+        api=json.loads((result/'api-scenario.json').read_text())
+        total_input=sum(v['input_tokens'] for v in api.values())
+        total_output=sum(v['empty_response_tokens'] for v in api.values())
+        usd=(total_input+5*total_output)/1e6
+        summary['short_sol_batch_no_findings_scenario']=dict(input_tokens=total_input,output_tokens=total_output,
+           usd=usd,usd_per_eligible_segment=usd/eligible,usd_per_catalog_daf=usd/inventory['dapim'],
+           usd_per_detected_error=None,includes_reasoning=False,cache_hits_assumed=0)
     (result/'quality.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
 

@@ -2,7 +2,7 @@
 import argparse,json
 from pathlib import Path
 from collections import defaultdict
-from benchmark import materialize,DIR
+from benchmark import BASELINE,materialize,DIR
 
 def study(rows,encode,prefix):
     fixed=len(encode(prefix)); result=[]
@@ -29,7 +29,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out',type=Path,required=True)
     a=p.parse_args()
-    rows,_=materialize(DIR.parents[1],DIR/'benchmark_dataset.jsonl')
+    rows,_=materialize(DIR.parents[1],DIR/'benchmark_dataset.jsonl',BASELINE)
     metrics=study(rows,tiktoken.get_encoding('o200k_base').encode_ordinary,
                   (DIR/'prompt.txt').read_text()+'\n'+(DIR/'glossary.txt').read_text())
     a.out.write_text(json.dumps(metrics,indent=2)+'\n')

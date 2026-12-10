@@ -43,8 +43,8 @@ def iter_records(root: Path, *, tractates=(), dafs=(), languages=(), pages=None)
                 continue
             target_values = _strings((langs.get(language) or {}).get('gemara'))
             for i in range(max(len(source_values), len(target_values))):
-                source_present = i < len(source_values) and bool(str(source_values[i]).strip())
-                target_present = i < len(target_values) and bool(str(target_values[i]).strip())
+                source_present = i < len(source_values) and isinstance(source_values[i],str) and bool(source_values[i].strip())
+                target_present = i < len(target_values) and isinstance(target_values[i],str) and bool(target_values[i].strip())
                 source_info = (page.get('sources') or {}).get('gemara', {}).get('he') or {}
                 target_info = (page.get('sources') or {}).get('gemara', {}).get(language) or {}
                 source_visible = (not source_present or source_info.get('show') is True)
@@ -65,7 +65,7 @@ def iter_records(root: Path, *, tractates=(), dafs=(), languages=(), pages=None)
                         'source_array': 'langs.he.gemara',
                         'source_title': source_info.get('title'), 'target_title': target_info.get('title'),
                         'source_license': source_info.get('license'), 'target_license': target_info.get('license'),
-                        'target_mt': bool(target_info.get('mt')), 'source_show': source_info.get('show'), 'target_show': target_info.get('show'),
+                        'original_translator_model': target_info.get('model'), 'target_mt': bool(target_info.get('mt')), 'source_show': source_info.get('show'), 'target_show': target_info.get('show'),
                         'source_length': len(source_values),
                         'target_length': len(target_values),
                     },

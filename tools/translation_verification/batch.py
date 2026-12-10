@@ -16,6 +16,9 @@ RESULT = obj({**dict.fromkeys(("job_id", "masechet", "amud", "language"), S), "d
               "checked_segment_ids": {"type": "array", "items": S}, "errors": {"type": "array", "items": ERROR}})
 
 
+AUDIT_RESULT = obj({"job_id": S, "verdict": {"type":"string","enum":["approve","reject","uncertain"]}, "reason":S})
+
+
 def compact(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
@@ -42,13 +45,18 @@ def export(jobs, dest, model, effort):
             seen.add(jid)
             prompt = job["prompt"] + "\n" + job.get("glossary", "")
             # Keep static instructions at the front. Only the text and coordinates go on the wire.
-            payload = {k: job[k] for k in ("job_id", "masechet", "daf", "amud", "language")}
-            for k in ("segments", "context"):
-                payload[k] = [{key: r[key] for key in ("id", "source", "target", "context_ids") if key in r}
-                              for r in job[k]]
+            if job.get("kind")=="audit":
+                payload={k:job[k] for k in ("job_id","language","segment","context","proposal")}
+                schema=AUDIT_RESULT
+            else:
+                payload = {k: job[k] for k in ("job_id", "masechet", "daf", "amud", "language")}
+                for k in ("segments", "context"):
+                    payload[k] = [{key: r[key] for key in ("id", "source", "target", "context_ids") if key in r}
+                                  for r in job[k]]
+                schema=RESULT
             body = {"model": model, "reasoning": {"effort": effort}, "store": False,
                     "instructions": prompt, "input": compact(payload),
-                    "text": {"format": {"type": "json_schema", "name": "verification", "strict": True, "schema": RESULT}}}
+                    "text": {"format": {"type": "json_schema", "name": "verification", "strict": True, "schema": schema}}}
             line = (compact({"custom_id": jid, "method": "POST", "url": "/v1/responses", "body": body}) + "\n").encode()
             if len(line) > 190_000_000:
                 raise ValueError("one job exceeds file size limit")
@@ -67,7 +75,7 @@ def export(jobs, dest, model, effort):
     return {"jobs": len(seen), "files": part}
 
 
-def collect(provider_file, output, errors, effort):
+def collect(provider_file, output, errors, effort, reviewer="openai-batch"):
     seen = set()
     with output.open("x", encoding="utf8") as out, errors.open("x", encoding="utf8") as failed:
         for row in rows(provider_file):
@@ -86,7 +94,7 @@ def collect(provider_file, output, errors, effort):
                 if result["job_id"] != jid:
                     raise ValueError("job ID mismatch")
                 usage = body.get("usage", {})
-                envelope = {"model": body["model"], "reviewer": "openai-batch", "effort": effort, "result": result,
+                envelope = {"model": body["model"], "reviewer": reviewer, "effort": effort, "result": result,
                             "usage": {"input_tokens": usage.get("input_tokens"), "output_tokens": usage.get("output_tokens"),
                                       "reasoning_tokens": (usage.get("output_tokens_details") or {}).get("reasoning_tokens"),
                                       "cached_tokens": (usage.get("input_tokens_details") or {}).get("cached_tokens")}}
@@ -107,8 +115,9 @@ if __name__ == "__main__":
     for name in ("provider_file", "output", "errors"):
         p.add_argument(name, type=Path)
     p.add_argument("--effort", required=True)
+    p.add_argument("--reviewer", default="openai-batch", help="actual independent execution identity")
     a = parser.parse_args()
     if a.action == "export":
         print(compact(export(a.jobs, a.dir, a.model, a.effort)))
     else:
-        collect(a.provider_file, a.output, a.errors, a.effort)
+        collect(a.provider_file, a.output, a.errors, a.effort,a.reviewer)

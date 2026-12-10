@@ -30,7 +30,7 @@ Each Work verifier receives the job's prompt, glossary, owned segments and neigh
 
 ## Incremental verification
 
-Run `verify.py plan --changed-since <base-commit> --output changed.jsonl` after editing page files. The plan revisits affected segments and their changed neighbors. After a prompt or glossary edit run an unfiltered plan to invalidate old fingerprints. Deleting a translation removes it from current coverage. Retain prior receipts as history. A CI job can run the unit tests and offline dry run on pull requests touching the corpus or verifier. Semantic execution needs a separately configured runner and persistent database shared between runs.
+Run `verify.py plan --changed-since <base-commit> --output changed.jsonl` after editing page files. The plan revisits affected segments and their changed neighbors. After a prompt or glossary edit run an unfiltered plan to invalidate old fingerprints. Deleting a translation removes it from current coverage. Retain prior receipts as history. The included GitHub Actions job runs the unit tests and offline dry run on pull requests touching the corpus or verifier. Semantic execution needs a separately configured runner and persistent database shared between runs.
 
 ## Optional external Batch jobs
 
@@ -47,3 +47,20 @@ OpenAI documents a 24-hour Batch window and separate pricing for qualifying requ
 ## Release check
 
 Retain an auditable proposal and its independent verdict. Compare current hashes before applying approved edits. For a changed reader page regenerate both saved layout modes, check the affected tractate with `node server/check-translated-layouts.cjs TRACTATE`, rebuild the offline inventory, and visually inspect the affected amud. Keep disputed or unvalidated edits out of release data. See [the layout workflow](../../layout.md).
+
+## Benchmark and costs
+
+The frozen dataset contains source references, content hashes and offset-based synthetic mutations. Build the blinded input with `benchmark.py --blind-output work/blind.jsonl`. Keep the gold recipes and originals away from workers. Use `benchmark.py --predictions work/model.jsonl` to score current checkpoints and `benchmark_rates.py` to compare models only on IDs reviewed by all configurations. A localized hit quotes the edited span. Exact restoration is a stricter lexical measure and can miss correct paraphrases. An untouched production translation can contain real errors. An untouched flag is neither automatically a false positive nor evidence of a correct repair.
+
+Run `chunk_study.py --out work/chunks.json` for the five token budgets and `budget.py --out work/api-scenario.json` for the full-corpus request estimate. Token counts cover request text, output IDs and the shared prompt and schema; provider-specific wrappers and private reasoning can change billing. The 1,000-token setting reports oversized indivisible segments. A decode-light request can still have substantial output overhead when it must echo segment IDs. Cost comparisons assume zero cached inputs unless the provider reports a cache hit.
+
+## Pilot reconstruction and staging
+
+The corpus revision used for the initial benchmark and review is `fe568f97de77d71eb8e7b0ec29ea82a69dd75eae`. Use a checkout of that revision as `--root` when replaying the baseline. The verifier code can be invoked by absolute path from a newer checkout. Persist only reviewed responses. Reconstruct jobs with the exact original chunking and overlap before ingesting compressed archival receipts, using `gzip -dc file.jsonl.gz | python3 "$V/verify.py" --db "$W/replay.sqlite3" ingest -`. A changed source or neighboring segment will produce a different identity for the new review.
+
+`apply_patches.py --tractate Horayot --out "$W/stage"` writes freshly approved edits to a new staging tree with per-file hashes and proposal IDs. Rejected, ambiguous, overlapping, or stale submissions are excluded or reported. Independent expert corrections are recorded with unique source and target excerpts, audit verdicts and reviewer identities. Compare the stage against the baseline and update both layout modes and the previous amud’s catchword references before integrating with the reader.
+
+
+For audit batches, export audit jobs into a separate empty directory and collect them with the independent provider execution identity in `--reviewer`. Supply a separate SQLite database for each primary model configuration when comparing configurations. A normal incremental review intentionally reuses an existing validated result regardless of which model performed it. The CI workflow performs deterministic checks and emits a job count. The local persistent review store supplies the semantic receipts.
+
+The [project report](results/REPORT.md) links the frozen experiments and release data. For an executable replay of experiment scores, use `summarize.py`, `benchmark_rates.py`, and `experiment_report.py`; `usage.py` also requires `tiktoken`. Regenerating the later holdout on the original corpus uses `holdout.py --root /path/to/baseline --out work/holdout_dataset.jsonl`. The approved corpus commit and follow-up commit record original text history. `ledger.py` imports an applied ledger only when the integrated gzip bytes agree with its hashes.
