@@ -2,6 +2,8 @@
 
 The first release candidate covers French Horayot. The primary pass reviewed every French segment on the baseline revision. Independent checks found translation errors that survived that pass. The branch contains reviewed local corrections. The remaining tractates still need semantic verification.
 
+A subsequent two-worker run also completed all 451 Russian Horayot segments. Across the French and Russian pilots, 902 of 459,773 eligible translations have received a primary semantic review, leaving 458,871. The later run measured primary throughput and independently audited proposed changes. [Russian parallel run](primary-runs/horayot-ru/README.md)
+
 ## Corpus
 
 The baseline is `fe568f97de77d71eb8e7b0ec29ea82a69dd75eae`. The reader contains 5,375 amud files spanning 2,696 distinct tractate–daf pairs and 81,812 source segments. The 37 tractates include Shekalim from the Jerusalem Talmud in the printed Bavli sequence. The six languages yield 490,872 comparison slots. The adapter found 460,924 nonempty targets. It admitted 459,773 pairs to semantic review and quarantined 1,243 English slots on length-mismatched pages, including 92 slots with a missing target. Another 29,856 slots lack translations in the four less-complete languages. The [per-amud manifest](manifest.jsonl.gz) contains hashes, provenance and nonempty commentary counts. The [inventory](inventory.json) covers all languages and tractates.
