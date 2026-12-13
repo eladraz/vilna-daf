@@ -1,5 +1,5 @@
 {
-  "revision": "10c1b3688f97d27ec510617a",
+  "revision": "5441c8766833902d7b152a5d",
   "shell": [
     "LICENSE.md",
     "assets/app-icon-192.png",
@@ -5091,7 +5091,7 @@
       "revision": "aa473ce6f087b649a7128f5d"
     },
     "Bava Metzia": {
-      "bytes": 9229179,
+      "bytes": 13710265,
       "dirs": {
         "data/offline/Bava Metzia": [
           "100a.json.gz",
@@ -6038,7 +6038,7 @@
           "9b.ru.vlp"
         ]
       },
-      "revision": "8cc4c863143237f07c9188fd"
+      "revision": "a2fede7f890319241d5eec89"
     },
     "Bechorot": {
       "bytes": 8122957,
