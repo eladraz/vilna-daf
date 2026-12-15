@@ -4849,7 +4849,8 @@
     if (!DICTIONARY_URL) return Promise.resolve(null);
     if (!_dictP) {
       _dictP = fetchJSONQuiet(DICTIONARY_URL, readCompressedJSON)
-        .then(d => (d && d.entries && typeof d.entries === 'object' ? d.entries : null));
+        .then(d => (d && d.entries && typeof d.entries === 'object'
+          ? { entries: d.entries, nostrip: new Set(Array.isArray(d.nostrip) ? d.nostrip : []) } : null));
       _dictP.then(d => { if (!d) _dictP = null; });   // retry after a failed fetch (offline, 404)
     }
     return _dictP;
@@ -4865,23 +4866,31 @@
   }
 
   /**
-   * Entry for the word at `index` of `words` (normalized), trying the longest name around it first
-   * (up to four words), then the word itself, then the word without up to three one-letter
-   * prefixes (ו ב ד ל מ ש ה כ). Resolves {key, kind, text} or null.
+   * Entry for the word at `index` of `words` (normalized). Tries the longest name around it first
+   * (up to seven words: רב הונא בריה דרב יהושע), with the print's ר' and א"ר expanded, then the word
+   * itself, then the word without up to three one-letter prefixes (ו ב ד ל מ ש ה כ) unless the
+   * dictionary lists the word in `nostrip` (לומר is not ל+ומר). `dict` is {entries, nostrip} or a
+   * bare entries object. Resolves {key, kind, text} or null.
    */
-  function dictLookup(entries, words, index) {
+  function dictLookup(dict, words, index) {
+    const entries = dict && dict.entries && typeof dict.entries === 'object' ? dict.entries : (dict || {});
+    const nostrip = (dict && dict.nostrip) || new Set();
     const hit = key => {
       const e = entries[key];
       return Array.isArray(e) && e[1] ? { key, kind: e[0], text: e[1] } : null;
     };
     const stripped = w => {
       const out = [];
+      if (nostrip.has(w)) return out;
       for (let i = 1; i <= 3 && w.length - i >= 2 && DICT_PREFIX.includes(w[i - 1]); i++) out.push(w.slice(i));
       return out;
     };
+    // A patronymic continues the name: רב יוסף בריה דרב נחוניא is not רב יוסף.
+    const LINK = /^(בר|בן|בריה|ברה|בת|ברתיה|ברי')$/;
     const names = (ws, at) => {
-      for (let n = 4; n >= 2; n--) {
+      for (let n = 7; n >= 2; n--) {
         for (let start = Math.max(0, at - n + 1); start <= at && start + n <= ws.length; start++) {
+          if (LINK.test(ws[start + n] || '')) continue;
           const span = ws.slice(start, start + n);
           if (span.some(w => !w)) continue;
           const found = hit(span.join(' ')) ||
@@ -4891,24 +4900,51 @@
       }
       return null;
     };
-    // The print abbreviates titles: ר' (also ור' דר' לר' כר' בר') is רבי or רב, and א"ר is אמר רבי.
-    const TITLE = /^[ובדלכמש]?ר'$/, SAID = /^[ובד]?א"ר$/;
-    const variants = [{ ws: words, at: index }];
-    if (words.some(w => TITLE.test(w) || SAID.test(w))) {
-      for (const title of ['רבי', 'רב']) {
-        const ws = [];
-        let at = index;
-        words.forEach((w, i) => {
-          if (SAID.test(w)) { if (i < index) at++; else if (i === index) at++; ws.push('אמר', title); }
-          else ws.push(TITLE.test(w) ? title : w);
-        });
-        variants.push({ ws, at });
-      }
+    // The print abbreviates titles: ר' (also ור' דר' לר') is רבי or רב, and א"ר is אמר רבי / אמר רב.
+    // Each abbreviation near the word is tried both ways (the nearest four).
+    const TITLE = /^([ובדלכמש]?)ר'$/, SAID = /^([ובד]?)א"ר$/;
+    const abbr = words.map((w, i) => (TITLE.test(w) || SAID.test(w) ? i : -1))
+      .filter(i => i >= 0 && Math.abs(i - index) <= 7)
+      .sort((a, b) => Math.abs(a - index) - Math.abs(b - index)).slice(0, 4);
+    const variants = [];
+    for (let mask = 0; mask < (1 << abbr.length); mask++) {
+      const ws = [];
+      let at = index;
+      words.forEach((w, i) => {
+        const k = abbr.indexOf(i);
+        const title = k >= 0 && (mask >> k) & 1 ? 'רב' : 'רבי';
+        let m;
+        if ((m = SAID.exec(w))) {
+          if (i <= index) at++;
+          ws.push(m[1] + 'אמר', title);
+        } else if ((m = TITLE.exec(w))) ws.push(m[1] + title);
+        else ws.push(w);
+      });
+      variants.push({ ws, at });
     }
-    for (const v of variants.slice(1).concat(variants[0])) {
+    for (const v of variants) {
       const found = names(v.ws, v.at);
       if (found) return found;
     }
+    // A patronymic with no entry of its own: say whose son it is, from the name itself.
+    const chain = (() => {
+      const T = /^[ובדל]?(רב|רבי|רבן|מר|ר')$/, NAME = w => w && !T.test(w) && !LINK.test(w) && !SAID.test(w) && w.length > 1;
+      for (let s = index; s >= Math.max(0, index - 5); s--) {
+        if (!T.test(words[s]) || !NAME(words[s + 1]) || !LINK.test(words[s + 2] || '')) continue;
+        let e = s + 3;
+        const father = [];
+        if (T.test(words[e] || '') && NAME(words[e + 1])) { father.push(words[e], words[e + 1]); e += 2; }
+        else if (NAME(words[e])) { father.push(words[e]); e += 1; }
+        else continue;
+        if (index >= e) continue;
+        const link = words[s + 2];
+        if (/^(בריה|ברה|ברתיה)$/.test(link)) father[0] = father[0].replace(/^ד/, '');
+        const key = [words[s].replace(/^[ובדל](?=ר)/, ''), ...words.slice(s + 1, e)].join(' ');
+        return { key, kind: 'person', text: `${/^(בת|ברתיה)$/.test(link) ? 'בתו' : 'בנו'} של ${father.join(' ')}.` };
+      }
+      return null;
+    })();
+    if (chain) return chain;
     const w = words[index], bare = w.replace(/'$/, '');
     return hit(w) || (bare !== w && bare.length > 1 && hit(bare)) ||
       stripped(w).reduce((r, s) => r || hit(s), null) ||
@@ -5032,15 +5068,10 @@
       pop.style.transformOrigin = '0 0';
       pop.style.transform = k === 1 ? '' : `scale(${k})`;
       const w = pop.offsetWidth * k, h = pop.offsetHeight * k;
-      // The chavruta menu opens on the same right-click (at the pointer, extending down and right):
-      // keep the entry off it, above the word when there is room.
-      const menu = document.querySelector('.chv-ctxmenu:not([hidden])');
-      const avoid = menu && menu.getBoundingClientRect();
       const below = rect.bottom + gap, above = rect.top - gap - h;
       let top = below;
-      if ((below + h > vy + vh - margin || avoid) && above >= vy + margin) top = above;
+      if (below + h > vy + vh - margin && above >= vy + margin) top = above;
       let left = rect.left + rect.width / 2 - w / 2;
-      if (avoid && top < avoid.bottom && top + h > avoid.top) left = Math.min(left, avoid.left - gap - w);
       left = Math.max(vx + margin, Math.min(vx + vw - w - margin, left));
       pop.style.left = `${Math.round(left)}px`;
       pop.style.top = `${Math.round(Math.max(vy + margin, top))}px`;
@@ -5072,15 +5103,16 @@
     async function lookupAt(at, touch) {
       if (!at) return false;
       const token = vd._token;
-      const entries = await loadDictionary();
+      const dict = await loadDictionary();
       if (token !== vd._token || !enabled()) return false;   // first fetch outlived the page
-      if (!entries) { show(null, at.words[at.index], at.rect, 'המילון אינו זמין כעת'); return true; }
-      const hit = dictLookup(entries, at.words, at.index);
+      if (!dict) { show(null, at.words[at.index], at.rect, 'המילון אינו זמין כעת'); return true; }
+      const hit = dictLookup(dict, at.words, at.index);
       if (!hit && !touch) return false;
       show(hit, at.words[at.index], at.rect);
       return true;
     }
 
+    // Capture phase: a right-click on a word is the dictionary's alone (no chavruta menu with it).
     root.addEventListener('contextmenu', e => {
       if (!enabled() || e.pointerType === 'touch' || e.shiftKey) return;
       const at = dictWordAt(root, e.clientX, e.clientY);
@@ -5088,9 +5120,9 @@
       // The browser menu can only be cancelled synchronously, before the entry is known, so a word
       // without an entry gets a short "no entry" note. Shift+right-click keeps the browser menu.
       e.preventDefault();
-      // Shown after the event, so the entry can be placed off the chavruta menu (same right-click, maybe a later listener).
-      setTimeout(() => lookupAt(at, true));
-    });
+      e.stopImmediatePropagation();
+      lookupAt(at, true);
+    }, true);
     // Double-tap on a word (touch). Two clean taps within 350 ms and 30 px.
     let lastTap = null, claimed = 0;
     root.addEventListener('pointerdown', e => {
