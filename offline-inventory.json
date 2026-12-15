@@ -1,5 +1,5 @@
 {
-  "revision": "76997262b42c186855dfdf23",
+  "revision": "bb55994e135041424c5105cd",
   "shell": [
     "LICENSE.md",
     "assets/app-icon-192.png",
@@ -10,6 +10,7 @@
     "css/context-sidebar.css",
     "css/daf.css",
     "css/mobile-reader-sheet.css",
+    "data/dictionary.json.gz",
     "data/offline/chapter-names.json",
     "data/vilna-layout/index.json",
     "data/vilna-layout/vilna-ref1/profile.json",

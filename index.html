@@ -381,6 +381,9 @@
         const group = (section, body) => `<section class="reader-settings-group" data-reader-section="${section}">${body}</section>`;
         settingsOptions.innerHTML = group('language', langSection) + group('commentary', commSection) +
           (isHe ? group('reading', `<h3>נוסח הגמרא</h3>${editionRadios}`) : '') +
+          (isHe ? group('reading', `<h3>מילון</h3>
+           <label><input type="checkbox" id="set-dictionary" ${s.dictionary !== false ? 'checked' : ''}> מילון ארמית, אישים ומקומות</label>
+           <div class="hint">לחיצה ימנית על מילה (בנייד: הקשה כפולה) מציגה תרגום או הסבר קצר.</div>`) : '') +
           group('commentary', `<h3><span class="reader-desktop-label">עמודות הפירוש</span><span class="reader-mobile-label">בחירת מפרשים</span></h3>
            <div class="set-row">
              <div class="reader-comment-choice"><h4 class="reader-desktop-label">פנימית (צד הכריכה)</h4><label class="reader-mobile-label" for="set-inner"><strong>פנימי</strong> <span>(לצד הגמרא)</span></label><select id="set-inner" aria-label="מפרש פנימי">${wrapOptions(s.inner)}</select>${srcTag(sel.wrap.inner.source)}<span class="reader-comment-cue" aria-hidden="true"></span></div>
@@ -443,6 +446,7 @@
         else if (t.name === 'set-comm') applyPanel({ commLayout: t.value });
         else if (t.name === 'set-edition') applyPanel({ edition: t.value });
         else if (t.name === 'set-lang') applyPanel({ lang: t.value });
+        else if (t.id === 'set-dictionary') applyPanel({ dictionary: t.checked });
         else if (t.id === 'set-inner') applyPanel({ inner: t.value });
         else if (t.id === 'set-outer') applyPanel({ outer: t.value });
         else if (t.name === 'set-commfont' || t.name === 'set-gemfont') fontPatch(t.name);

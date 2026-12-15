@@ -80,7 +80,7 @@
     if (!sheet || sheet._chvMenu) return;
     sheet._chvMenu = true;
     sheet.addEventListener('contextmenu', e => {
-      if (!isEnabled()) return;
+      if (!isEnabled() || e.shiftKey) return;   // Shift+right-click keeps the browser menu
       const el = e.target.closest('.gseg, .comment');
       if (!el) return;
       e.preventDefault();

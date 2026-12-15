@@ -20,6 +20,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 TEXT = Path("data/offline")
 LAYOUT = Path("data/vilna-layout")
+DICTIONARY = Path("data/dictionary.json.gz")
 
 
 def published_files(*directories):
@@ -47,6 +48,7 @@ def blob_sizes(digests):
 
 def main():
     data_files = published_files(TEXT, LAYOUT)
+    data_files.update(published_files(DICTIONARY))
     sizes = blob_sizes(data_files.values())
     text_files = [path for path in data_files if TEXT in path.parents and path.parent != TEXT]
     tractates = {path.parent.name: {"bytes": 0, "dirs": {}} for path in text_files}
@@ -57,7 +59,7 @@ def main():
     for path, digest in sorted(data_files.items()):
         if not (path.name.endswith((".json", ".json.gz")) or (path.suffix == ".vlp" and LAYOUT in path.parents)):
             continue
-        if path.parent == TEXT or path == LAYOUT / "index.json" or (
+        if path.parent == TEXT or path == DICTIONARY or path == LAYOUT / "index.json" or (
             LAYOUT in path.parents and path.parent.parent == LAYOUT and path.name == "profile.json"
         ):
             shared.add(path.as_posix())

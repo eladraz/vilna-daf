@@ -1218,3 +1218,51 @@ html.vilna-compare .catchword { opacity: 1; }
   #daf-content, #daf-content.vz { display: block !important; }
   #daf-content .page-sheet { transform: none !important; margin: 0 !important; }
 }
+
+/* Word dictionary pop-up (Hebrew page: right-click / double-tap a word). */
+.vd-dict-pop {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  max-width: min(340px, calc(100vw - 16px));
+  padding: 7px 11px 8px;
+  background: #fffaf0;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(40, 28, 8, .22);
+  font-family: 'FrankRuhl', 'Frank Ruhl Libre', serif;
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: right;
+  pointer-events: auto;
+  animation: vd-dict-in .12s ease-out;
+}
+.vd-dict-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+.vd-dict-word { font-weight: 700; margin-inline-end: .4em; }
+.vd-dict-kind {
+  display: inline-block;
+  margin-inline-end: .5em;
+  padding: 0 .45em;
+  border-radius: 3px;
+  background: #efe3c6;
+  color: #6b5631;
+  font-size: 12px;
+  line-height: 1.5;
+  vertical-align: 1px;
+}
+.vd-dict-pop[data-kind="person"] .vd-dict-kind { background: #e6ead9; color: #4b5a2e; }
+.vd-dict-pop[data-kind="place"] .vd-dict-kind { background: #dfe8ee; color: #34536a; }
+.vd-dict-none { color: #7a6a4c; }
+/* Mobile reader: a double-tap on the page is the dictionary's, not the browser's zoom (pinch and pan stay). */
+@media screen and (max-width: 700px), screen and (max-width: 960px) and (pointer: coarse) {
+  #daf-content.vd-dict .page-sheet { touch-action: manipulation; }
+}
+@keyframes vd-dict-in { from { opacity: 0; translate: 0 -2px; } to { opacity: 1; translate: none; } }
+@media print { .vd-dict-pop { display: none !important; } }

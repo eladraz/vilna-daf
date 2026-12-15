@@ -156,6 +156,8 @@
     // Commentary layout of a translated page with a tsplit/2 layer (docs/TRANSLATION_LAYOUT_RULES_V2.md 7.3): 'auto' | 'classic' | 'combined'.
     // Not a 'non-default setting' for the layout policy; the Hebrew page ignores it.
     commLayout: 'auto',
+    // Word dictionary on the Hebrew page (right-click / double-tap a word). Not a layout setting.
+    dictionary: true,
   };
 
   /** Text languages offered by the UI. `dir` is the stream direction; `mt` tags machine translation. */
@@ -1968,12 +1970,13 @@
     if (!TEXT_LANGS.some(l => l.id === e.textLang)) e.textLang = DEFAULT_SETTINGS.textLang;
     if (!LICENSE_MODES.includes(e.licenseMode)) e.licenseMode = DEFAULT_SETTINGS.licenseMode;
     if (!COMM_LAYOUTS.includes(e.commLayout)) e.commLayout = DEFAULT_SETTINGS.commLayout;
+    e.dictionary = e.dictionary !== false && e.dictionary !== 'false';
     return e;
   }
 
   function isDefaultSettings(s) {
     const a = canonicalSettings(s), d = canonicalSettings(DEFAULT_SETTINGS);
-    return Object.keys(d).every(k => k === 'commLayout' || (Array.isArray(d[k])
+    return Object.keys(d).every(k => k === 'commLayout' || k === 'dictionary' || (Array.isArray(d[k])
       ? a[k].length === d[k].length && a[k].every((x, i) => x === d[k][i])
       : a[k] === d[k]));
   }
@@ -4812,7 +4815,9 @@
           && Math.hypot(e.clientX - t.x0, e.clientY - t.y0) < TAP_SLOP) {
         const now = Date.now();
         if (now - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 40) {
-          s = 1; tx = 0; ty = 0; ap();
+          // A listener (the word dictionary) can claim the double-tap instead of the zoom reset.
+          const claim = new CustomEvent('vilna-doubletap', { bubbles: true, cancelable: true, detail: { x: e.clientX, y: e.clientY } });
+          if (sheet.dispatchEvent(claim)) { s = 1; tx = 0; ty = 0; ap(); }
           lastTap = { t: 0, x: 0, y: 0 };
         } else {
           lastTap = { t: now, x: e.clientX, y: e.clientY };
@@ -4824,6 +4829,293 @@
     };
     sheet.addEventListener('pointerup', endTouch);
     sheet.addEventListener('pointercancel', endTouch);
+  }
+
+  // ═════════════════════ Word dictionary (Hebrew page) ═════════════════════
+  //
+  // Right-click a word (double-tap on touch) on the Hebrew page to see a short entry: the Hebrew
+  // translation of an Aramaic word, or one or two sentences about a sage, place, object or term.
+  // The dictionary ({version, entries: {key: [kind, text]}}) is fetched on first use from
+  // DICTIONARY_URL. Keys are words or names as printed, without nikud; multi-word names
+  // ("רבי יוחנן", "רבה בר בר חנה") are matched around the chosen word first.
+
+  let DICTIONARY_URL = 'data/dictionary.json.gz';
+  const DICT_KINDS = { aram: 'ארמית', person: 'אישיות', place: 'מקום', object: 'חפץ', term: 'מונח' };
+  const DICT_PREFIX = 'ובדלמשהכ';
+  const DICT_WORD = /[א-ת֑-ׇ"'׳״]/;
+  let _dictP = null;
+
+  function loadDictionary() {
+    if (!DICTIONARY_URL) return Promise.resolve(null);
+    if (!_dictP) {
+      _dictP = fetchJSONQuiet(DICTIONARY_URL, readCompressedJSON)
+        .then(d => (d && d.entries && typeof d.entries === 'object' ? d.entries : null));
+      _dictP.then(d => { if (!d) _dictP = null; });   // retry after a failed fetch (offline, 404)
+    }
+    return _dictP;
+  }
+
+  /**
+   * Dictionary form of printed text: no nikud/cantillation, ASCII quotes, no quotation marks around
+   * the word. A final geresh stays: it marks an abbreviation (ר' גמ' אפי').
+   */
+  function dictNormalize(word) {
+    return String(word).replace(/[֑-ׇ]/g, '').replace(/״/g, '"').replace(/׳/g, "'")
+      .replace(/^["']+|"+$/g, '').replace(/''+$/, "'");
+  }
+
+  /**
+   * Entry for the word at `index` of `words` (normalized), trying the longest name around it first
+   * (up to four words), then the word itself, then the word without up to three one-letter
+   * prefixes (ו ב ד ל מ ש ה כ). Resolves {key, kind, text} or null.
+   */
+  function dictLookup(entries, words, index) {
+    const hit = key => {
+      const e = entries[key];
+      return Array.isArray(e) && e[1] ? { key, kind: e[0], text: e[1] } : null;
+    };
+    const stripped = w => {
+      const out = [];
+      for (let i = 1; i <= 3 && w.length - i >= 2 && DICT_PREFIX.includes(w[i - 1]); i++) out.push(w.slice(i));
+      return out;
+    };
+    const names = (ws, at) => {
+      for (let n = 4; n >= 2; n--) {
+        for (let start = Math.max(0, at - n + 1); start <= at && start + n <= ws.length; start++) {
+          const span = ws.slice(start, start + n);
+          if (span.some(w => !w)) continue;
+          const found = hit(span.join(' ')) ||
+            stripped(span[0]).reduce((r, w) => r || hit([w, ...span.slice(1)].join(' ')), null);
+          if (found) return found;
+        }
+      }
+      return null;
+    };
+    // The print abbreviates titles: ר' (also ור' דר' לר' כר' בר') is רבי or רב, and א"ר is אמר רבי.
+    const TITLE = /^[ובדלכמש]?ר'$/, SAID = /^[ובד]?א"ר$/;
+    const variants = [{ ws: words, at: index }];
+    if (words.some(w => TITLE.test(w) || SAID.test(w))) {
+      for (const title of ['רבי', 'רב']) {
+        const ws = [];
+        let at = index;
+        words.forEach((w, i) => {
+          if (SAID.test(w)) { if (i < index) at++; else if (i === index) at++; ws.push('אמר', title); }
+          else ws.push(TITLE.test(w) ? title : w);
+        });
+        variants.push({ ws, at });
+      }
+    }
+    for (const v of variants.slice(1).concat(variants[0])) {
+      const found = names(v.ws, v.at);
+      if (found) return found;
+    }
+    const w = words[index], bare = w.replace(/'$/, '');
+    return hit(w) || (bare !== w && bare.length > 1 && hit(bare)) ||
+      stripped(w).reduce((r, s) => r || hit(s), null) ||
+      (bare !== w ? stripped(bare).reduce((r, s) => r || hit(s), null) : null);
+  }
+
+  /** Caret (text node, offset) under a viewport point, or null. */
+  function caretAt(x, y) {
+    if (document.caretPositionFromPoint) {
+      const p = document.caretPositionFromPoint(x, y);
+      return p && p.offsetNode ? { node: p.offsetNode, offset: p.offset } : null;
+    }
+    if (document.caretRangeFromPoint) {
+      const r = document.caretRangeFromPoint(x, y);
+      return r ? { node: r.startContainer, offset: r.startOffset } : null;
+    }
+    return null;
+  }
+
+  /**
+   * The Hebrew word under a viewport point inside `root`, with its neighbours on the same printed
+   * line: {words, index, rect}. Null when the point is not over Hebrew text.
+   */
+  function dictWordAt(root, x, y) {
+    const WORDS = /[\u05D0-\u05EA\u0591-\u05C7"'\u05F3\u05F4]+/g;
+    // Not words: controls, running heads, margin titles, note keys and superscript note markers.
+    const SKIP = 'button,a,input,select,textarea,.vd-dict-pop,.tsheet-head,.daf-sources,.marg-title,.vapp-title,.key,.s-sup';
+    const target = document.elementFromPoint(x, y);
+    if (!target || !root.contains(target) || target.closest(SKIP)) return null;
+    let start, word, rect;
+    // A justified printed line wraps each word in .vw (and, when letter-spaced, each letter in a span).
+    // Between the letters of a spaced word, or just beside a word, the caret lands in one letter's span:
+    // the word is still the whole .vw, never that letter.
+    let vw = target.closest('.vw'), caret = null;
+    if (!vw) {
+      caret = caretAt(x, y);
+      const el = caret && caret.node && (caret.node.nodeType === 3 ? caret.node.parentElement : caret.node);
+      if (!el || !root.contains(el) || el.closest(SKIP)) return null;
+      vw = el.closest('.vw');
+    }
+    // A strict printed page: only the text itself (Gemara, commentaries, margin notes), not running heads.
+    if (vw && vw.closest('.vl') && !vw.closest('.gseg,.comment,.marg-note,.vapp-body')) return null;
+    if (vw) {
+      const m = vw.textContent.match(/[\u05D0-\u05EA\u0591-\u05C7"'\u05F3\u05F4]+/);
+      if (!m) return null;
+      const walker = document.createTreeWalker(vw, NodeFilter.SHOW_TEXT);
+      let n, seen = 0;
+      while ((n = walker.nextNode()) && seen + n.data.length <= m.index) seen += n.data.length;
+      if (!n) return null;
+      start = { node: n, offset: m.index - seen };
+      word = m[0];
+      rect = vw.getBoundingClientRect();
+    } else {
+      const node = caret && caret.node;
+      if (!node || node.nodeType !== 3 || !root.contains(node)) return null;
+      const text = node.data;
+      let a = caret.offset, b = caret.offset;
+      // The caret can sit just after the word's last letter.
+      if (!DICT_WORD.test(text[a] || '') && DICT_WORD.test(text[a - 1] || '')) { a--; b--; }
+      if (!DICT_WORD.test(text[a] || '')) return null;
+      while (a > 0 && DICT_WORD.test(text[a - 1])) a--;
+      while (b < text.length && DICT_WORD.test(text[b])) b++;
+      const range = document.createRange();
+      range.setStart(node, a); range.setEnd(node, b);
+      rect = range.getBoundingClientRect();
+      start = { node, offset: a };
+      word = text.slice(a, b);
+    }
+    // Only a hit if the point is really over the word, not in the gap at the end of a line.
+    if (!rect.width || x < rect.left - 2 || x > rect.right + 2 || y < rect.top - 4 || y > rect.bottom + 4) return null;
+    // Neighbouring words, for names: the enclosing segment or printed line.
+    const el = start.node.parentElement;
+    const line = el.closest('.gseg,.comment,.vl,p,div') || el;
+    const pre = document.createRange();
+    pre.setStart(line, 0); pre.setEnd(start.node, start.offset);
+    const before = pre.toString().length;
+    const tokens = [];
+    let m, index = -1;
+    for (const full = line.textContent; (m = WORDS.exec(full));) {
+      if (m.index === before) index = tokens.length;
+      tokens.push(dictNormalize(m[0]));
+    }
+    if (index < 0) { tokens.length = 0; tokens.push(dictNormalize(word)); index = 0; }
+    if (!tokens[index]) return null;
+    return { words: tokens, index, rect };
+  }
+
+  function escapeDict(s) {
+    return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  }
+
+  /**
+   * Installs the dictionary on a VilnaDaf instance's container. Active only while the instance
+   * shows the Hebrew page with settings.dictionary on.
+   */
+  function initDictionary(vd) {
+    const root = vd._container;
+    if (root._vilnaDictionary) return;
+    root._vilnaDictionary = true;
+    let pop = null;
+    const enabled = () => vd.settings.dictionary !== false && (vd.settings.textLang || 'he') === 'he' && !!DICTIONARY_URL;
+
+    function close() {
+      if (!pop) return;
+      pop.remove(); pop = null;
+      document.removeEventListener('pointerdown', outside, true);
+      document.removeEventListener('keydown', onKey, true);
+      window.removeEventListener('scroll', close, true);
+      window.removeEventListener('resize', close);
+    }
+    function outside(e) { if (pop && !pop.contains(e.target)) close(); }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+
+    function place(rect) {
+      // The visible area: the visual viewport when the browser is pinch-zoomed (mobile), else the window.
+      const vv = window.visualViewport, gap = 6, margin = 8;
+      const vx = vv ? vv.offsetLeft : 0, vy = vv ? vv.offsetTop : 0;
+      const vw = vv ? vv.width : document.documentElement.clientWidth, vh = vv ? vv.height : window.innerHeight;
+      // Pinch-zoomed in: counter-scale so the entry keeps its normal size on screen.
+      const k = vv && vv.scale > 1.01 ? 1 / vv.scale : 1;
+      pop.style.transformOrigin = '0 0';
+      pop.style.transform = k === 1 ? '' : `scale(${k})`;
+      const w = pop.offsetWidth * k, h = pop.offsetHeight * k;
+      // The chavruta menu opens on the same right-click (at the pointer, extending down and right):
+      // keep the entry off it, above the word when there is room.
+      const menu = document.querySelector('.chv-ctxmenu:not([hidden])');
+      const avoid = menu && menu.getBoundingClientRect();
+      const below = rect.bottom + gap, above = rect.top - gap - h;
+      let top = below;
+      if ((below + h > vy + vh - margin || avoid) && above >= vy + margin) top = above;
+      let left = rect.left + rect.width / 2 - w / 2;
+      if (avoid && top < avoid.bottom && top + h > avoid.top) left = Math.min(left, avoid.left - gap - w);
+      left = Math.max(vx + margin, Math.min(vx + vw - w - margin, left));
+      pop.style.left = `${Math.round(left)}px`;
+      pop.style.top = `${Math.round(Math.max(vy + margin, top))}px`;
+    }
+
+    function show(hit, word, rect, note = 'אין ערך במילון') {
+      close();
+      pop = document.createElement('div');
+      pop.className = 'vd-dict-pop';
+      pop.dir = 'rtl';
+      pop.lang = 'he';
+      pop.setAttribute('role', 'tooltip');
+      pop.innerHTML = hit
+        ? `<div class="vd-dict-text"><b class="vd-dict-word">${escapeDict(hit.key)}</b>` +
+          `<span class="vd-dict-kind">${escapeDict(DICT_KINDS[hit.kind] || '')}</span>` +
+          `${escapeDict(hit.text)}</div>`
+        : `<div class="vd-dict-text vd-dict-none"><b class="vd-dict-word">${escapeDict(word)}</b>${escapeDict(note)}</div>`;
+      if (hit) pop.dataset.kind = hit.kind;
+      document.body.appendChild(pop);
+      place(rect);
+      document.addEventListener('pointerdown', outside, true);
+      document.addEventListener('keydown', onKey, true);
+      window.addEventListener('scroll', close, true);
+      window.addEventListener('resize', close);
+      if (!hit) setTimeout(() => { if (pop && pop.querySelector('.vd-dict-none')) close(); }, 1600);
+    }
+
+    // Shows the entry (or a "no entry" note) of a word found by dictWordAt; resolves true when shown.
+    async function lookupAt(at, touch) {
+      if (!at) return false;
+      const token = vd._token;
+      const entries = await loadDictionary();
+      if (token !== vd._token || !enabled()) return false;   // first fetch outlived the page
+      if (!entries) { show(null, at.words[at.index], at.rect, 'המילון אינו זמין כעת'); return true; }
+      const hit = dictLookup(entries, at.words, at.index);
+      if (!hit && !touch) return false;
+      show(hit, at.words[at.index], at.rect);
+      return true;
+    }
+
+    root.addEventListener('contextmenu', e => {
+      if (!enabled() || e.pointerType === 'touch' || e.shiftKey) return;
+      const at = dictWordAt(root, e.clientX, e.clientY);
+      if (!at) return;
+      // The browser menu can only be cancelled synchronously, before the entry is known, so a word
+      // without an entry gets a short "no entry" note. Shift+right-click keeps the browser menu.
+      e.preventDefault();
+      // Shown after the event, so the entry can be placed off the chavruta menu (same right-click, maybe a later listener).
+      setTimeout(() => lookupAt(at, true));
+    });
+    // Double-tap on a word (touch). Two clean taps within 350 ms and 30 px.
+    let lastTap = null, claimed = 0;
+    root.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch') e.target._vdTapStart = { x: e.clientX, y: e.clientY };
+    }, true);
+    root.addEventListener('pointerup', e => {
+      if (e.pointerType !== 'touch' || !enabled()) return;
+      const start = e.target._vdTapStart;
+      if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 10) { lastTap = null; return; }   // a pan
+      const now = Date.now();
+      if (lastTap && now - lastTap.t < 350 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {
+        lastTap = null;
+        const at = dictWordAt(root, e.clientX, e.clientY);
+        if (at) { claimed = now; lookupAt(at, true); }
+      } else lastTap = { t: now, x: e.clientX, y: e.clientY };
+    });
+    // The double-tap on a word is the dictionary's: no zoom reset (initZoomPan asks first) and no dblclick.
+    root.addEventListener('vilna-doubletap', e => {
+      if (enabled() && dictWordAt(root, e.detail.x, e.detail.y)) e.preventDefault();
+    });
+    root.addEventListener('dblclick', e => {
+      if (Date.now() - claimed < 800) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    vd._closeDictionary = () => { close(); root.classList.toggle('vd-dict', enabled()); };
+    root.classList.toggle('vd-dict', enabled());
   }
 
   // ═════════════════════ STRICT-VILNA renderer (profile placement) ═════════════════════
@@ -7823,6 +8115,7 @@
      *   layoutBase:   'data/vilna-layout' (default) — used only when there is no local profile index
      *                 (published build): geometry-only layout hydrated from the offline pack; false = off
      *   offlineBase:  'data/offline' (default) — optional offline text pack; false = always live Sefaria
+     *   dictionaryUrl: 'data/dictionary.json.gz' (default) — word dictionary of the Hebrew page; false = none
      *   profileId:    profile id (default: index.json's default)
      *   sheetWidth:   exact sheet width in CSS px (comparison hook)
      *   interactive:  false disables zoom/pan (comparison hook)
@@ -7851,7 +8144,10 @@
       };
       if (opts.offlineBase === false) OFFLINE_BASE = null;
       else if (opts.offlineBase) OFFLINE_BASE = String(opts.offlineBase).replace(/\/+$/, '');
+      if (opts.dictionaryUrl === false) DICTIONARY_URL = null;
+      else if (opts.dictionaryUrl) DICTIONARY_URL = String(opts.dictionaryUrl);
       initHover(this._container);
+      initDictionary(this);
     }
 
     get layoutPolicy() { return this._opts.layoutPolicy; }
@@ -7862,6 +8158,7 @@
       side = String(side || 'a').toLowerCase();
       const token = ++this._token;
       this._teardown();
+      if (this._closeDictionary) this._closeDictionary();
       this._loc = { tractate, page, side };
       this._state = null;
       this._profilePage = null;
@@ -8180,7 +8477,14 @@
      * only (stateless), so the geometry is identical.
      */
     async updateSettings(patch) {
+      const before = this.settings;
       this.settings = canonicalSettings(Object.assign({}, this.settings, patch));
+      // The dictionary only changes how words respond to a right-click: no re-render.
+      const changed = Object.keys(this.settings).filter(k => JSON.stringify(this.settings[k]) !== JSON.stringify(before[k]));
+      if (changed.length && changed.every(k => k === 'dictionary')) {
+        if (this._closeDictionary) this._closeDictionary();   // closes an open entry, syncs .vd-dict
+        return;
+      }
       if (this._loc) {
         return this.load(this._loc.tractate, this._loc.page, this._loc.side);
       }
@@ -8375,6 +8679,7 @@
   VilnaDaf.exportSheetLines = exportSheetLines;
   VilnaDaf.decodeVlpPair = decodeVlpPair;
   VilnaDaf._internals = { // for tests
+    dictLookup, dictNormalize, dictWordAt,
     parseMasoretRefs, parseVerseCitation, heNum, buildPrintedAnchors,
     solve, normalizeModel, stripHtml, sanitizeHtml,
     canonicalSettings, profileLineText, segLookup, adaptiveConstants, LAYOUT, FIT,

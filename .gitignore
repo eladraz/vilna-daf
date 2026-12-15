@@ -41,5 +41,6 @@ tzuras-hadaf-render-spec.md
 /data/*
 !/data/offline/
 !/data/vilna-layout/
+!/data/dictionary.json.gz
 # Layout build reports are local
 /data/vilna-layout/**/translation-exceptions.json
