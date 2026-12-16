@@ -116,7 +116,7 @@ def validated_record(raw):
         record["eligibility"] = "hidden"
     elif source_length == 0 or target_length == 0:
         record["eligibility"] = "missing_or_empty"
-    elif source_length is None or target_length is None or source_length != target_length:
+    elif source_length is None or target_length is None or (source_length != target_length and not provenance.get("checked_ending")):
         record["eligibility"] = "alignment_quarantine"
     elif (raw.get("source_present") is not True or raw.get("target_present") is not True
           or not visible_text(record["source"]) or not visible_text(record["target"])):

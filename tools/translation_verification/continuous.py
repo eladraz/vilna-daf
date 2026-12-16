@@ -36,11 +36,12 @@ def chat_env():
     return env
 
 
-def plan(action, tractate, language, directory):
+def plan(action, tractate, language, directory, *, single=False):
     path = directory / (action + ".jsonl")
     subprocess.run([sys.executable, str(HERE / "verify.py"), "--root", str(ROOT), "--db", str(DB),
                     action, "--tractate", tractate, "--language", language, "--output", str(path)]
-                   + (["--max-chars", "160000"] if action == "plan" else []), cwd=ROOT, check=True)
+                   + (["--max-chars", "160000"] if action == "plan" else [])
+                   + (["--max-segments", "1"] if single and action == "plan" else []), cwd=ROOT, check=True)
     return [json.loads(line) for line in path.read_text().splitlines()]
 
 
@@ -49,9 +50,17 @@ def prompt_for(job):
     keys = ("job_id", "language", "segment", "context", "proposal") if audit else (
         "job_id", "language", "masechet", "daf", "amud", "segments", "context")
     payload = {k: job[k] for k in keys}
+    for key in ("context", "segments"):
+        if key in payload:
+            payload[key] = [{k: row[k] for k in ("id", "source", "target", "context_ids") if k in row}
+                            for row in job[key]]
+    if audit:
+        payload["segment"] = {k: job["segment"][k] for k in ("id", "source", "target")}
+        payload["proposal"] = {"replacement_html": job["proposal"]["replacement_html"]}
     return (job["prompt"] + "\n" + job.get("glossary", "") +
             "\nUse only the supplied text, no tools. Inspect every owned segment. "
-            "Use exact source and target spans, and check the assembled sentence.\n" + json_text(payload))
+            "Use exact raw source and target spans including markup. Check the assembled sentence. "
+            "Use lowercase ASCII snake_case for error categories, e.g. wrong_quantity.\n" + json_text(payload))
 
 
 def run_job(job, directory, env, model, effort):
@@ -64,7 +73,9 @@ def run_job(job, directory, env, model, effort):
     with tempfile.TemporaryDirectory(dir=directory) as name:
         cwd = Path(name)
         schema = cwd / "schema.json"
-        schema.write_text(json_text(AUDIT_RESULT if audit else RESULT))
+        response = AUDIT_RESULT if audit else RESULT
+        properties = dict(response["properties"], job_id={"type": "string", "enum": [jid]})
+        schema.write_text(json_text(dict(response, properties=properties)))
         command = ["codex", "exec", "--ignore-user-config", "--ephemeral", "--skip-git-repo-check",
                    "-C", name, "-s", "read-only", "-c", 'forced_login_method="chatgpt"',
                    "-m", model, "-c", 'model_reasoning_effort="' + effort + '"',
@@ -108,7 +119,7 @@ def run_job(job, directory, env, model, effort):
                     return
 
 
-def dispatch(scopes, workers, pool, directory, env, model, effort):
+def dispatch(scopes, workers, pool, directory, env, model, effort, *, recover=False):
     stages = deque((tractate, language, "plan") for tractate, language in scopes)
     pending = {}
     progress = {}
@@ -118,8 +129,11 @@ def dispatch(scopes, workers, pool, directory, env, model, effort):
             stage = stages.popleft()
             tractate, language, action = stage
             on_branch()
-            jobs = [j for j in plan(action, tractate, language, directory)
-                    if not (directory / "rejected" / j["job_id"]).exists()]
+            if recover:
+                jobs = plan(action, tractate, language, directory, single=True)
+            else:
+                jobs = [j for j in plan(action, tractate, language, directory)
+                        if not (directory / "rejected" / j["job_id"]).exists()]
             print(*stage, "jobs", len(jobs), flush=True)
             if jobs:
                 progress[stage] = [0, len(jobs)]
@@ -148,7 +162,9 @@ def main():
     p.add_argument("--workers", type=int, default=10)
     p.add_argument("--model", default="gpt-6.2-sol")
     p.add_argument("--effort", choices=("low", "medium", "high"), default="high")
-    p.add_argument("--first-tractate", default="Berachot")
+    scope = p.add_mutually_exclusive_group()
+    scope.add_argument("--first-tractate", default="Berachot")
+    scope.add_argument("--only-tractate", help="Stop after this tractate's reviews and audits")
     args = p.parse_args()
     if args.workers < 1:
         p.error("workers must be positive")
@@ -158,12 +174,21 @@ def main():
     directory.mkdir(exist_ok=True, parents=True)
     (directory / "rejected").mkdir(exist_ok=True)
     tractates = sorted(path.name for path in (ROOT / "data/offline").iterdir() if path.is_dir() and any(path.glob("*.json.gz")))
-    tractates.remove(args.first_tractate)
+    first = args.only_tractate or args.first_tractate
+    if first not in tractates:
+        p.error("unknown tractate: " + first)
+    tractates.remove(first)
+    ordered = [first] if args.only_tractate else [first, *tractates]
     with (directory / "runner.lock").open("w") as lock, ThreadPoolExecutor(args.workers) as pool:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        scopes = ((tractate, language) for tractate in [args.first_tractate, *tractates]
-                  for language in ("ko", "en", "ru", "es", "fr", "yi"))
+        scopes = [(tractate, language) for tractate in ordered
+                  for language in ("en", "ru", "es", "fr", "yi", "ko")]
         dispatch(scopes, args.workers, pool, directory, env, args.model, args.effort)
+        if args.only_tractate:
+            print("Checking remaining reviews individually and retrying pending audits.", flush=True)
+            dispatch(scopes, args.workers, pool, directory, env, args.model, args.effort, recover=True)
+            subprocess.run([sys.executable, str(HERE / "verify.py"), "report", "--tractate", first,
+                            "--output", str(directory / (first + "-report.json"))], cwd=ROOT, check=True)
         print("Queue exhausted. Invalid receipts, if any, remain quarantined.", flush=True)
 
 
