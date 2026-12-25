@@ -1,0 +1,4 @@
+{
+  "policy": "Sensitivity analysis only. Retain all cases for the original raw comparison. These French edits remove ne but preserve pas, so they cannot establish a semantic polarity reversal.",
+  "ids": ["case-0012", "case-0022", "case-0247", "case-0268", "case-0389"]
+}

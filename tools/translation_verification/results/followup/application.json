@@ -1,0 +1,29 @@
+{
+  "changed_segments": [
+    "Horayot/3a/gemara/20/fr",
+    "Horayot/3a/gemara/21/fr",
+    "Horayot/4b/gemara/1/fr",
+    "Horayot/4b/gemara/3/fr",
+    "Horayot/4b/gemara/5/fr",
+    "Horayot/4b/gemara/7/fr",
+    "Horayot/7a/gemara/2/fr",
+    "Horayot/9a/gemara/8/fr",
+    "Horayot/10a/gemara/19/fr",
+    "Horayot/14a/gemara/3/fr"
+  ],
+  "layout_amudim": [
+    "10a",
+    "13b",
+    "14a",
+    "2b",
+    "3a",
+    "4a",
+    "4b",
+    "6b",
+    "7a",
+    "8b",
+    "9a",
+    "9b"
+  ],
+  "packed_layout_files": 12
+}
