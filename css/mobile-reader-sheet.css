@@ -55,6 +55,8 @@
     pointer-events: auto;
     touch-action: pan-y;
   }
+  #settings-panel[data-reader-section="settings"]:not([hidden]) { height: auto; }
+  #settings-panel[data-reader-section="settings"] .reader-sheet-content { flex: 0 1 auto; }
   #settings-panel .reader-sheet-header {
     position: relative;
     display: flex;
@@ -108,7 +110,8 @@
   }
   #settings-panel .reader-settings-group, #settings-panel .mobile-settings,
   #settings-panel .reader-desktop-label { display: none; }
-  #settings-panel:is([data-reader-section="settings"], [data-reader-section="commentary"]) .reader-settings-group[data-reader-section="commentary"],
+  #settings-panel[data-reader-section="commentary"] .reader-settings-group[data-reader-section="commentary"],
+  #settings-panel:is([data-reader-section="commentary"], [data-reader-section="text"], [data-reader-section="fonts"]) .reader-settings-group[data-reader-section="study"],
   #settings-panel[data-reader-section="text"] .reader-settings-group:is([data-reader-section="language"], [data-reader-section="fonts"]),
   #settings-panel[data-reader-section="language"] .reader-settings-group:is([data-reader-section="language"], [data-reader-section="commentary-language"]),
   #settings-panel[data-reader-section="fonts"] .reader-settings-group[data-reader-section="fonts"],
@@ -117,8 +120,8 @@
     display: contents;
   }
   #settings-panel[data-reader-section="reading"] .mobile-settings { display: grid; }
-  #settings-panel[data-reader-section="fonts"] [data-reader-section="fonts"] > h3:first-child { display: none; }
-  #settings-panel:is([data-reader-section="settings"], [data-reader-section="commentary"]) .reader-sheet-links { display: block; }
+  #settings-panel[data-reader-section="fonts"] .reader-font-heading { display: none; }
+  #settings-panel[data-reader-section="settings"] .reader-sheet-links { display: block; }
   #settings-panel .reader-mobile-label { display: block; }
 
   #settings-panel :is(button, select, .set-customfont) {
@@ -151,6 +154,7 @@
   #settings-panel .opt-grid { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
   #settings-panel :is(.src-tag, .hint) { color: #6f5a42; border-color: #cbbb9f; }
   #settings-panel .set-customfont { width: min(45%, 13rem); min-height: 2rem; padding-inline: 0.35rem; }
+  #settings-panel[data-reader-section="commentary"] .study-font { display: none; }
   #settings-panel .study-font {
     justify-content: space-between;
     min-height: 52px;
@@ -236,7 +240,9 @@
   #settings-panel .reader-sheet-link:hover { background: #f1e7d8; }
   #settings-panel .reader-sheet-link span[aria-hidden="true"]:last-child { font-size: 1.35rem; }
   #settings-panel .reader-extra-link { border-block-start: 0; border-block-end: 1px solid var(--reader-sheet-line); min-height: 58px; }
-  .reader-sheet-links { margin-block-start: 1.1rem; border-block-end: 1px solid var(--reader-sheet-line); }
+  #settings-panel .reader-sheet-links .reader-sheet-link { min-height: 60px; }
+  #settings-panel .reader-sheet-links .reader-sheet-link:first-child { border-top: 0; }
+  .reader-sheet-links { margin-block-start: 0; border-block-end: 1px solid var(--reader-sheet-line); }
   #settings-panel .offline-controls { border-color: var(--reader-sheet-line); }
   #settings-panel .mobile-action-label { display: inline; }
   #settings-panel #mobile-view-controls #btn-print { display: inline-flex; align-items: center; gap: 0.3rem; }

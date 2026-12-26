@@ -5,7 +5,7 @@ function bindMobileReaderSheet({ panel, close, sectionChanged }) {
   const dismiss = document.getElementById('btn-reader-sheet-close');
   const content = panel.querySelector('.reader-sheet-content');
   const titles = {
-    settings: 'פריסה ומפרשים',
+    settings: 'הגדרות',
     commentary: 'פריסה ומפרשים',
     extras: 'מפרשים נוספים',
     text: 'שפה וגופן',
@@ -14,14 +14,14 @@ function bindMobileReaderSheet({ panel, close, sectionChanged }) {
     reading: 'הגדרות קריאה',
   };
   let restoreFocus;
-  let sectionFocus;
-  let rootSection;
+  const sectionStack = [];
   let mobileOpen = false;
 
   function showSection(section) {
     panel.dataset.readerSection = section;
     title.textContent = titles[section];
-    back.hidden = section === 'settings' || section === 'commentary';
+    back.hidden = !sectionStack.length;
+    if (sectionStack.length) back.setAttribute('aria-label', 'חזרה אל ' + titles[sectionStack.at(-1).section]);
     content.scrollTop = 0;
     sectionChanged(section);
   }
@@ -35,8 +35,8 @@ function bindMobileReaderSheet({ panel, close, sectionChanged }) {
       panel.setAttribute('role', 'dialog');
       panel.setAttribute('aria-modal', 'true');
       panel.setAttribute('aria-labelledby', title.id);
-      rootSection = ['settings', 'commentary'].includes(section) ? section : 'settings';
-      sectionFocus = null;
+      sectionStack.length = 0;
+      if (section !== 'settings') sectionStack.push({ section: 'settings' });
       showSection(section);
       dismiss.focus({ preventScroll: true });
     } else {
@@ -52,15 +52,17 @@ function bindMobileReaderSheet({ panel, close, sectionChanged }) {
   panel.addEventListener('click', event => {
     const link = event.target.closest('[data-open-reader-section]');
     if (!mobileOpen || !link) return;
-    sectionFocus = link;
+    sectionStack.push({ section: panel.dataset.readerSection, target: link.dataset.openReaderSection });
     showSection(link.dataset.openReaderSection);
     back.focus({ preventScroll: true });
   });
   back.addEventListener('click', () => {
-    showSection(rootSection);
-    if (sectionFocus?.isConnected) sectionFocus.focus({ preventScroll: true });
+    const previous = sectionStack.pop();
+    if (!previous) return;
+    showSection(previous.section);
+    const link = previous.target && panel.querySelector(`[data-open-reader-section="${previous.target}"]`);
+    if (link?.getClientRects().length) link.focus({ preventScroll: true });
     else dismiss.focus({ preventScroll: true });
-    sectionFocus = null;
   });
   dismiss.addEventListener('click', close);
   backdrop.addEventListener('pointerdown', event => event.stopPropagation());

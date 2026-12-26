@@ -82,7 +82,7 @@
         <div class="reader-sheet-header">
           <div class="reader-sheet-handle" aria-hidden="true"></div>
           <button type="button" id="btn-reader-sheet-back" aria-label="חזרה להגדרות" hidden>›</button>
-          <h2 id="reader-sheet-title">פריסה ומפרשים</h2>
+          <h2 id="reader-sheet-title">הגדרות</h2>
           <button type="button" id="btn-reader-sheet-close" aria-label="סגירת הגדרות">×</button>
         </div>
         <div class="reader-sheet-content">
@@ -392,11 +392,7 @@
               <option value="0" ${s.study ? '' : 'selected'}>ללא</option>
               <option value="1" ${s.study ? 'selected' : ''}>שטיינזלץ</option>
             </select>
-          </div>
-          <label class="study-switch" for="toggle-study">
-            <strong>פירוש שטיינזלץ</strong>
-            <input id="toggle-study" type="checkbox" role="switch" aria-describedby="study-hint" ${s.study ? 'checked' : ''}>
-          </label>` : '';
+          </div>` : '';
         const mobile = mobileReader.matches;
         const studyFont = isHe && s.study ? `
           <label class="study-font" for="set-steinsaltz-font">
@@ -406,7 +402,14 @@
               <option value="rashi" ${s.steinsaltzFont === 'rashi' ? 'selected' : ''}>כתב רש״י</option>
             </select>
           </label>` : '';
-        const studyHint = isHe ? `<div class="hint" id="study-hint">
+        const mobileStudy = mobile && isHe ? group('study', `
+          <label class="study-switch" for="toggle-study">
+            <strong>פירוש שטיינזלץ</strong>
+            <input id="toggle-study" type="checkbox" role="switch" ${s.study ? 'checked' : ''}>
+          </label>
+          ${studyFont}
+          ${s.study && !studyActive ? '<div class="hint" role="status">פירוש שטיינזלץ אינו זמין בדף זה.</div>' : ''}`) : '';
+        const studyHint = isHe && !mobile ? `<div class="hint" id="study-hint">
           ${s.study && !studyActive ? 'מהדורת הלימוד אינה זמינה בדף זה. מוצגת המהדורה הרגילה.' :
             'בחירה בשטיינזלץ מציגה את מהדורת הלימוד עם רש״י ותוספות.'}
         </div>` : '';
@@ -449,16 +452,18 @@
              ${thirdChoice}
            </div>
            ${columnFonts}
-           ${studyHint}
-           <button type="button" class="reader-sheet-link reader-extra-link" data-open-reader-section="extras">
+           ${studyHint}`) +
+          (mobile ? group('fonts', '<h3 class="reader-font-heading">גופן וגודל</h3>') : '') +
+          mobileStudy +
+          group('commentary', `<button type="button" class="reader-sheet-link reader-extra-link" data-open-reader-section="extras">
              <span class="reader-comment-cue is-extra" aria-hidden="true"></span><strong>מפרשים נוספים</strong><span aria-hidden="true">‹</span>
            </button>`) +
           (isHe && mobile ? group('commentary-language', `<h3>שפת המפרשים</h3>
            <label><input type="radio" name="set-lang" value="he" ${s.lang !== 'en' ? 'checked' : ''}> עברית</label>
            <label><input type="radio" name="set-lang" value="en" ${s.lang === 'en' ? 'checked' : ''}> English</label>`) : '') +
           (isHe && printedSection ? group('extras', printedSection) : '') +
-          group('fonts', `<h3>גופן וגודל</h3>
-           ${mobile ? `<h4>גופן המפרשים</h4>${fontRadios('set-commfont', s.commFont, 'rashi', sel.fonts.comm)}${studyFont}` : ''}
+          group('fonts', `${mobile ? '' : '<h3>גופן וגודל</h3>'}
+           ${mobile ? `<h4>גופן המפרשים</h4>${fontRadios('set-commfont', s.commFont, 'rashi', sel.fonts.comm)}` : ''}
            <h4>גופן הגמרא</h4>${fontRadios('set-gemfont', s.gemaraFont, 'frank', sel.fonts.gemara)}
            <h4>גודל הגופן</h4>
            <label><input type="range" id="set-fontscale" min="0.7" max="1.5" step="0.05" value="${s.fontScale || 1}">
@@ -467,7 +472,7 @@
           <div class="hint">מקור שאינו קיים לדף הנוכחי יושמט מהתצוגה.</div>`) +
           group('reading', `<button class="set-reset" id="set-reset">איפוס לברירת המחדל</button>`) +
           `<section class="reader-sheet-links">
-             <h3>הגדרות נוספות</h3>
+             <button type="button" class="reader-sheet-link" data-open-reader-section="commentary"><span class="reader-comment-cue" aria-hidden="true"></span><strong>פריסה ומפרשים</strong><span aria-hidden="true">‹</span></button>
              <button type="button" class="reader-sheet-link" data-open-reader-section="fonts"><span aria-hidden="true">Aa</span><strong>גופן וגדלים</strong><span aria-hidden="true">‹</span></button>
              <button type="button" class="reader-sheet-link" data-open-reader-section="language"><span aria-hidden="true">◎</span><strong>שפה</strong><span aria-hidden="true">‹</span></button>
              <button type="button" class="reader-sheet-link" data-open-reader-section="reading"><span aria-hidden="true">☷</span><strong>הגדרות קריאה</strong><span aria-hidden="true">‹</span></button>
