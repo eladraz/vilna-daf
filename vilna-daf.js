@@ -148,6 +148,7 @@
     // Typography. Fonts take 'rashi' | 'frank' | any CSS font-family string.
     commFont: 'rashi',    // commentary columns, margins, bottom strip
     gemaraFont: 'frank',  // the center text
+    steinsaltzFont: 'frank',  // independent Hebrew explanation face
     fontScale: 1,         // user multiplier on all font sizes (0.7–1.5)
     // Text language (design D6). An id of TEXT_LANGS. Only 'he' keeps the classic page.
     textLang: 'he',
@@ -2020,13 +2021,14 @@
     if (!LICENSE_MODES.includes(e.licenseMode)) e.licenseMode = DEFAULT_SETTINGS.licenseMode;
     if (!COMM_LAYOUTS.includes(e.commLayout)) e.commLayout = DEFAULT_SETTINGS.commLayout;
     e.study = e.study === true;
+    if (!['frank', 'rashi'].includes(e.steinsaltzFont)) e.steinsaltzFont = DEFAULT_SETTINGS.steinsaltzFont;
     e.dictionary = e.dictionary !== false && e.dictionary !== 'false';
     return e;
   }
 
   function isDefaultSettings(s) {
     const a = canonicalSettings(s), d = canonicalSettings(DEFAULT_SETTINGS);
-    return Object.keys(d).every(k => k === 'commLayout' || k === 'study' || k === 'dictionary' || (Array.isArray(d[k])
+    return Object.keys(d).every(k => k === 'commLayout' || k === 'study' || k === 'steinsaltzFont' || k === 'dictionary' || (Array.isArray(d[k])
       ? a[k].length === d[k].length && a[k].every((x, i) => x === d[k][i])
       : a[k] === d[k]));
   }

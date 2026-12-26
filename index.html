@@ -386,14 +386,26 @@
             <span class="reader-comment-cue ${slot === 'outer' ? 'is-outer' : ''}" aria-hidden="true"></span>
           </div>`;
         const thirdChoice = isHe ? `
-          <div class="reader-comment-choice">
-            <h4 class="reader-desktop-label">מפרש שלישי</h4>
-            <label class="reader-mobile-label" for="set-study"><strong>מפרש שלישי</strong></label>
+          <div class="reader-comment-choice reader-desktop-label">
+            <h4>מפרש שלישי</h4>
             <select id="set-study" name="set-study" aria-label="מפרש שלישי" aria-describedby="study-hint">
               <option value="0" ${s.study ? '' : 'selected'}>ללא</option>
               <option value="1" ${s.study ? 'selected' : ''}>שטיינזלץ</option>
             </select>
-          </div>` : '';
+          </div>
+          <label class="study-switch" for="toggle-study">
+            <strong>פירוש שטיינזלץ</strong>
+            <input id="toggle-study" type="checkbox" role="switch" aria-describedby="study-hint" ${s.study ? 'checked' : ''}>
+          </label>` : '';
+        const mobile = mobileReader.matches;
+        const studyFont = isHe && s.study ? `
+          <label class="study-font" for="set-steinsaltz-font">
+            <strong>גופן שטיינזלץ</strong>
+            <select id="set-steinsaltz-font">
+              <option value="frank" ${s.steinsaltzFont === 'frank' ? 'selected' : ''}>פרנק־ריהל</option>
+              <option value="rashi" ${s.steinsaltzFont === 'rashi' ? 'selected' : ''}>כתב רש״י</option>
+            </select>
+          </label>` : '';
         const studyHint = isHe ? `<div class="hint" id="study-hint">
           ${s.study && !studyActive ? 'מהדורת הלימוד אינה זמינה בדף זה. מוצגת המהדורה הרגילה.' :
             'בחירה בשטיינזלץ מציגה את מהדורת הלימוד עם רש״י ותוספות.'}
@@ -401,6 +413,21 @@
         // Printed blocks that have no text on this amud (model.hiddenBlocks) are not offered.
         const hiddenIds = new Set((sel.hiddenBlocks || []).map(h => h.block));
         const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const customComm = !['rashi', 'frank'].includes(s.commFont);
+        const columnFonts = mobile ? '' : `
+          <div class="column-fonts">
+            <div>
+              <label for="set-column-font"><strong>גופן המפרשים</strong></label>
+              <select id="set-column-font">
+                <option value="rashi" ${s.commFont === 'rashi' ? 'selected' : ''}>כתב רש״י</option>
+                <option value="frank" ${s.commFont === 'frank' ? 'selected' : ''}>פרנק־ריהל</option>
+                <option value="custom" ${customComm ? 'selected' : ''}>מותאם אישית</option>
+              </select>
+              <input type="text" id="custom-column-font" aria-label="שם גופן המפרשים" placeholder="שם גופן (CSS)"
+                     value="${customComm ? esc(s.commFont) : ''}" ${customComm ? '' : 'hidden'}>
+            </div>
+            ${studyFont}
+          </div>`;
         const printedShown = sel.printed.filter(b => !hiddenIds.has(b.id));
         const printedSection = printedShown.length
           ? `<h3>על הדף (דפוס וילנא)</h3><div class="opt-grid">${printedShown.map(b => {
@@ -421,16 +448,17 @@
              ${wrapChoice('outer', 'חיצונית', 'חיצוני', 'בשוליים', 'tosafot')}
              ${thirdChoice}
            </div>
+           ${columnFonts}
            ${studyHint}
            <button type="button" class="reader-sheet-link reader-extra-link" data-open-reader-section="extras">
              <span class="reader-comment-cue is-extra" aria-hidden="true"></span><strong>מפרשים נוספים</strong><span aria-hidden="true">‹</span>
            </button>`) +
-          (isHe ? group('commentary-language', `<h3>שפת המפרשים</h3>
+          (isHe && mobile ? group('commentary-language', `<h3>שפת המפרשים</h3>
            <label><input type="radio" name="set-lang" value="he" ${s.lang !== 'en' ? 'checked' : ''}> עברית</label>
            <label><input type="radio" name="set-lang" value="en" ${s.lang === 'en' ? 'checked' : ''}> English</label>`) : '') +
           (isHe && printedSection ? group('extras', printedSection) : '') +
           group('fonts', `<h3>גופן וגודל</h3>
-           <h4>גופן המפרשים</h4>${fontRadios('set-commfont', s.commFont, 'rashi', sel.fonts.comm)}
+           ${mobile ? `<h4>גופן המפרשים</h4>${fontRadios('set-commfont', s.commFont, 'rashi', sel.fonts.comm)}${studyFont}` : ''}
            <h4>גופן הגמרא</h4>${fontRadios('set-gemfont', s.gemaraFont, 'frank', sel.fonts.gemara)}
            <h4>גודל הגופן</h4>
            <label><input type="range" id="set-fontscale" min="0.7" max="1.5" step="0.05" value="${s.fontScale || 1}">
@@ -476,6 +504,15 @@
       panel.addEventListener('change', e => {
         const t = e.target;
         if (t.name === 'set-textlang') { applyPanel({ textLang: t.value }); updateLangLabel(t.value); }
+        else if (t.id === 'toggle-study') applyPanel({ study: t.checked });
+        else if (t.id === 'set-column-font') {
+          const custom = panel.querySelector('#custom-column-font');
+          custom.hidden = t.value !== 'custom';
+          if (custom.hidden) applyPanel({ commFont: t.value });
+          else custom.focus();
+        }
+        else if (t.id === 'custom-column-font' && t.value.trim()) applyPanel({ commFont: t.value.trim() });
+        else if (t.id === 'set-steinsaltz-font') applyPanel({ steinsaltzFont: t.value });
         else if (t.name === 'set-study') applyPanel({ study: t.value === '1' });
         else if (t.name === 'set-comm') applyPanel({ commLayout: t.value });
         else if (t.name === 'set-edition') applyPanel({ edition: t.value });

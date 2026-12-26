@@ -6,9 +6,9 @@
   const ids = ['gemara', 'rashi', 'steinsaltz', 'tosafot'];
   const map = (fn) => Object.fromEntries(ids.map((id) => [id, fn(id)]));
 
-  function metrics(tokens, family, weight, boldWeight) {
+  function metrics(tokens, family, weight, boldWeight, squareOpenings) {
     const measure = (bold) => {
-      const face = bold && family === 'RashiScript' ? 'FrankRuhl' : family;
+      const face = bold && squareOpenings ? 'FrankRuhl' : family;
       const ctx = document.createElement('canvas').getContext('2d');
       ctx.font = (bold ? boldWeight : weight) + ' 100px ' + face;
       return (text) => ctx.measureText(text).width / 100;
@@ -72,7 +72,9 @@
   }
 
   function compose({ streams, vocalized, side, w, h, family, weight, boldWeight }) {
-    const m = map((id) => metrics(streams[id], family[id], weight[id], boldWeight[id]));
+    const m = map((id) =>
+      metrics(streams[id], family[id], weight[id], boldWeight[id], id === 'rashi' || id === 'tosafot'),
+    );
     const ratios = { gemara: 1.33, rashi: 1, steinsaltz: 0.98, tosafot: 1 };
     const gutter = w * 0.008;
     const left = w * (side === 'a' ? 0.148 : 0.035),

@@ -43,7 +43,7 @@ def check(directories):
                     at = path.name.split(".")[0]
                     try:
                         r = page.evaluate(
-                            "args=>checkStudyDOM(args)", [directory.name, at]
+                            "args=>checkStudyDOM(args)", [directory.name, at, args.steinsaltz_font, args.comm_font]
                         )
                     except Exception as exc:
                         r = dict(at=at, status="failed", reason=str(exc))
@@ -59,6 +59,8 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("tractates", nargs="*")
     parser.add_argument("--jobs", type=int, default=3)
+    parser.add_argument("--steinsaltz-font", choices=["frank", "rashi"], default="frank")
+    parser.add_argument("--comm-font", choices=["frank", "rashi"], default="rashi")
     args = parser.parse_args()
     args.output.mkdir(exist_ok=True, parents=True)
     dirs = [

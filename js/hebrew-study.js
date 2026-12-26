@@ -101,21 +101,29 @@
       IDS.map((id) => [id, sources[id] ? tokensOf(id, sources[id].texts, chapter) : []]),
     );
     if (!streams.gemara.length || !streams.steinsaltz.length) return null;
+    const rashiExplanation = settings.steinsaltzFont === 'rashi';
+    // Keep the CSS font stack identical for loading, measuring and drawing.
+    const commentary =
+      !settings.commFont || settings.commFont === 'rashi'
+        ? 'RashiScript'
+        : settings.commFont === 'frank'
+          ? 'FrankRuhl'
+          : '"' + CSS.escape(String(settings.commFont)) + '", FrankRuhl';
     const family = {
       gemara: 'FrankRuhl',
-      rashi: 'RashiScript',
-      steinsaltz: 'FrankRuhl',
-      tosafot: 'RashiScript',
+      rashi: commentary,
+      steinsaltz: rashiExplanation ? 'RashiScript' : 'FrankRuhl',
+      tosafot: commentary,
     };
     // Match vilna-ref1 sq-text, rashi and sq-bold. The modern explanation
     // uses square text with a lighter body for its marked quotations.
-    const weight = { gemara: 650, rashi: 750, steinsaltz: 450, tosafot: 750 };
-    const boldWeight = { gemara: 900, rashi: 900, steinsaltz: 750, tosafot: 900 };
+    const weight = { gemara: 650, rashi: 750, steinsaltz: rashiExplanation ? 650 : 450, tosafot: 750 };
+    const boldWeight = { gemara: 900, rashi: 900, steinsaltz: rashiExplanation ? 900 : 750, tosafot: 900 };
     if (document.fonts?.load)
       await Promise.all(
         IDS.flatMap((id) =>
           [weight[id], boldWeight[id]].map((value) =>
-            document.fonts.load(value + ' 100px "' + family[id] + '"', 'אבג '),
+            document.fonts.load(value + ' 100px ' + family[id], 'אבג '),
           ),
         ),
       );
@@ -198,7 +206,7 @@
         line.style.width = `${span}px`;
         line.style.height = line.style.lineHeight = `${pitch}px`;
         if (lineData.spacing < 0) line.style.wordSpacing = lineData.spacing + 'px';
-        line.style.fontFamily = `"${family[id]}"`;
+        line.style.fontFamily = family[id];
         line.style.fontSize = `${composition.sizes[id]}px`;
         line.style.fontWeight = String(weight[id]);
         if (heading) {

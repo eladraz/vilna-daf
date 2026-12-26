@@ -32,6 +32,10 @@ open "http://localhost:8000/?tractate=Berachot&page=2&side=a"
 The reader starts in classic Hebrew. In **הגדרות → עמודות הפירוש**, set
 **מפרש שלישי** to **שטיינזלץ** to enable the Hebrew study edition across all tractates.
 Choosing **ללא** (the default) restores the previous commentary choices.
+On mobile, open **פריסה ומפרשים** and toggle **פירוש שטיינזלץ**.
+On desktop the font selectors sit below the commentary choices. On mobile,
+open **גופן וגדלים**. **גופן שטיינזלץ** selects Frank-Rühl (default) or Rashi script
+for the explanation independently of the Gemara and other commentaries.
 For a pointed center text, choose **ארמית מנוקדת** under **נוסח הגמרא**.
 The study edition loads the vocalized Davidson text from Sefaria. If it is
 unavailable, Settings identifies the fallback to the offline unpointed text.
@@ -97,6 +101,7 @@ current page around the new selection:
       outer: 'steinsaltz',         // page-edge wrap column
       textLang: 'he',              // whole-page language: 'he' | 'en' | 'ru' | 'yi' | 'fr' | 'es' | 'ko'
                                    //   ('he' keeps the classic page; the others use offline translations)
+      steinsaltzFont: 'frank',     // 'frank' or 'rashi' for the Hebrew explanation
       study: false,                // true selects the Hebrew study layout
       commLayout: 'auto',          // translated pages: auto | classic | combined
       lang: 'he',                  // commentary language when textLang is 'he': 'he' | 'en'

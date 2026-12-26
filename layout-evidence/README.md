@@ -1,6 +1,6 @@
 # Vilna layout verification
 
-Open [Berachot 2a](../index.html?tractate=Berachot&page=2&side=a) or [Korean classic](../index.html?tractate=Berachot&page=2&side=a&comm=classic&textlang=ko) with the site running. The third commentator selector defaults to ללא on [desktop](Berachot/settings-desktop.png) and [mobile](Berachot/settings-mobile.png). Choose שטיינזלץ to enable the study edition. A sheet turn keeps the same amud. In Hebrew study, the folio and marginal references start on the left for side a and on the right for side b. The entire layout mirrors on each continuation sheet. Tosafot begins directly below Rashi with a short divider, including within a narrow side column when the Gemara continues beside it. The centered header names the chapter and tractate. Gemara starts directly under the opening commentary without a separate label. Each edition recomputes line breaks from the current source and measured font metrics.
+Open [Berachot 2a](../index.html?tractate=Berachot&page=2&side=a) or [Korean classic](../index.html?tractate=Berachot&page=2&side=a&comm=classic&textlang=ko) with the site running. Steinsaltz is off by default. Choose שטיינזלץ on [desktop](Berachot/settings-desktop.png) or toggle פירוש שטיינזלץ on [mobile](Berachot/settings-mobile.png). The Steinsaltz font selector defaults to Frank-Rühl. It sits below the desktop commentary choices and in [גופן וגדלים](Berachot/settings-mobile-fonts.png) on mobile. Rashi script passed the same layout checks on all 4,544 eligible amudim across 6,457 sheets. A sheet turn keeps the same amud. In Hebrew study, the folio and marginal references start on the left for side a and on the right for side b. The entire layout mirrors on each continuation sheet. Tosafot begins directly below Rashi with a short divider, including within a narrow side column when the Gemara continues beside it. The centered header names the chapter and tractate. Gemara starts directly under the opening commentary without a separate label. Each edition recomputes line breaks from the current source and measured font metrics.
 
 | Berachot | First sheet | Second sheet | Print |
 |---|---|---|---|
@@ -53,5 +53,6 @@ python3 server/proof-layouts.py "$out/after" --compare layout-evidence/before --
 python3 server/verify-translation-fit.py "$out/translations" --samples
 python3 server/check-rendered-translations.py "$out/translations/Berachot.jsonl" "$out/Berachot/translations.json"
 python3 server/check-study-dom.py "$out/study"
+python3 server/check-study-dom.py "$out/study-rashi" --steinsaltz-font rashi
 python3 server/summarize-layouts.py "$out/translations" "$out/study" "$out"
 ```

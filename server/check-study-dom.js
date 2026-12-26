@@ -1,4 +1,4 @@
-async function checkStudyDOM([tractate, at]) {
+async function checkStudyDOM([tractate, at, steinsaltzFont = 'frank', commFont = 'rashi']) {
   const page = Number(at.slice(0, -1)),
     side = at.slice(-1);
   try {
@@ -15,6 +15,7 @@ async function checkStudyDOM([tractate, at]) {
       return adjacent;
     };
     const result = await VilnaStudy.render({
+      settings: { steinsaltzFont, commFont },
       nextStore,
       container,
       store,
@@ -30,6 +31,18 @@ async function checkStudyDOM([tractate, at]) {
       return { at, status: 'unavailable', reason: 'Missing ' + missingSources.join(', ') };
     if (!result || missingSources.length) throw Error('Incorrect study eligibility');
     const { sheets, plan } = result;
+    const explanation = container.querySelector('.study-steinsaltz');
+    const expectedFace = steinsaltzFont === 'rashi' ? 'RashiScript' : 'FrankRuhl';
+    if (!explanation || !getComputedStyle(explanation).fontFamily.includes(expectedFace))
+      throw Error('Wrong Steinsaltz font');
+    for (const id of ['rashi', 'tosafot']) {
+      const line = container.querySelector('.study-' + id);
+      if (
+        line &&
+        !getComputedStyle(line).fontFamily.includes(commFont === 'rashi' ? 'RashiScript' : 'FrankRuhl')
+      )
+        throw Error('Wrong commentary font for ' + id);
+    }
     if (tractate === 'Berachot' && at === '2a') {
       const opening = container.querySelector('.study-opening');
       const firstGemara = opening?.querySelector('.word[data-source="gemara"]');
