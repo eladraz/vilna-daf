@@ -27,15 +27,45 @@ open http://localhost:8000
 open "http://localhost:8000/?tractate=Berachot&page=2&side=a"
 ```
 
+## Reading across sheets
+
+The reader starts in classic Hebrew. In **הגדרות → עמודות הפירוש**, set
+**מפרש שלישי** to **שטיינזלץ** to enable the Hebrew study edition across all tractates.
+Choosing **ללא** (the default) restores the previous commentary choices.
+For a pointed center text, choose **ארמית מנוקדת** under **נוסח הגמרא**.
+The study edition loads the vocalized Davidson text from Sefaria. If it is
+unavailable, Settings identifies the fallback to the offline unpointed text.
+The centered header gives the chapter name, chapter number and tractate.
+The folio and references start on the left for amud a and on the right for
+amud b. They switch sides on each continuation sheet for two-sided printing.
+Rashi stays on the binding side and Steinsaltz on the outside. Tosafot follows
+Rashi on the binding side. The Gemara widens as the side columns finish. The layout uses the Hebrew sources
+in the offline store. If the Gemara or Steinsaltz is unavailable or restricted,
+the reader returns to the regular edition. Missing individual commentaries
+leave room for the remaining text.
+
+Choose **Classic** under **Commentary layout** in any translation to use measured
+pagination, for example [Korean Berachot 2a](index.html?tractate=Berachot&page=2&side=a&textlang=ko&comm=classic).
+Automatic uses the layout chosen by the pack. Combined keeps the existing
+combined commentary layout. The sheet counter changes independently of the
+daf and side. Downloading a tractate includes the text and layouts for these views.
+
+See the [verification report](layout-evidence/README.md) for coverage and reproduction steps.
+
 ## Library Usage
 
-The renderer is a self-contained library (`vilna-daf.js`, 22 KB, zero dependencies).
+The core renderer has no external dependencies. Include the layout scripts below to enable both paginated views in an embedded reader.
 
 ### Script Tag
 
 ```html
 <link rel="stylesheet" href="css/daf.css">
+<link rel="stylesheet" href="css/hebrew-study.css">
 <script src="vilna-daf.js"></script>
+<script src="js/translation-fit.js"></script>
+<script src="js/study-notes.js"></script>
+<script src="js/study-bands.js"></script>
+<script src="js/hebrew-study.js"></script>
 <script>
   const renderer = new VilnaDaf({ container: '#daf-content' });
   await renderer.load('Berachot', 2, 'a');
@@ -51,7 +81,12 @@ current page around the new selection:
 
 ```html
 <link rel="stylesheet" href="css/daf.css">
+<link rel="stylesheet" href="css/hebrew-study.css">
 <script src="vilna-daf.js"></script>
+<script src="js/translation-fit.js"></script>
+<script src="js/study-notes.js"></script>
+<script src="js/study-bands.js"></script>
+<script src="js/hebrew-study.js"></script>
 <script>
   const renderer = new VilnaDaf({
     container: '#daf-content',
@@ -62,6 +97,8 @@ current page around the new selection:
       outer: 'steinsaltz',         // page-edge wrap column
       textLang: 'he',              // whole-page language: 'he' | 'en' | 'ru' | 'yi' | 'fr' | 'es' | 'ko'
                                    //   ('he' keeps the classic page; the others use offline translations)
+      study: false,                // true selects the Hebrew study layout
+      commLayout: 'auto',          // translated pages: auto | classic | combined
       lang: 'he',                  // commentary language when textLang is 'he': 'he' | 'en'
       extras: ['gilyonHaShas', 'rabbeinuChananel', 'steinsaltz'],
                                    // extra commentaries below the core / in margins

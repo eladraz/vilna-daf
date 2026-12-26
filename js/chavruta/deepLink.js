@@ -21,7 +21,7 @@
 
   /** Scroll the daf to segment n and pulse the highlight (§7.1). */
   function activate(n) {
-    const sheet = document.querySelector('.page-sheet');
+    const sheet = document.querySelector('#daf-content') || document.querySelector('.page-sheet');
     if (!sheet) return;
     const targets = sheet.querySelectorAll(
       `.gseg[data-seg="${n}"], .first-word[data-seg="${n}"], .comment[data-seg="${n}"]`);

@@ -1,5 +1,5 @@
 {
-  "revision": "6f1834ae2164801e19cbcefc",
+  "revision": "3f3fb584bbfe2ece2b03f4e7",
   "shell": [
     "LICENSE.md",
     "assets/app-icon-192.png",
@@ -9,6 +9,7 @@
     "css/chavruta.css",
     "css/context-sidebar.css",
     "css/daf.css",
+    "css/hebrew-study.css",
     "css/mobile-reader-sheet.css",
     "data/dictionary.json.gz",
     "data/offline/chapter-names.json",
@@ -33,11 +34,15 @@
     "js/chavruta/sessionManager.js",
     "js/chavruta/suggestedQuestions.js",
     "js/context-sidebar.js",
+    "js/hebrew-study.js",
     "js/install-app.js",
     "js/mobile-navigation.js",
     "js/mobile-reader-sheet.js",
     "js/offline-controls.js",
     "js/offline.js",
+    "js/study-bands.js",
+    "js/study-notes.js",
+    "js/translation-fit.js",
     "js/vendor/pako-inflate-1.0.11.min.js",
     "manifest.webmanifest",
     "vilna-daf.js"

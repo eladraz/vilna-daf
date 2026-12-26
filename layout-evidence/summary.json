@@ -1,0 +1,107 @@
+{
+  "tractates": {
+    "Arachin": 65,
+    "Avodah Zarah": 150,
+    "Bava Batra": 350,
+    "Bava Kamma": 236,
+    "Bava Metzia": 235,
+    "Bechorot": 119,
+    "Beitzah": 78,
+    "Berachot": 125,
+    "Chagigah": 51,
+    "Chullin": 281,
+    "Eiruvin": 207,
+    "Gittin": 178,
+    "Horayot": 25,
+    "Keritot": 54,
+    "Ketubot": 222,
+    "Kiddushin": 162,
+    "Makkot": 46,
+    "Megillah": 61,
+    "Meilah": 41,
+    "Menachot": 217,
+    "Moed Katan": 55,
+    "Nazir": 130,
+    "Nedarim": 180,
+    "Niddah": 143,
+    "Pesachim": 240,
+    "Rosh Hashanah": 67,
+    "Sanhedrin": 224,
+    "Shabbat": 312,
+    "Shekalim": 42,
+    "Shevuot": 96,
+    "Sotah": 96,
+    "Sukkah": 110,
+    "Taanit": 59,
+    "Temurah": 65,
+    "Yevamot": 242,
+    "Yoma": 173,
+    "Zevachim": 238
+  },
+  "languages": {
+    "he": {
+      "unavailable": 831,
+      "passed": 4544,
+      "sheets": 6323,
+      "notes": 118725,
+      "unmatched": 71,
+      "bodyTokens": 9581073,
+      "catchwords": 4542,
+      "allFour": 4104
+    },
+    "en": {
+      "passed": 5374,
+      "sheets": 16722,
+      "notes": 138469,
+      "unmatched": 637,
+      "bodyTokens": 17072075,
+      "catchwords": 32233,
+      "unavailable": 1
+    },
+    "ru": {
+      "passed": 5374,
+      "sheets": 12480,
+      "notes": 138469,
+      "unmatched": 592,
+      "bodyTokens": 9404909,
+      "catchwords": 23237,
+      "unavailable": 1
+    },
+    "yi": {
+      "passed": 5374,
+      "sheets": 10566,
+      "notes": 138469,
+      "unmatched": 592,
+      "bodyTokens": 11099802,
+      "catchwords": 38898,
+      "unavailable": 1
+    },
+    "fr": {
+      "passed": 5374,
+      "sheets": 11837,
+      "notes": 138469,
+      "unmatched": 592,
+      "bodyTokens": 13455218,
+      "catchwords": 34525,
+      "unavailable": 1
+    },
+    "es": {
+      "passed": 5374,
+      "sheets": 11319,
+      "notes": 138469,
+      "unmatched": 592,
+      "bodyTokens": 11767103,
+      "catchwords": 32299,
+      "unavailable": 1
+    },
+    "ko": {
+      "passed": 5374,
+      "sheets": 11430,
+      "notes": 138469,
+      "unmatched": 592,
+      "bodyTokens": 7888966,
+      "catchwords": 24073,
+      "unavailable": 1
+    }
+  }
+}

@@ -156,6 +156,7 @@
     // Commentary layout of a translated page with a tsplit/2 layer (docs/TRANSLATION_LAYOUT_RULES_V2.md 7.3): 'auto' | 'classic' | 'combined'.
     // Not a 'non-default setting' for the layout policy; the Hebrew page ignores it.
     commLayout: 'auto',
+    study: false, // optional four-stream Hebrew study edition
     // Word dictionary on the Hebrew page (right-click / double-tap a word). Not a layout setting.
     dictionary: true,
   };
@@ -476,6 +477,15 @@
         });
         const out = Object.assign({}, shared, { lines });
         if (lr.segs !== undefined) out.segs = lr.segs;
+        if (L.measured) {
+          out.sourceLines = lr.lines.map(([, , , runs]) => {
+            const [name, lo, hi] = runs[0][1].r[0];
+            const language = L.streams[name].lang || lang;
+            return streams.get(name).slice(lo, hi).map((token, i) => ({
+              stream: name, language, offset: lo + i, seg: token.seg, sub: token.sub, text: token.text,
+            }));
+          });
+        }
         // Gemara segment starts on this sheet (T2e key letters): [{line, word, seg}], words = tokens of the line.
         if (shared.id === 'gemara' && streams.has('gemara') && layerTokSegs) {
           const starts = []; let lastSeg = null;
@@ -705,6 +715,39 @@
    * layer/2 → one hydrated profile page per sheet (each through hydrateLayout, so every stream's n/h is
    * verified), or {layoutUnusable, reason} when the layer is rejected (the page then renders adaptive).
    */
+  function fitTranslation(lp, layer, store, model, edition) {
+    const lang = layer.lang;
+    const read = name => {
+      const entry = layoutStreamEntry(store, name, layer.streams[name].lang || lang);
+      if (!entry) throw Error('Unavailable stream ' + name);
+      return layoutTokenStream(entry.value);
+    };
+    const keys = {};
+    for (const block of Object.values(buildKeyIndex(model))) {
+      for (const { segNum } of block.entries) keys[segNum] = (keys[segNum] || 0) + 1;
+    }
+    const faces = translationFaces(layer, lang);
+    const fonts = new Map();
+    const widths = (role, he, face) => {
+      const family = he ? faces[face][0] : tsFamily(lang);
+      const weight = role === 'gemara' ? tsGemaraWeight(lang, edition) : 400;
+      const id = family + weight;
+      if (!fonts.has(id)) {
+        const normal = global.VilnaFit.measure(family, 100, weight);
+        const bold = global.VilnaFit.measure(family, 100, 700);
+        fonts.set(id, { normal: text => normal(text) / 100, bold: text => bold(text) / 100 });
+      }
+      return fonts.get(id);
+    };
+    const { stretch = TSHEET.SIGMA, x0f = TSHEET.X0F } = layer.frame || {};
+    const margins = marginPlanOf(lp, x => x0f + (x - TSHEET.X0F) * stretch);
+    return global.VilnaFit.fit({ lp, layer, read, widths, keys, margins });
+  }
+
+  /**
+   * Layer/2 → one hydrated profile page per sheet (each through hydrateLayout, so every stream's n/h is
+   * verified), or {layoutUnusable, reason} when the layer is rejected (the page then renders adaptive).
+   */
   function hydrateLayer2(lp, store, lang, layer, opts) {
     const bad = reason => ({ layoutUnusable: true, reason });
     if (layer.schema !== LAYOUT_LAYER2_SCHEMA || layer.lang !== lang || !layer.streams || typeof layer.streams !== 'object') return bad('schema');
@@ -738,7 +781,7 @@
       if (why) return bad(why);
       const page = hydrateLayout(lp, store, lang, {
         schema: 'vilna-layout-layer/1', lang, dir: layer.dir, certifiable: layer.certifiable,
-        streams: layer.streams, faces, regions: sh.regions, marginText: si === 0 ? (layer.marginText || null) : null,
+        streams: layer.streams, faces, measured: !!layer.build.fit, regions: sh.regions, marginText: si === 0 ? (layer.marginText || null) : null,
       }, opts);
       if (!page) return bad('hydrate');
       if (compactFaces) for (const region of page.regions) {
@@ -750,6 +793,11 @@
         }
       }
       page.carryIn = sh.carryIn || null;
+      if (layer.build.fit) {
+        page.measured = true;
+        page.keyRow = sh.keyRow;
+        page.layerFit = layer.build.fit;
+      }
       // tsplit/2: headings, dividers and column titles (block ids from the engine's closed list, never text)
       if (sh.marks != null) {
         if (!Array.isArray(sh.marks)) return bad('marks');
@@ -762,6 +810,7 @@
         page.marks = sh.marks;
       }
       page.layerBuild = layer.build ? { rule: layer.build.rule || null, mode: layer.build.mode || 'classic', N: layer.build.N, k: layer.build.k } : null;
+      if (page.measured) page.layerBuild.fit = page.layerFit;
       // Hebrew ornaments sit at Hebrew positions: a translated sheet draws none (spec §10.6); the margin stack
       // draws its own dividers (spec §9.12).
       page.ornaments = [];
@@ -1970,13 +2019,14 @@
     if (!TEXT_LANGS.some(l => l.id === e.textLang)) e.textLang = DEFAULT_SETTINGS.textLang;
     if (!LICENSE_MODES.includes(e.licenseMode)) e.licenseMode = DEFAULT_SETTINGS.licenseMode;
     if (!COMM_LAYOUTS.includes(e.commLayout)) e.commLayout = DEFAULT_SETTINGS.commLayout;
+    e.study = e.study === true;
     e.dictionary = e.dictionary !== false && e.dictionary !== 'false';
     return e;
   }
 
   function isDefaultSettings(s) {
     const a = canonicalSettings(s), d = canonicalSettings(DEFAULT_SETTINGS);
-    return Object.keys(d).every(k => k === 'commLayout' || k === 'dictionary' || (Array.isArray(d[k])
+    return Object.keys(d).every(k => k === 'commLayout' || k === 'study' || k === 'dictionary' || (Array.isArray(d[k])
       ? a[k].length === d[k].length && a[k].every((x, i) => x === d[k][i])
       : a[k] === d[k]));
   }
@@ -2730,7 +2780,7 @@
    * Resolves {id, page, edition, gemaraSrc}; null when there is no layout for this amud (no index,
    * no page file, no sibling layer); LAYOUT_UNUSABLE when a layout exists but cannot be used.
    */
-  async function loadLayoutPage(base, tractate, page, side, storeP, lang = 'he', licenseMode = 'all', commLayout = 'auto') {
+  async function loadLayoutPage(base, tractate, page, side, storeP, lang = 'he', licenseMode = 'all', commLayout = 'auto', modelP = null) {
     const idx = await layoutIndex(base);   // memoised; needed to locate the layout folder
     if (!idx) return null;
     const id = String(idx.default);
@@ -2789,6 +2839,19 @@
     const stores = {};
     suffixes.forEach((s, i) => { stores[s] = loaded[i]; });
     if (layer && layer.schema === LAYOUT_LAYER2_SCHEMA) {
+      if (global.VilnaFit && layer.build?.mode !== 'combined' && modelP) {
+        const { m } = await modelP;
+        if (m) {
+          await loadTranslationFonts(lang, edition);
+          await document.fonts.ready;
+          try {
+            layer = fitTranslation(lp, layer, store, m, edition);
+          } catch (error) {
+            console.warn('[vilna-daf] Translation fit unavailable', error);
+            return layoutUnusable('translation-fit');
+          }
+        }
+      }
       const got = hydrateLayer2(lp, store, lang, layer, { licenseMode, stores });
       if (got.layoutUnusable) return layoutUnusable(got.reason);
       const p0 = got.sheets[0];
@@ -3119,6 +3182,23 @@
     catch (e) { return null; }
   }
 
+  // The packed Hebrew text is unpointed. Retain the live edition and its
+  // attribution together, keyed by the same Sefaria amud and segment numbers.
+  const vocalizedPages = new Map();
+  function vocalizedPage(ref) {
+    if (vocalizedPages.has(ref)) return vocalizedPages.get(ref);
+    const version = EDITIONS.vocalized.version;
+    const request = getText(ref, version).then(data => {
+      const found = data?.versions?.find(v => v.versionTitle === version.split('|')[1]
+        && Array.isArray(v.text) && v.text.some(segment => /[ְ-ׇֻ]/u.test(segment)));
+      if (!found) vocalizedPages.delete(ref);
+      return found || null;
+    });
+    vocalizedPages.set(ref, request);
+    if (vocalizedPages.size > 4) vocalizedPages.delete(vocalizedPages.keys().next().value);
+    return request;
+  }
+
   // Chapter (perek) from the index alt-structure — no per-daf hacks.
   const DAF_RE = /(\d+)([ab])(?::(\d+))?/g;
   function dafOrd(page, side) { return page * 2 + (side === 'a' ? 0 : 1); }
@@ -3306,6 +3386,14 @@
     const ed = EDITIONS[s.edition] || EDITIONS.aramaic;
     if (s.edition !== DEFAULT_SETTINGS.edition) {
       jobs.push((async () => {
+        if (s.study && s.textLang === 'he' && s.edition === 'vocalized' && s.licenseMode !== 'pd') {
+          const version = await vocalizedPage(`${sefName}.${daf}`);
+          if (version) {
+            model.gemara = version.text;
+            model.vocalizedSource = { title: version.versionTitle, license: version.license, lang: 'he', special: true };
+          }
+          return;
+        }
         const d = await getText(`${sefName}.${daf}`, ed.version);
         let segs = (d && d.versions && d.versions[0] && d.versions[0].text) || [];
         if (!segs.length) segs = segmentsByLang(await getText(`${sefName}.${daf}`), s.edition === 'english' ? 'en' : 'he');
@@ -3380,6 +3468,7 @@
         hiddenBlocks.push({ block, reason: anyLicence ? 'licence' : 'missing' });
       }
     }
+    if (model.vocalizedSource) sources.gemara = model.vocalizedSource;
     model.sources = sources;
     model.hiddenBlocks = hiddenBlocks;
     // Apparatus text (spec §9.1) and its licence entries; read by buildKeyIndex / the sources note.
@@ -4636,6 +4725,26 @@
   function initHover(root) {
     if (root._vilnaHover) return;
     root._vilnaHover = true;
+    root.addEventListener('copy', event => {
+      const selection = window.getSelection();
+      if (!event.clipboardData || !selection?.rangeCount || selection.isCollapsed) return;
+      const range = selection.getRangeAt(0);
+      const word = node => (node.nodeType === 1 ? node : node.parentElement)?.closest('.word[data-source]');
+      const first = word(range.startContainer), last = word(range.endContainer);
+      if (!first || !last || first === last || first.dataset.source !== last.dataset.source) return;
+      const stream = first.dataset.source;
+      const words = [...root.querySelectorAll(`.word[data-source="${CSS.escape(stream)}"]`)]
+        .filter(node => range.intersectsNode(node));
+      if (!words.length) return;
+      const text = words.map(node => {
+        const part = range.cloneRange();
+        if (node !== first) part.setStartBefore(node);
+        if (node !== last) part.setEndAfter(node);
+        return part.toString();
+      }).join(' ');
+      event.clipboardData.setData('text/plain', text);
+      event.preventDefault();
+    });
     function clr() {
       for (const e of _hlEls) e.classList.remove('hl-seg');
       _hlEls.clear(); _activeSeg = null;
@@ -5328,10 +5437,31 @@
         vr.style.left = `calc(var(--pt) * ${rx0 - x0})`;
         vr.style.width = `calc(var(--pt) * ${Math.max(0, rx1 - rx0)})`;
       }
-      appendRunText(vr, t == null ? '' : String(t), ws, lookup, layer);
+      if (region.sourceLines) {
+        for (const [index, word] of region.sourceLines[i].entries()) {
+          if (index) vr.append(' ');
+          const span = el('span', 'word');
+          span.dataset.source = word.stream;
+          span.dataset.token = String(word.offset);
+          span.dataset.seg = String(word.seg + 1);
+          span.dataset.segment = String(word.seg);
+          if (word.sub != null) span.dataset.sub = String(word.sub);
+          span.lang = word.language;
+          span.textContent = word.text;
+          if (layer === 'gemara') span.classList.add('gseg');
+          else if (layer) {
+            span.classList.add('comment');
+            span.dataset.layer = word.stream;
+            if (word.sub != null) span.dataset.ci = String(word.sub);
+            span.tabIndex = 0;
+          }
+          if (region.commentaryHeads?.has(++ws.idx)) span.classList.add('comment-entry-word');
+          vr.appendChild(span);
+        }
+      } else appendRunText(vr, t == null ? '' : String(t), ws, lookup, layer);
       vl.appendChild(vr);
     }
-    if (region.commentaryHeads?.size) {
+    if (!region.sourceLines && region.commentaryHeads?.size) {
       const walker = document.createTreeWalker(vl, NodeFilter.SHOW_TEXT);
       const heads = [];
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -5749,7 +5879,7 @@
       if (!u.n2 || u.target <= 0) continue;
       const r = u.target - u.n2;
       const justify = translated && u.mode === 'tj' && u.spaces && !u.box.dataset.paragraphEnd;
-      const expand = justify && r > 0.01;
+      const expand = justify && r > 0.01 && !sheet.classList.contains('measured-translation');
       if (expand && u.target / u.n2 > TRANSLATED_SPACING.scaleMax) {
         // Keep the glyph expansion bounded. A remaining gap is assigned to
         // whitespace, never to letter spacing or to the entire line box.
@@ -6123,7 +6253,12 @@
     const flowKeys = isLayout || pp.regions.some(r => r.flow) ? buildKeyIndex(rawModel) : null;
     // A translated sheet shows only the apparatus entries whose anchor segment it holds (renderStrictSheets).
     if (ms && flowKeys) for (const b of Object.keys(flowKeys)) flowKeys[b].entries = flowKeys[b].entries.filter(e => ms.keep(b, e));
-    if (ms) {
+    if (ms && pp.measured) {
+      sheet.classList.add('measured-translation');
+      sheet.dataset.amud = `${pp.tractateKey}/${pp.daf}${pp.side}`;
+      sheet.dataset.edition = 'classic';
+    }
+    if (ms && !pp.measured) {
       const repack = region => {
         const headings = (pp.marks || []).filter(m => m.t === 'head' && m.region === region.id);
         if (!headings.length || !region.lines?.length) return repackTranslatedRegion(region, faces, ms.lang, edition, flowKeys);
@@ -6413,10 +6548,19 @@
     const placedKeysOf = [];
     for (const g of groups.values()) {
       const vl = vls[g.line];
-      const pos = vl && lineWordStart(vl, g.word);
+      const word = pp.measured && vl?.querySelectorAll('.word')[g.word];
+      const pos = word ? { node: word, offset: 0 } : vl && lineWordStart(vl, g.word);
       if (!pos) continue;
       let ref = pos.node;
       if (pos.offset > 0) ref = pos.node.splitText(pos.offset);
+      let row = null;
+      if (pp.keyRow && g.word === 0 && g.line === 0) {
+        row = el('div', 'entry-keys');
+        row.dir = 'rtl';
+        row.style.left = `calc(var(--pt) * ${(pp.chapterBoxGeom[0] + pp.chapterBoxGeom[2]) / 2})`;
+        row.style.top = `calc(var(--pt) * ${pp.chapterBoxGeom[3] + 4})`;
+        sheet.appendChild(row);
+      }
       for (const e of g.keys) {
         const key = document.createElement('span');
         key.className = `ref-key ${e.cls || ''}`;
@@ -6436,7 +6580,8 @@
         key.style.top = `calc(var(--pt) * ${(-0.35 * ks).toFixed(4)})`;
         key.style.lineHeight = '1';
         key.style.whiteSpace = 'pre';
-        ref.parentNode.insertBefore(key, ref);
+        if (row) row.appendChild(key);
+        else ref.parentNode.insertBefore(key, ref);
         // Separate keys of one word: a space-like gap (the same box, not a text run of letters).
         placedKeysOf.push(key);
         placed++;
@@ -8223,7 +8368,7 @@
             // Licence 'pd' never uses a layout (its text is not PD-clean): HEAD's path, no requests.
             const lang = settings && settings.textLang ? settings.textLang : 'he';
             const lay = await loadLayoutPage(o.layoutBase, tractate, page, side, this._textStoreP, lang,
-              settings && settings.licenseMode ? settings.licenseMode : 'all', settings && settings.commLayout ? settings.commLayout : 'auto');
+              settings && settings.licenseMode ? settings.licenseMode : 'all', settings && settings.commLayout ? settings.commLayout : 'auto', modelP);
             if (lay && lay.layoutUnusable) { layoutFailed = true; layoutWhy = lay.reason; }
             else if (lay) {
               profileId = lay.id;
@@ -8236,6 +8381,14 @@
               this._layoutGemaraSrc = lay.gemaraSrc;
               this._layoutApparatusSources = lay.apparatusSources;
             }
+          }
+        }
+        if (token !== this._token) return null;
+        if (settings.study && settings.textLang === 'he' && settings.licenseMode !== 'pd' && global.VilnaStudy) {
+          const model = (await modelP).m;
+          if (model && token === this._token) {
+            const study = await this._loadStudy(token, model, profileId, profilePage, edition);
+            if (study || token !== this._token) return model;
           }
         }
         let pol = resolvePolicy(settings, o, profilePage);
@@ -8260,13 +8413,60 @@
       }
     }
 
+    async _loadStudy(token, model, profileId, profilePage, edition) {
+      const { tractate, page, side } = this._loc;
+      const container = document.createElement('div');
+      const store = await this._textStoreP;
+      if (!store || token !== this._token) return null;
+      const next = amudNeighbours(page, side);
+      const neighbor = next[side === 'a' ? page + 'b' : (page + 1) + 'a'];
+      const study = await global.VilnaStudy.render({
+        container, store, model, tractate, page, side, settings: this.settings,
+        sheetWidth: this._opts.sheetWidth || this._container.querySelector('.page-sheet')?.offsetWidth || this._container.clientWidth,
+        nextStore: async () => {
+          if (!neighbor) return null;
+          const nextStore = await loadTextStore(tractate, neighbor.page, neighbor.side);
+          if (!model.vocalizedSource || !nextStore) return nextStore;
+          const name = nextStore.page.sefaria_name || SEFARIA_MAP[tractate] || tractate;
+          const version = await vocalizedPage(`${name}.${neighbor.page}${neighbor.side}`);
+          if (!version) return null;
+          return { ...nextStore, langs: { ...nextStore.langs, he: { ...nextStore.langs.he, gemara: version.text } } };
+        },
+        layoutPage: profilePage, edition,
+      }).catch(error => {
+        console.warn('[vilna-daf] Hebrew study layout unavailable', error);
+        return null;
+      });
+      if (token !== this._token) return model;
+      if (study?.sheets?.length) {
+        this._container.replaceChildren(...study.sheets);
+        for (const sheet of study.sheets) {
+          sheet.dataset.amud = `${tractateKey(tractate)}/${page}${side}`;
+          sheet.dataset.edition = 'study';
+        }
+        appendLayoutSourcesNote(this._container, study.sourcesUsed || study.plan?.sourcesUsed, [], model,
+          study.apparatusUsed || study.plan?.apparatusUsed);
+        this._current = model;
+        this._state = {
+          ...study, policy: 'strict-vilna', fallback: 'best-effort', reason: 'hebrew-study',
+          profileId, profilePage, edition, modelHash: modelHash(model), linking: 'full',
+          layerBuild: { mode: 'study', N: study.sheets.length },
+          apparatusChecks: apparatusChecksOf(study),
+        };
+        markLayoutSheets(this._container);
+        this._finish(study.sheets, model, model);
+        if (this._onLoad) this._onLoad(model);
+        return model;
+      }
+    }
+
     async _loadStrict(token, modelP, pol, profileId, profilePage, edition) {
       const { tractate, page, side } = this._loc;
       const r = await modelP;
       let model = r.m || null;
       const hasModel = !!(model && modelHasContent(model));
       if (!model) model = await stubModel(tractate, page, side, this.settings);
-      if (this._layoutUsed) applyLayoutGemaraSource(model, this._layoutGemaraSrc);
+      if (this._layoutUsed && !this._layoutSheets) applyLayoutGemaraSource(model, this._layoutGemaraSrc);
       const mh = hasModel ? modelHash(model) : null;
       const sefariaHashMatch = hasModel ? (!!profilePage.sefariaHash && mh === profilePage.sefariaHash) : null;
       const hasSegs = profilePage.regions.some(x => Array.isArray(x.segs) && x.segs.length);
@@ -8518,7 +8718,19 @@
         return;
       }
       if (this._loc) {
-        return this.load(this._loc.tractate, this._loc.page, this._loc.side);
+        const anchor = this._container.querySelector('.gseg.hl-seg, .gseg.hl-flash, .comment.hl-seg');
+        const current = this._current;
+        const selected = window.getSelection()?.anchorNode?.parentElement?.closest('.gseg, .comment');
+        const active = anchor || (selected && this._container.contains(selected) ? selected : null);
+        const segment = active?.dataset.seg;
+        const model = await this.load(this._loc.tractate, this._loc.page, this._loc.side);
+        if (model && segment != null && model.ref === current?.ref) {
+          const target = this._container.querySelector(`.gseg[data-seg="${CSS.escape(segment)}"]`);
+          target?.scrollIntoView({ block: 'center', behavior: 'instant' });
+          target?.classList.add('hl-flash');
+          setTimeout(() => target?.classList.remove('hl-flash'), 1500);
+        }
+        return model;
       }
     }
 
@@ -8542,9 +8754,10 @@
           tag: ['ספריא', src.title, lic].filter(Boolean).join(' · ') + (src.fallbackFrom ? ' (מקור עברי)' : ''),
         };
       }
-      const sourceInfo = { texts, hiddenBlocks: ((model && model.hiddenBlocks) || []).map(h => ({ ...h })) };
+      const sourceInfo = { study: st?.reason === 'hebrew-study', vocalized: !!model?.vocalizedSource, texts, hiddenBlocks: ((model && model.hiddenBlocks) || []).map(h => ({ ...h })) };
       const policy = st ? st.policy : 'adaptive';
-      const printedSrc = st && (st.policy === 'strict-vilna' || st.policy === 'anchored') ? 'print' : 'sefaria';
+      const printedSrc = st && !sourceInfo.study && !st.layerBuild?.fit &&
+        (st.policy === 'strict-vilna' || st.policy === 'anchored') ? 'print' : 'sefaria';
       const pp = this._profilePage;
       const edition = this._edition || (st && st.edition) || null;
       const editionMeta = EDITIONS[s.edition] || { he: s.edition };
@@ -8636,7 +8849,9 @@
       }
       const o = sheets[0].getBoundingClientRect();
       const strict = st.policy === 'strict-vilna' || st.policy === 'anchored';
-      const regions = st.policy === 'anchored' ? diagAnchoredRegions(sheets, o)
+      const regions = st.layerBuild?.fit
+        ? sheets.flatMap((sheet, i) => diagStrictRegions(sheet, o).map(region => ({ ...region, sheet: i })))
+        : st.policy === 'anchored' ? diagAnchoredRegions(sheets, o)
         : strict ? diagStrictRegions(sheets[0], o) : diagAdaptiveRegions(sheets, o);
       const famUsed = new Set();
       for (const e of this._container.querySelectorAll('.vr, .vl, .stream, .marg-col, .daf-header, .daf-bottom-strip')) {
@@ -8667,6 +8882,7 @@
         anchored: st.anchored || null,
         apparatusFit: st.apparatusFit || [],
         layerBuild: st.layerBuild || null,
+        studyPlan: st.plan || null,
         apparatusUnplaced: st.apparatusUnplaced === undefined ? null : st.apparatusUnplaced,
         apparatusChecks: st.apparatusChecks || null,
         sheets: sheets.map((s, i) => ({ index: +(s.dataset.sheet || i), rect: relRect(s.getBoundingClientRect(), o) })),
@@ -8686,6 +8902,8 @@
   }
 
   VilnaDaf.heb = heb;
+  VilnaDaf.hebLetter = hebLetter;
+  VilnaDaf.perekOrdinal = perekOrdinal;
   VilnaDaf.HEBREW_NUMERAL = heb;
   // Catalogs for building a settings UI on top of the library.
   VilnaDaf.EDITIONS = EDITIONS;
@@ -8711,6 +8929,7 @@
   VilnaDaf.exportSheetLines = exportSheetLines;
   VilnaDaf.decodeVlpPair = decodeVlpPair;
   VilnaDaf._internals = { // for tests
+    fitTranslation, hydrateLayer2, shekalimTranslationBase, buildKeyIndex,
     dictLookup, dictNormalize, dictWordAt,
     parseMasoretRefs, parseVerseCitation, heNum, buildPrintedAnchors,
     solve, normalizeModel, stripHtml, sanitizeHtml,

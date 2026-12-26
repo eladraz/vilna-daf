@@ -1,0 +1,999 @@
+{
+  "2a.he": {
+    "ready": true,
+    "reason": "profile-uncertified",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0
+    },
+    "layerBuild": null,
+    "keys": 0,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 146,
+        "collisions": 1,
+        "outside": 0,
+        "depth": 0.692,
+        "sha256": "b06560701501430b3a38593862cfcd402450c21f6dc379e5b51ed948d3f8eade"
+      }
+    ]
+  },
+  "7b.he": {
+    "ready": true,
+    "reason": "profile-uncertified",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0
+    },
+    "layerBuild": null,
+    "keys": 0,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 111,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.68,
+        "sha256": "0b652a7c04dc8b368e5719139fc88c580f6b2d4b8ee188e6d51b36372648f333"
+      }
+    ]
+  },
+  "2a.ko": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "layerBuild": {
+      "rule": "tsplit/1",
+      "mode": "classic",
+      "N": 2,
+      "k": 0.88,
+      "fit": {
+        "version": 1,
+        "size": 14.013671875,
+        "fill": 0.9688502152483144
+      }
+    },
+    "keys": 44,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 148,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.952,
+        "sha256": "5ce99fa288bd65ebc34319f2c94279d77b08e22784dc8f6f8cdb4c20facb74b3"
+      },
+      {
+        "lines": 149,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.929,
+        "sha256": "64a5cb52b51443c374f9cf9ec4f7309f76a380a1a5ca79e359dcfb34291d001b"
+      }
+    ],
+    "source": {
+      "gemara": {
+        "words": 264,
+        "expected": 264,
+        "expectedHash": "a754d04e743dc9c3",
+        "identity": true,
+        "match": true
+      },
+      "rashi": {
+        "words": 348,
+        "expected": 348,
+        "expectedHash": "f483b3cdea766d0e",
+        "identity": true,
+        "match": true
+      },
+      "tosafot": {
+        "words": 536,
+        "expected": 536,
+        "expectedHash": "5e60c0bc1f674b86",
+        "identity": true,
+        "match": true
+      }
+    },
+    "printPages": 2
+  },
+  "7b.ko": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "layerBuild": {
+      "rule": "tsplit/1",
+      "mode": "classic",
+      "N": 3,
+      "k": 0.785,
+      "fit": {
+        "version": 1,
+        "size": 14.125,
+        "fill": 0.9884513767573425
+      }
+    },
+    "keys": 36,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 99,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.947,
+        "sha256": "fcddaced2c6d0d43d9506386b57257e084cfe86cdf6dc580f6df1b24244358da"
+      },
+      {
+        "lines": 101,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.956,
+        "sha256": "bbc8140f11b5d0709d358eb982df69e069e101fb8951e5decc4fee5c2320a5a9"
+      },
+      {
+        "lines": 101,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.956,
+        "sha256": "5bb111b948ab1b7d4010d5bbca2b38b4dd16a95fa0e8d504f1b3f9c3e9f3f318"
+      }
+    ],
+    "source": {
+      "gemara": {
+        "words": 903,
+        "expected": 903,
+        "expectedHash": "ed7f9fe3cf4b25bd",
+        "identity": true,
+        "match": true
+      },
+      "rashi": {
+        "words": 259,
+        "expected": 259,
+        "expectedHash": "6db5875f19c44346",
+        "identity": true,
+        "match": true
+      },
+      "tosafot": {
+        "words": 235,
+        "expected": 235,
+        "expectedHash": "728c2c129644b599",
+        "identity": true,
+        "match": true
+      }
+    }
+  },
+  "2a.en": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "layerBuild": {
+      "rule": "tsplit/1",
+      "mode": "classic",
+      "N": 4,
+      "k": 0.7,
+      "fit": {
+        "version": 1,
+        "size": 10.419921875,
+        "fill": 0.953225306234922
+      }
+    },
+    "keys": 44,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 146,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.955,
+        "sha256": "1b72b1af0f7215ba5da201def874e2359edfec283337c64c1add3ea3c8464013"
+      },
+      {
+        "lines": 145,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.915,
+        "sha256": "07304af178af6e823990b88d34c9dc1018be5f46fed1600cb99123ea7b0cb87a"
+      },
+      {
+        "lines": 145,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.922,
+        "sha256": "cb9c2878c5325aeffd0abbe0b75801d06d6a9aa238d5ab08879c5871f35d6aee"
+      },
+      {
+        "lines": 145,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.922,
+        "sha256": "bf847156a1c27b35475af4638438aeb905e697540f8209ab3a0c385abd514dda"
+      }
+    ],
+    "source": {
+      "gemara": {
+        "words": 1495,
+        "expected": 1495,
+        "expectedHash": "e4aac552d05f095d",
+        "identity": true,
+        "match": true
+      },
+      "rashi": {
+        "words": 592,
+        "expected": 592,
+        "expectedHash": "da0844c1b580fb63",
+        "identity": true,
+        "match": true
+      },
+      "tosafot": {
+        "words": 3393,
+        "expected": 3393,
+        "expectedHash": "d97479ebc5636641",
+        "identity": true,
+        "match": true
+      }
+    }
+  },
+  "7b.en": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "layerBuild": {
+      "rule": "tsplit/1",
+      "mode": "classic",
+      "N": 3,
+      "k": 0.745,
+      "fit": {
+        "version": 1,
+        "size": 10.9296875,
+        "fill": 0.9845681411696213
+      }
+    },
+    "keys": 36,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 97,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.944,
+        "sha256": "b52f202e77a9feac5542aba30c60d361bc9d94d503bb317787b985e7c7b78916"
+      },
+      {
+        "lines": 97,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.944,
+        "sha256": "001427d6c59c1c78517e8d978373a41adc7f075f69864d6206494a3806fd98d5"
+      },
+      {
+        "lines": 97,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.944,
+        "sha256": "3925c009f9be1cfa903f5e846df23c604ade2c7513774ec0151c241316337556"
+      }
+    ],
+    "source": {
+      "gemara": {
+        "words": 2391,
+        "expected": 2391,
+        "expectedHash": "c9a59347781a0fff",
+        "identity": true,
+        "match": true
+      },
+      "rashi": {
+        "words": 403,
+        "expected": 403,
+        "expectedHash": "83f51788cb2b94b5",
+        "identity": true,
+        "match": true
+      },
+      "tosafot": {
+        "words": 355,
+        "expected": 355,
+        "expectedHash": "54bd171adfaf3a87",
+        "identity": true,
+        "match": true
+      }
+    }
+  },
+  "2a.es": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "layerBuild": {
+      "rule": "tsplit/1",
+      "mode": "classic",
+      "N": 2,
+      "k": 0.855,
+      "fit": {
+        "version": 1,
+        "size": 12.62890625,
+        "fill": 0.9687244007015507
+      }
+    },
+    "keys": 44,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 171,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.954,
+        "sha256": "90508ec8c8c3b600fd9969c3744bd8f5719215b3eba30c8cea92d44f2e499405"
+      },
+      {
+        "lines": 170,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.929,
+        "sha256": "23c0b1397e74e0c8a3b72b325275bd30e979e7422d71930861f2bb70004d8a7e"
+      }
+    ],
+    "source": {
+      "gemara": {
+        "words": 437,
+        "expected": 437,
+        "expectedHash": "3462a782a5b2516a",
+        "identity": true,
+        "match": true
+      },
+      "rashi": {
+        "words": 558,
+        "expected": 558,
+        "expectedHash": "89e6ca4a78d3106b",
+        "identity": true,
+        "match": true
+      },
+      "tosafot": {
+        "words": 889,
+        "expected": 889,
+        "expectedHash": "8c7641abb7ddca42",
+        "identity": true,
+        "match": true
+      }
+    }
+  },
+  "7b.es": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "layerBuild": {
+      "rule": "tsplit/1",
+      "mode": "classic",
+      "N": 2,
+      "k": 0.795,
+      "fit": {
+        "version": 1,
+        "size": 11.892578125,
+        "fill": 0.9901275606230766
+      }
+    },
+    "keys": 36,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 123,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.949,
+        "sha256": "2299591cddc2f1250f726745dc178da6b7b776b44fc4f624227ff0b98a799049"
+      },
+      {
+        "lines": 124,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.953,
+        "sha256": "b1458429306246e9f47a19098571d1688812f18141a07c616e5a1160fe590210"
+      }
+    ],
+    "source": {
+      "gemara": {
+        "words": 1182,
+        "expected": 1182,
+        "expectedHash": "b4c0bd1fd263b6e1",
+        "identity": true,
+        "match": true
+      },
+      "rashi": {
+        "words": 341,
+        "expected": 341,
+        "expectedHash": "bef29e6da132d074",
+        "identity": true,
+        "match": true
+      },
+      "tosafot": {
+        "words": 348,
+        "expected": 348,
+        "expectedHash": "465a7423eba823da",
+        "identity": true,
+        "match": true
+      }
+    }
+  },
+  "2a.fr": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "layerBuild": {
+      "rule": "tsplit/1",
+      "mode": "classic",
+      "N": 2,
+      "k": 0.825,
+      "fit": {
+        "version": 1,
+        "size": 12.458984375,
+        "fill": 0.9734912782838369
+      }
+    },
+    "keys": 44,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 167,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.954,
+        "sha256": "b6d4c654ca0bcbad217375ea7003eb80f19124e6ac278ff50a67f508aa6f16c2"
+      },
+      {
+        "lines": 169,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.934,
+        "sha256": "a22e446c552e8e982761c92e30ab2971c625984f27c6d7c74d0164f3d66c35ab"
+      }
+    ],
+    "source": {
+      "gemara": {
+        "words": 520,
+        "expected": 520,
+        "expectedHash": "47876db0ca8693b0",
+        "identity": true,
+        "match": true
+      },
+      "rashi": {
+        "words": 608,
+        "expected": 608,
+        "expectedHash": "8b6df0411a79541d",
+        "identity": true,
+        "match": true
+      },
+      "tosafot": {
+        "words": 965,
+        "expected": 965,
+        "expectedHash": "fe0228563141301c",
+        "identity": true,
+        "match": true
+      }
+    }
+  },
+  "7b.fr": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "layerBuild": {
+      "rule": "tsplit/1",
+      "mode": "classic",
+      "N": 2,
+      "k": 0.76,
+      "fit": {
+        "version": 1,
+        "size": 11.439453125,
+        "fill": 0.9975369379627338
+      }
+    },
+    "keys": 36,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 128,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.956,
+        "sha256": "1f5d6069feddb783c8d335ce6a06a5ec4e95f1b424b7d3db5b7d51fe6738fee9"
+      },
+      {
+        "lines": 128,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.956,
+        "sha256": "772966d09f35671d9625624daf90417ef27547580ba4191a532b669968b14bbc"
+      }
+    ],
+    "source": {
+      "gemara": {
+        "words": 1448,
+        "expected": 1448,
+        "expectedHash": "7cc8f9a7c35964ad",
+        "identity": true,
+        "match": true
+      },
+      "rashi": {
+        "words": 421,
+        "expected": 421,
+        "expectedHash": "d748b2637d7b0a82",
+        "identity": true,
+        "match": true
+      },
+      "tosafot": {
+        "words": 369,
+        "expected": 369,
+        "expectedHash": "84dcd348a3e974e9",
+        "identity": true,
+        "match": true
+      }
+    }
+  },
+  "2a.ru": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "layerBuild": {
+      "rule": "tsplit/1",
+      "mode": "classic",
+      "N": 2,
+      "k": 0.855,
+      "fit": {
+        "version": 1,
+        "size": 12.40234375,
+        "fill": 0.9602148063804992
+      }
+    },
+    "keys": 44,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 174,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.954,
+        "sha256": "e2c883f44fba604f28207de62a17d5e80bf635a37783c363c5aacd73e4c6b604"
+      },
+      {
+        "lines": 168,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.922,
+        "sha256": "718422f580db1257e011febd5a143bb86adae60770af11123d47afbb5d17f653"
+      }
+    ],
+    "source": {
+      "gemara": {
+        "words": 324,
+        "expected": 324,
+        "expectedHash": "f7e77ea27e8ae674",
+        "identity": true,
+        "match": true
+      },
+      "rashi": {
+        "words": 435,
+        "expected": 435,
+        "expectedHash": "5c41a8f849ec272d",
+        "identity": true,
+        "match": true
+      },
+      "tosafot": {
+        "words": 667,
+        "expected": 667,
+        "expectedHash": "5ffacd7bcd3828a4",
+        "identity": true,
+        "match": true
+      }
+    }
+  },
+  "7b.ru": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "layerBuild": {
+      "rule": "tsplit/2",
+      "mode": "classic",
+      "N": 3,
+      "k": 0.8,
+      "fit": {
+        "version": 1,
+        "size": 12.40234375,
+        "fill": 0.9792220385159305
+      }
+    },
+    "keys": 36,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 105,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.939,
+        "sha256": "067af1a2b229261e10b251cb6c43ceda712a6b32d8cde4bea6ca2217954c5521"
+      },
+      {
+        "lines": 110,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.955,
+        "sha256": "bd1a889002accee9274dc1491967c00859c12852cf499b322d8dfd488c96526c"
+      },
+      {
+        "lines": 106,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.951,
+        "sha256": "ab7847f46cf2a746f029e217f4abcd4178c30b9338c8a4aa1d873e787969f7d0"
+      }
+    ],
+    "source": {
+      "gemara": {
+        "words": 1141,
+        "expected": 1141,
+        "expectedHash": "bd69234b5a155c03",
+        "identity": true,
+        "match": true
+      },
+      "rashi": {
+        "words": 290,
+        "expected": 290,
+        "expectedHash": "d7b7398a92ab6011",
+        "identity": true,
+        "match": true
+      },
+      "tosafot": {
+        "words": 259,
+        "expected": 259,
+        "expectedHash": "f014f400220d2992",
+        "identity": true,
+        "match": true
+      }
+    }
+  },
+  "2a.yi": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "layerBuild": {
+      "rule": "tsplit/1",
+      "mode": "classic",
+      "N": 2,
+      "k": 0.92,
+      "fit": {
+        "version": 1,
+        "size": 14.271484375,
+        "fill": 0.9763323974710916
+      }
+    },
+    "keys": 44,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 150,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.955,
+        "sha256": "1b0280ca9a1eb1b355df63f76a7b6e490bf1c4fb9fe361278100a55a8c13c311"
+      },
+      {
+        "lines": 150,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.937,
+        "sha256": "2e1012489e2e9ba31a58ae51be5de3b47feb90a370b013fe32b3434141b18207"
+      }
+    ],
+    "source": {
+      "gemara": {
+        "words": 463,
+        "expected": 463,
+        "expectedHash": "cec48c088dd6f5ed",
+        "identity": true,
+        "match": true
+      },
+      "rashi": {
+        "words": 551,
+        "expected": 551,
+        "expectedHash": "a9fa46787c8741ca",
+        "identity": true,
+        "match": true
+      },
+      "tosafot": {
+        "words": 894,
+        "expected": 894,
+        "expectedHash": "c2a43d1f15fc1037",
+        "identity": true,
+        "match": true
+      }
+    }
+  },
+  "7b.yi": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "layerBuild": {
+      "rule": "tsplit/1",
+      "mode": "classic",
+      "N": 2,
+      "k": 0.87,
+      "fit": {
+        "version": 1,
+        "size": 12.85546875,
+        "fill": 0.9964827853340006
+      }
+    },
+    "keys": 36,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 110,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.955,
+        "sha256": "8cac8010e8abe62aa10438aa519e9380ba7cd813dd96a50ed034b059d4871dbe"
+      },
+      {
+        "lines": 110,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.955,
+        "sha256": "a74f96e1d83c9f0eccd9540b5b8c4f20c76db8f481dd6c89aaca37a196938746"
+      }
+    ],
+    "source": {
+      "gemara": {
+        "words": 1314,
+        "expected": 1314,
+        "expectedHash": "14c13576295101c0",
+        "identity": true,
+        "match": true
+      },
+      "rashi": {
+        "words": 335,
+        "expected": 335,
+        "expectedHash": "8f87650fff4e4a00",
+        "identity": true,
+        "match": true
+      },
+      "tosafot": {
+        "words": 364,
+        "expected": 364,
+        "expectedHash": "aea2fb2bdfcc4934",
+        "identity": true,
+        "match": true
+      }
+    }
+  },
+  "45a.study": {
+    "ready": true,
+    "reason": "hebrew-study",
+    "policy": "strict-vilna",
+    "apparatusChecks": null,
+    "layerBuild": {
+      "mode": "study",
+      "N": 1
+    },
+    "keys": 48,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 204,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.956,
+        "sha256": "2ba10de7decb05ea82db958757ba6819d2d6463800be3ffd408cd3937f265342"
+      }
+    ],
+    "source": {
+      "gemara": {
+        "words": 384,
+        "expected": 384,
+        "expectedHash": "40f19a0562285a01",
+        "identity": true,
+        "match": true
+      },
+      "rashi": {
+        "words": 431,
+        "expected": 431,
+        "expectedHash": "cf3797098ff21859",
+        "identity": true,
+        "match": true
+      },
+      "tosafot": {
+        "words": 460,
+        "expected": 460,
+        "expectedHash": "5819392e97d4c4e4",
+        "identity": true,
+        "match": true
+      },
+      "steinsaltz": {
+        "words": 961,
+        "expected": 961,
+        "expectedHash": "896f0dddc540e261",
+        "identity": true,
+        "match": true
+      }
+    },
+    "printPages": 1
+  },
+  "66b.study": {
+    "ready": true,
+    "reason": "hebrew-study",
+    "policy": "strict-vilna",
+    "apparatusChecks": null,
+    "layerBuild": {
+      "mode": "study",
+      "N": 1
+    },
+    "keys": 14,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 197,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.956,
+        "sha256": "5835bface2e6e50a526dfc206f3d69055a4676ceb20dca64cea8250f25cd6dbe"
+      }
+    ],
+    "source": {
+      "gemara": {
+        "words": 320,
+        "expected": 320,
+        "expectedHash": "3f3c69adc7517b41",
+        "identity": true,
+        "match": true
+      },
+      "rashi": {
+        "words": 614,
+        "expected": 614,
+        "expectedHash": "13986b6606664670",
+        "identity": true,
+        "match": true
+      },
+      "tosafot": {
+        "words": 350,
+        "expected": 350,
+        "expectedHash": "85fce8bdb1e8f102",
+        "identity": true,
+        "match": true
+      },
+      "steinsaltz": {
+        "words": 964,
+        "expected": 964,
+        "expectedHash": "2a9e12e20fed798d",
+        "identity": true,
+        "match": true
+      }
+    }
+  },
+  "browser": "159.0.8154.113",
+  "errors": []
+}

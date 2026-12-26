@@ -1,0 +1,476 @@
+{
+  "2a.he": {
+    "ready": true,
+    "reason": "profile-uncertified",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0
+    },
+    "keys": 0,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 146,
+        "collisions": 1,
+        "outside": 0,
+        "depth": 0.692,
+        "sha256": "b06560701501430b3a38593862cfcd402450c21f6dc379e5b51ed948d3f8eade"
+      }
+    ]
+  },
+  "7b.he": {
+    "ready": true,
+    "reason": "profile-uncertified",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0
+    },
+    "keys": 0,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 111,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.68,
+        "sha256": "0b652a7c04dc8b368e5719139fc88c580f6b2d4b8ee188e6d51b36372648f333"
+      }
+    ]
+  },
+  "2a.ko": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 44,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 142,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.801,
+        "sha256": "a49835730fb4e01188fea84c9eb7d07ed426fca139af6724543d45a8a6e6b7ef"
+      },
+      {
+        "lines": 72,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.588,
+        "sha256": "22a9f3182b8c29cb954ba4f37cc80511a3a345606f0e232ace3ae46817a03f9b"
+      }
+    ]
+  },
+  "7b.ko": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 36,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 139,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.79,
+        "sha256": "b480fd57585039351dfc2ea40299e0fb7aaafcf1e3c17f50431c8e2f442a3078"
+      },
+      {
+        "lines": 84,
+        "collisions": 1,
+        "outside": 0,
+        "depth": 0.744,
+        "sha256": "4d126f6d35ca1171e76d697723bbdf28bbbdb6c6a633027d2f909ad08e086d73"
+      }
+    ]
+  },
+  "2a.en": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 44,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 154,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.727,
+        "sha256": "9bd04b01955b74a8dea86d3b048d0fc85bede9d93780bdd0435460e7b810b989"
+      },
+      {
+        "lines": 113,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.748,
+        "sha256": "57ff27ac7c3404e30a1b0d16732b39127337a58960d29c24f4d07e214133d900"
+      },
+      {
+        "lines": 103,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.752,
+        "sha256": "e29df910db296d4e7f50bff589356f7b95f1434b0054bdd2f6f748f27e388ecd"
+      },
+      {
+        "lines": 112,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.754,
+        "sha256": "347ef0e3cf203c38c5436a728e8e5057358fa1864d651a2da5eee0265d1c7d41"
+      }
+    ]
+  },
+  "7b.en": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 36,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 133,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.783,
+        "sha256": "3edbab27f83a8de3e7cc254185fc5b7c2aeb0c1866a09854b38b1d073dca6732"
+      },
+      {
+        "lines": 74,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.795,
+        "sha256": "2ea68ec227017cdf04129446df2c0cb5deb5cc87f2ba39c2c11a6fa7371cf037"
+      },
+      {
+        "lines": 67,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.808,
+        "sha256": "e54094a49b6e144e549ad734baecf1170ca23734a5513d7abeeb79dd2db94422"
+      }
+    ]
+  },
+  "2a.es": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 44,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 145,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.795,
+        "sha256": "b7cd5a31a8ae4cd5bc068eaed23ae10713e059a6d50d12b43346ef467e086d6f"
+      },
+      {
+        "lines": 117,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.798,
+        "sha256": "ccf9383728b60392f12c9ee899f57b7023e32305a1f286486c4ca803200bff90"
+      }
+    ]
+  },
+  "7b.es": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 36,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 129,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.777,
+        "sha256": "33decd1264ef3e08a0ae9d9d5fc3c46882c44075632c38748d4d7c6593b8faa9"
+      },
+      {
+        "lines": 96,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.745,
+        "sha256": "2a754692ad09ae5d1360ea40ce9fb7a1bb57f68979a4a16ec4736728f4800aba"
+      }
+    ]
+  },
+  "2a.fr": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 44,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 143,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.747,
+        "sha256": "4be9f0bdee0390de078480c1d67434bef42f31a0acf8303ff2828e2e04796bf2"
+      },
+      {
+        "lines": 116,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.765,
+        "sha256": "19b93d6650439b62d9f816f47c7c68faf82047a4a8feb8e94d62dcead79be330"
+      }
+    ]
+  },
+  "7b.fr": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 36,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 127,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.766,
+        "sha256": "420e5f4e6a2f5cd229157f8364f719012e083e3de0e5001f7464a3f38cc417e4"
+      },
+      {
+        "lines": 91,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.728,
+        "sha256": "8a6e530cb3ae8f55d6c3e236641f636f2077ce90ea31e6d991ed44018f212705"
+      }
+    ]
+  },
+  "2a.ru": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 44,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 146,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.807,
+        "sha256": "7769140098423606a8c7896829d6967889d7ce127e0c04fbd9f92e45c61290dc"
+      },
+      {
+        "lines": 121,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.805,
+        "sha256": "d225657ff2055771339c091978edf7d6be0c851e014fcd40f4b86f7d641f99e3"
+      }
+    ]
+  },
+  "7b.ru": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 36,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 90,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.778,
+        "sha256": "390b66325bb0af80e196350afde150df310c654e77e7deb0032c8365153d7add"
+      },
+      {
+        "lines": 92,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.722,
+        "sha256": "40724685dcd96087474113ca87f903a8cfb0879d17e5c56475b532cd78b058c4"
+      },
+      {
+        "lines": 62,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.511,
+        "sha256": "595960b14b52d23baff6d09e12d5c493fad1203b9834d7d9da45bb1f91b8f72d"
+      }
+    ]
+  },
+  "2a.yi": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 44,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 136,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.794,
+        "sha256": "56016368a62a57df01a368c612ea605279acbb73680b98d8f4e1268dcd159674"
+      },
+      {
+        "lines": 87,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.659,
+        "sha256": "18c6feb03494b673ba3f02ec170e69ad7510e159f59a91de0915df44872a0904"
+      }
+    ]
+  },
+  "7b.yi": {
+    "ready": true,
+    "reason": "translation-layout",
+    "policy": "strict-vilna",
+    "apparatusChecks": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 36,
+    "missing": 0,
+    "duplicates": 0,
+    "sheets": [
+      {
+        "lines": 118,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.8,
+        "sha256": "195d01f9fc8500ca9b0c93eb8595a6bd9389c3bd7dea155814ff982c4c4a3c46"
+      },
+      {
+        "lines": 74,
+        "collisions": 0,
+        "outside": 0,
+        "depth": 0.765,
+        "sha256": "444c8536cbcb06d39a34eee81ff8b5777e6eee90498e29dfb079bbbfb93ff1d8"
+      }
+    ]
+  },
+  "browser": "159.0.8154.113",
+  "errors": []
+}

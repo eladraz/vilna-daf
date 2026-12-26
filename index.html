@@ -29,6 +29,7 @@
     }
   </script>
   <link rel="stylesheet" href="css/daf.css">
+  <link rel="stylesheet" href="css/hebrew-study.css">
   <link rel="stylesheet" href="css/mobile-reader-sheet.css">
   <link rel="stylesheet" href="css/context-sidebar.css">
   <link rel="stylesheet" href="css/chavruta.css">
@@ -233,6 +234,10 @@
   <script src="js/chavruta/chatUI.js"></script>
   <script src="js/chavruta/chavruta.js"></script>
   <script src="vilna-daf.js"></script>
+  <script src="js/translation-fit.js"></script>
+  <script src="js/study-notes.js"></script>
+  <script src="js/study-bands.js"></script>
+  <script src="js/hebrew-study.js"></script>
   <script src="js/mobile-navigation.js"></script>
   <script src="js/mobile-reader-sheet.js"></script>
   <script src="js/offline.js"></script>
@@ -325,7 +330,9 @@
         const printedById = new Map(sel.printed.map(b => [b.id, b]));
         const editionRadios = Object.entries(VilnaDaf.EDITIONS).map(([id, ed]) => {
           const checked = s.edition === id;
-          const suffix = checked && sel.edition.printText ? ' — נוסח הדפוס (דף וילנא)' : '';
+          const suffix = checked && id === 'vocalized' && sel.study && !sel.vocalized
+            ? ' — הניקוד אינו זמין כרגע. מוצג טקסט ללא ניקוד.'
+            : checked && sel.edition.printText ? ' — נוסח הדפוס (דף וילנא)' : '';
           return `<label><input type="radio" name="set-edition" value="${id}" ${checked ? 'checked' : ''}> ${ed.he}${suffix}</label>`;
         }).join('');
         const wrapOptions = sel => VilnaDaf.WRAP_COMMENTARIES.map(c =>
@@ -364,8 +371,33 @@
         // Commentary layout of a translated page (docs/TRANSLATION_LAYOUT_RULES_V2.md 7.3).
         const commLayout = s.commLayout || 'auto';
         const commOpts = [['auto', 'Automatic'], ['classic', 'Classic (Rashi inner, Tosafot outer)'], ['combined', 'Combined margin (Rashi, Tosafot, Steinsaltz together)']];
-        const commSection = isHe ? '' : `<h3>Commentary layout</h3>` + commOpts.map(([v, t]) =>
-          `<label><input type="radio" name="set-comm" value="${v}" ${commLayout === v ? 'checked' : ''}> ${t}</label>`).join('');
+        const group = (section, body) => `<section class="reader-settings-group" data-reader-section="${section}">${body}</section>`;
+        const commSection = isHe ? '' : group('commentary', '<h3>Commentary layout</h3>' + commOpts.map(([v, t]) =>
+          `<label><input type="radio" name="set-comm" value="${v}" ${commLayout === v ? 'checked' : ''}> ${t}</label>`).join(''));
+        const studyActive = isHe && sel.study;
+        const wrapChoice = (slot, desktop, label, location, fixed) => `
+          <div class="reader-comment-choice">
+            <h4 class="reader-desktop-label">${desktop}</h4>
+            <label class="reader-mobile-label" for="set-${slot}"><strong>${label}</strong> <span>(${location})</span></label>
+            <select id="set-${slot}" aria-label="מפרש ${label}" ${studyActive ? 'disabled' : ''}>
+              ${wrapOptions(studyActive ? fixed : s[slot])}
+            </select>
+            ${srcTag(sel.wrap[slot].source)}
+            <span class="reader-comment-cue ${slot === 'outer' ? 'is-outer' : ''}" aria-hidden="true"></span>
+          </div>`;
+        const thirdChoice = isHe ? `
+          <div class="reader-comment-choice">
+            <h4 class="reader-desktop-label">מפרש שלישי</h4>
+            <label class="reader-mobile-label" for="set-study"><strong>מפרש שלישי</strong></label>
+            <select id="set-study" name="set-study" aria-label="מפרש שלישי" aria-describedby="study-hint">
+              <option value="0" ${s.study ? '' : 'selected'}>ללא</option>
+              <option value="1" ${s.study ? 'selected' : ''}>שטיינזלץ</option>
+            </select>
+          </div>` : '';
+        const studyHint = isHe ? `<div class="hint" id="study-hint">
+          ${s.study && !studyActive ? 'מהדורת הלימוד אינה זמינה בדף זה. מוצגת המהדורה הרגילה.' :
+            'בחירה בשטיינזלץ מציגה את מהדורת הלימוד עם רש״י ותוספות.'}
+        </div>` : '';
         // Printed blocks that have no text on this amud (model.hiddenBlocks) are not offered.
         const hiddenIds = new Set((sel.hiddenBlocks || []).map(h => h.block));
         const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -378,17 +410,18 @@
             }).join('')}</div>`
           : '';
         const pct = Math.round((s.fontScale || 1) * 100);
-        const group = (section, body) => `<section class="reader-settings-group" data-reader-section="${section}">${body}</section>`;
-        settingsOptions.innerHTML = group('language', langSection) + group('commentary', commSection) +
+        settingsOptions.innerHTML = group('language', langSection) + commSection +
           (isHe ? group('reading', `<h3>נוסח הגמרא</h3>${editionRadios}`) : '') +
           (isHe ? group('reading', `<h3>מילון</h3>
            <label><input type="checkbox" id="set-dictionary" ${s.dictionary !== false ? 'checked' : ''}> מילון ארמית, אישים ומקומות</label>
            <div class="hint">לחיצה ימנית על מילה (בנייד: הקשה כפולה) מציגה תרגום או הסבר קצר.</div>`) : '') +
           group('commentary', `<h3><span class="reader-desktop-label">עמודות הפירוש</span><span class="reader-mobile-label">בחירת מפרשים</span></h3>
            <div class="set-row">
-             <div class="reader-comment-choice"><h4 class="reader-desktop-label">פנימית (צד הכריכה)</h4><label class="reader-mobile-label" for="set-inner"><strong>פנימי</strong> <span>(לצד הגמרא)</span></label><select id="set-inner" aria-label="מפרש פנימי">${wrapOptions(s.inner)}</select>${srcTag(sel.wrap.inner.source)}<span class="reader-comment-cue" aria-hidden="true"></span></div>
-             <div class="reader-comment-choice"><h4 class="reader-desktop-label">חיצונית</h4><label class="reader-mobile-label" for="set-outer"><strong>חיצוני</strong> <span>(בשוליים)</span></label><select id="set-outer" aria-label="מפרש חיצוני">${wrapOptions(s.outer)}</select>${srcTag(sel.wrap.outer.source)}<span class="reader-comment-cue is-outer" aria-hidden="true"></span></div>
+             ${wrapChoice('inner', 'פנימית (צד הכריכה)', 'פנימי', 'לצד הגמרא', 'rashi')}
+             ${wrapChoice('outer', 'חיצונית', 'חיצוני', 'בשוליים', 'tosafot')}
+             ${thirdChoice}
            </div>
+           ${studyHint}
            <button type="button" class="reader-sheet-link reader-extra-link" data-open-reader-section="extras">
              <span class="reader-comment-cue is-extra" aria-hidden="true"></span><strong>מפרשים נוספים</strong><span aria-hidden="true">‹</span>
            </button>`) +
@@ -443,6 +476,7 @@
       panel.addEventListener('change', e => {
         const t = e.target;
         if (t.name === 'set-textlang') { applyPanel({ textLang: t.value }); updateLangLabel(t.value); }
+        else if (t.name === 'set-study') applyPanel({ study: t.value === '1' });
         else if (t.name === 'set-comm') applyPanel({ commLayout: t.value });
         else if (t.name === 'set-edition') applyPanel({ edition: t.value });
         else if (t.name === 'set-lang') applyPanel({ lang: t.value });
@@ -987,6 +1021,7 @@
           mobileDafAmud.textContent = amud;
           // Update URL without reload
           const url = new URL(location);
+          url.searchParams.delete('study'); // Retire old preview links. Settings own this preference.
           url.searchParams.set('tractate', tractate);
           url.searchParams.set('page', page);
           url.searchParams.set('side', side);

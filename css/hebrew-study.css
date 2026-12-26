@@ -1,0 +1,115 @@
+.page-sheet.hebrew-study {
+  position: relative;
+  width: var(--study-w);
+  height: var(--study-h);
+  max-width: none;
+  padding: 0;
+  overflow: hidden;
+  direction: rtl;
+  color: var(--ink, #21190e);
+  background: var(--paper, #f7f0df);
+  box-sizing: border-box;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+}
+.hebrew-study .study-page-header {
+  position: absolute;
+  inset: 12px 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 2.7em;
+  direction: rtl;
+  font: 750 18px/1.3 "FrankRuhl", serif;
+}
+.hebrew-study .study-folio { position: absolute; font-weight: inherit; direction: rtl; }
+.hebrew-study[data-binding="right"] .study-folio { left: 3%; }
+.hebrew-study[data-binding="left"] .study-folio { right: 3%; }
+.hebrew-study[data-binding="right"] .study-notes { left: 1.2%; }
+.hebrew-study[data-binding="left"] .study-notes { right: 1.2%; }
+.hebrew-study.apparatus-cont .study-notes { inset-inline: 12%; }
+.hebrew-study[data-binding="right"] .study-catchword { left: 14.8%; }
+.hebrew-study[data-binding="left"] .study-catchword { right: 14.8%; }
+.hebrew-study .study-page-count {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  direction: ltr;
+  font: 500 12px/1.3 "FrankRuhl", serif;
+}
+.hebrew-study .study-line {
+  position: absolute;
+  box-sizing: border-box;
+  overflow: visible;
+  white-space: nowrap;
+  text-align: right;
+  unicode-bidi: plaintext;
+}
+.hebrew-study .study-band-title {
+  position: absolute;
+  box-sizing: border-box;
+  text-align: center;
+  font: 800 15px/1 "FrankRuhl", serif;
+  padding-top: 7px;
+}
+.hebrew-study .study-band-title::before,
+.hebrew-study .study-band-title::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 4.2em;
+  border-top: 1px solid currentColor;
+  transform: translateX(-50%);
+}
+.hebrew-study .study-band-title::after {
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border: 0;
+  transform: translate(-50%, -40%) scaleX(1.55) rotate(45deg);
+}
+.hebrew-study .study-catchword {
+  position: absolute;
+  font: 400 13px/1.2 "FrankRuhl", serif;
+  direction: rtl;
+  text-align: right;
+}
+.hebrew-study .word { display: inline; }
+.hebrew-study [data-seg] { scroll-margin-block: 4rem; }
+@media (max-width: 680px) {
+  .page-sheet.hebrew-study { transform-origin: top center; }
+}
+@media print {
+  .page-sheet.hebrew-study { break-after: page; page-break-after: always; box-shadow: none !important; }
+  .page-sheet.hebrew-study:last-child { break-after: auto; page-break-after: auto; }
+}
+
+.hebrew-study .study-justify {
+  text-align: justify;
+  text-align-last: justify;
+  text-justify: inter-word;
+}
+.hebrew-study .study-lead { font-size: 1.08em; }
+.hebrew-study .study-initial { font-size: 1.38em; }
+.hebrew-study .study-large { font-size: 1.25em; }
+.hebrew-study .study-opening {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+.hebrew-study .study-opening .study-boxed {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 72%;
+  text-align: center;
+  padding: 0.28em 0.55em;
+  outline: 1px solid currentColor;
+  outline-offset: -4px;
+  border: 1.5px solid currentColor;
+  font-size: 2.1em;
+  font-weight: 900;
+  line-height: 1.05;
+}

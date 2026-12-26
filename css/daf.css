@@ -426,7 +426,7 @@ sup.ref-key.key-to { color: #3d2e5c; }
   font-family: var(--font-gemara);
 }
 .settings-panel .set-row { display: flex; gap: 0.8rem; }
-.settings-panel .set-row > div { flex: 1; }
+.settings-panel .set-row > div { flex: 1; min-width: 0; }
 .settings-panel .hint { color: #8a7c62; font-size: 0.68rem; margin-top: 0.5rem; }
 .settings-panel .set-reset {
   margin-top: 0.6rem;
@@ -1266,3 +1266,29 @@ html.vilna-compare .catchword { opacity: 1; }
 }
 @keyframes vd-dict-in { from { opacity: 0; translate: 0 -2px; } to { opacity: 1; translate: none; } }
 @media print { .vd-dict-pop { display: none !important; } }
+
+/* Measured classic translations keep the opening references clear of the
+   first Gemara line. Each stream retains its own reading direction. */
+.measured-translation .entry-keys {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font: calc(var(--pt) * 7) / 1.2 'FrankRuhl';
+  white-space: nowrap;
+}
+.measured-translation .entry-keys .ref-key {
+  top: 0 !important;
+  width: calc(var(--pt) * 8.5) !important;
+  font-size: calc(var(--pt) * 8) !important;
+}
+.page-sheet.measured-translation .tsheet-title:not(.tsheet-block) {
+  font-size: calc(var(--pt) * 8) !important;
+  font-weight: 700;
+  top: calc(var(--pt) * 33) !important;
+}
+.measured-translation .word {
+  unicode-bidi: isolate;
+}
+.measured-translation .ref-key {
+  unicode-bidi: isolate;
+}

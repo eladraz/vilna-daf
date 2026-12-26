@@ -1,0 +1,1090 @@
+{
+  "Arachin.4a.en": {
+    "reason": "translation-layout",
+    "sheets": 4,
+    "stats": {
+      "gemara": 2065,
+      "rashi": 853,
+      "tosafot": 729,
+      "gemara@4b": 6
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 28,
+    "missing": 0,
+    "notes": 28,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.9996,
+    "failures": []
+  },
+  "Avodah Zarah.35b.ko": {
+    "reason": "translation-layout",
+    "sheets": 3,
+    "stats": {
+      "gemara": 505,
+      "rashi": 555,
+      "tosafot": 215,
+      "rabbeinuChananel": 428,
+      "gemara@36a": 4
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 40,
+    "missing": 0,
+    "notes": 40,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99443,
+    "failures": []
+  },
+  "Bava Batra.29a.yi": {
+    "reason": "translation-layout",
+    "sheets": 2,
+    "stats": {
+      "gemara": 571,
+      "rashi": 197,
+      "print.rashbam": 592,
+      "tosafot": 941,
+      "gemara@29b": 7
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 21,
+    "missing": 0,
+    "notes": 21,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.9994,
+    "failures": []
+  },
+  "Bava Kamma.82a.ru": {
+    "reason": "translation-layout",
+    "sheets": 2,
+    "stats": {
+      "gemara": 467,
+      "rashi": 241,
+      "tosafot": 922,
+      "gemara@82b": 5
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 82,
+    "missing": 0,
+    "notes": 82,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99964,
+    "failures": []
+  },
+  "Bava Metzia.4b.es": {
+    "reason": "translation-layout",
+    "sheets": 3,
+    "stats": {
+      "gemara": 610,
+      "rashi": 868,
+      "tosafot": 693,
+      "rabbeinuChananel": 780,
+      "gemara@5a": 7
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 24,
+    "missing": 0,
+    "notes": 24,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99954,
+    "failures": []
+  },
+  "Bechorot.2a.fr": {
+    "reason": "translation-layout",
+    "sheets": 2,
+    "stats": {
+      "gemara": 472,
+      "rashi": 738,
+      "tosafot": 1338,
+      "gemara@2b": 8
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 20,
+    "missing": 0,
+    "notes": 20,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99948,
+    "failures": []
+  },
+  "Beitzah.2a.en": {
+    "reason": "translation-layout",
+    "sheets": 3,
+    "stats": {
+      "gemara": 1168,
+      "rashi": 524,
+      "tosafot": 922,
+      "rabbeinuChananel": 266,
+      "gemara@2b": 7
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 46,
+    "missing": 0,
+    "notes": 47,
+    "duplicateNotes": 0,
+    "missingAnchors": 1,
+    "minScale": 0.99952,
+    "failures": []
+  },
+  "Berachot.20b.ko": {
+    "reason": "translation-layout",
+    "sheets": 3,
+    "stats": {
+      "gemara": 531,
+      "rashi": 495,
+      "tosafot": 429,
+      "gemara@21a": 4
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 95,
+    "missing": 0,
+    "notes": 95,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.98869,
+    "failures": []
+  },
+  "Chagigah.10a.yi": {
+    "reason": "translation-layout",
+    "sheets": 3,
+    "stats": {
+      "gemara": 656,
+      "rashi": 911,
+      "tosafot": 477,
+      "rabbeinuChananel": 1040,
+      "gemara@10b": 6
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 36,
+    "missing": 0,
+    "notes": 36,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99949,
+    "failures": []
+  },
+  "Chullin.27a.ru": {
+    "reason": "translation-layout",
+    "sheets": 2,
+    "stats": {
+      "gemara": 557,
+      "rashi": 783,
+      "tosafot": 496,
+      "gemara@27b": 3
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 36,
+    "missing": 0,
+    "notes": 36,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99964,
+    "failures": []
+  },
+  "Eiruvin.2a.es": {
+    "reason": "translation-layout",
+    "sheets": 2,
+    "stats": {
+      "gemara": 465,
+      "rashi": 668,
+      "tosafot": 557,
+      "gemara@2b": 8
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 30,
+    "missing": 0,
+    "notes": 30,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99959,
+    "failures": []
+  },
+  "Gittin.65a.fr": {
+    "reason": "translation-layout",
+    "sheets": 3,
+    "stats": {
+      "gemara": 697,
+      "rashi": 874,
+      "tosafot": 1061,
+      "gemara@65b": 7
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 81,
+    "missing": 0,
+    "notes": 81,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.9084,
+    "failures": []
+  },
+  "Horayot.4a.en": {
+    "reason": "translation-layout",
+    "sheets": 7,
+    "stats": {
+      "gemara": 2540,
+      "rashi": 1436,
+      "tosafot": 1059,
+      "rabbeinuChananel": 2380,
+      "gemara@4b": 7
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 23,
+    "missing": 0,
+    "notes": 23,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99951,
+    "failures": []
+  },
+  "Keritot.8b.ko": {
+    "reason": "translation-layout",
+    "sheets": 2,
+    "stats": {
+      "gemara": 471,
+      "rashi": 473,
+      "tosafot": 28,
+      "gemara@9a": 4
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 32,
+    "missing": 0,
+    "notes": 32,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99975,
+    "failures": []
+  },
+  "Ketubot.2a.yi": {
+    "reason": "translation-layout",
+    "sheets": 2,
+    "stats": {
+      "gemara": 451,
+      "rashi": 355,
+      "tosafot": 704,
+      "gemara@2b": 7
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 19,
+    "missing": 0,
+    "notes": 19,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99967,
+    "failures": []
+  },
+  "Kiddushin.56b.ru": {
+    "reason": "translation-layout",
+    "sheets": 2,
+    "stats": {
+      "gemara": 541,
+      "rashi": 605,
+      "tosafot": 582,
+      "gemara@57a": 6
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 74,
+    "missing": 0,
+    "notes": 74,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99957,
+    "failures": []
+  },
+  "Makkot.5b.es": {
+    "reason": "translation-layout",
+    "sheets": 3,
+    "stats": {
+      "gemara": 1009,
+      "rashi": 745,
+      "tosafot": 278,
+      "rabbeinuChananel": 434,
+      "gemara@6a": 7
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 43,
+    "missing": 0,
+    "notes": 43,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99962,
+    "failures": []
+  },
+  "Megillah.2a.fr": {
+    "reason": "translation-layout",
+    "sheets": 3,
+    "stats": {
+      "gemara": 996,
+      "rashi": 1309,
+      "rabbeinuChananel": 936,
+      "gemara@2b": 6
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 33,
+    "missing": 0,
+    "notes": 33,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99952,
+    "failures": []
+  },
+  "Meilah.2a.en": {
+    "reason": "translation-layout",
+    "sheets": 4,
+    "stats": {
+      "gemara": 1375,
+      "rashi": 1277,
+      "tosafot": 1202,
+      "gemara@2b": 7
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 7,
+    "missing": 0,
+    "notes": 7,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99951,
+    "failures": []
+  },
+  "Menachot.72b.ko": {
+    "reason": "translation-layout",
+    "sheets": 2,
+    "stats": {
+      "gemara": 600,
+      "rashi": 522,
+      "tosafot": 215,
+      "print.ktavYadRashi": 179,
+      "gemara@73a": 4
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 32,
+    "missing": 0,
+    "notes": 32,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99702,
+    "failures": []
+  },
+  "Moed Katan.17a.yi": {
+    "reason": "translation-layout",
+    "sheets": 3,
+    "stats": {
+      "gemara": 1252,
+      "rashi": 486,
+      "tosafot": 300,
+      "rabbeinuChananel": 1074,
+      "gemara@17b": 9
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 41,
+    "missing": 0,
+    "notes": 41,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99963,
+    "failures": []
+  },
+  "Nazir.33a.ru": {
+    "reason": "translation-layout",
+    "sheets": 1,
+    "stats": {
+      "gemara": 72,
+      "tosafot": 83,
+      "rashi": 67
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 0,
+    "missing": 0,
+    "notes": 0,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99976,
+    "failures": []
+  },
+  "Nedarim.2a.es": {
+    "reason": "translation-layout",
+    "sheets": 2,
+    "stats": {
+      "gemara": 73,
+      "rashi": 248,
+      "print.ran": 1019,
+      "tosafot": 1458,
+      "gemara@2b": 4
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 19,
+    "missing": 0,
+    "notes": 19,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99946,
+    "failures": []
+  },
+  "Niddah.66a.fr": {
+    "reason": "translation-layout",
+    "sheets": 2,
+    "stats": {
+      "gemara": 1149,
+      "rashi": 753,
+      "tosafot": 589,
+      "gemara@66b": 7
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 62,
+    "missing": 0,
+    "notes": 62,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99923,
+    "failures": []
+  },
+  "Pesachim.117a.en": {
+    "reason": "translation-layout",
+    "sheets": 3,
+    "stats": {
+      "gemara": 2259,
+      "rashi": 153,
+      "print.rashbam": 474,
+      "tosafot": 115,
+      "gemara@117b": 8
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 39,
+    "missing": 0,
+    "notes": 39,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99942,
+    "failures": []
+  },
+  "Rosh Hashanah.18a.ko": {
+    "reason": "translation-layout",
+    "sheets": 3,
+    "stats": {
+      "gemara": 567,
+      "rashi": 421,
+      "tosafot": 230,
+      "rabbeinuChananel": 321,
+      "gemara@18b": 5
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 31,
+    "missing": 0,
+    "notes": 31,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.98942,
+    "failures": []
+  },
+  "Sanhedrin.2a.yi": {
+    "reason": "translation-layout",
+    "sheets": 2,
+    "stats": {
+      "gemara": 554,
+      "rashi": 1114,
+      "tosafot": 201,
+      "rabbeinuChananel": 49,
+      "gemara@2b": 9
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 68,
+    "missing": 0,
+    "notes": 68,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99954,
+    "failures": []
+  },
+  "Shabbat.119b.ru": {
+    "reason": "translation-layout",
+    "sheets": 3,
+    "stats": {
+      "gemara": 1041,
+      "rashi": 330,
+      "tosafot": 140,
+      "gemara@120a": 5
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 95,
+    "missing": 0,
+    "notes": 95,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99956,
+    "failures": []
+  },
+  "Shekalim.3a.es": {
+    "reason": "translation-layout",
+    "sheets": 3,
+    "stats": {
+      "gemara": 903,
+      "rashi": 1435,
+      "tosafot": 2200,
+      "gemara@3b": 10
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 0,
+    "missing": 0,
+    "notes": 0,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99941,
+    "failures": []
+  },
+  "Shevuot.19b.fr": {
+    "reason": "translation-layout",
+    "sheets": 3,
+    "stats": {
+      "gemara": 740,
+      "rashi": 892,
+      "tosafot": 597,
+      "rabbeinuChananel": 707,
+      "gemara@20a": 7
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 19,
+    "missing": 0,
+    "notes": 19,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99949,
+    "failures": []
+  },
+  "Sotah.2a.en": {
+    "reason": "translation-layout",
+    "sheets": 2,
+    "stats": {
+      "gemara": 1589,
+      "rashi": 25,
+      "tosafot": 138,
+      "gemara@2b": 5
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 40,
+    "missing": 0,
+    "notes": 40,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99957,
+    "failures": []
+  },
+  "Sukkah.46a.ko": {
+    "reason": "translation-layout",
+    "sheets": 2,
+    "stats": {
+      "gemara": 535,
+      "rashi": 398,
+      "tosafot": 355,
+      "rabbeinuChananel": 318,
+      "gemara@46b": 7
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 72,
+    "missing": 0,
+    "notes": 72,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.98836,
+    "failures": []
+  },
+  "Taanit.21a.yi": {
+    "reason": "translation-layout",
+    "sheets": 3,
+    "stats": {
+      "gemara": 1351,
+      "rashi": 677,
+      "tosafot": 43,
+      "rabbeinuChananel": 822,
+      "gemara@21b": 9
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 25,
+    "missing": 0,
+    "notes": 25,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99965,
+    "failures": []
+  },
+  "Temurah.14a.ru": {
+    "reason": "translation-layout",
+    "sheets": 2,
+    "stats": {
+      "gemara": 672,
+      "rashi": 822,
+      "tosafot": 107,
+      "gemara@14b": 4
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 33,
+    "missing": 0,
+    "notes": 33,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99957,
+    "failures": []
+  },
+  "Yevamot.2a.es": {
+    "reason": "translation-layout",
+    "sheets": 2,
+    "stats": {
+      "gemara": 93,
+      "rashi": 452,
+      "tosafot": 1541,
+      "gemara@2b": 6
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 9,
+    "missing": 0,
+    "notes": 10,
+    "duplicateNotes": 0,
+    "missingAnchors": 1,
+    "minScale": 0.99961,
+    "failures": []
+  },
+  "Yoma.86b.fr": {
+    "reason": "translation-layout",
+    "sheets": 3,
+    "stats": {
+      "gemara": 1457,
+      "rashi": 794,
+      "rabbeinuChananel": 688,
+      "gemara@87a": 7
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 63,
+    "missing": 0,
+    "notes": 63,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99943,
+    "failures": []
+  },
+  "Zevachim.4a.en": {
+    "reason": "translation-layout",
+    "sheets": 4,
+    "stats": {
+      "gemara": 1993,
+      "rashi": 1022,
+      "tosafot": 741,
+      "gemara@4b": 5
+    },
+    "gaps": 0,
+    "collisions": 0,
+    "offSheet": 0,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "keys": 13,
+    "missing": 0,
+    "notes": 13,
+    "duplicateNotes": 0,
+    "missingAnchors": 0,
+    "minScale": 0.99954,
+    "failures": []
+  }
+}

@@ -1,0 +1,2355 @@
+{
+  "10a": {
+    "after": [
+      "d430c565e23312389e41697ba01d0a40ea2e394ccfe8b949322c2580506ef94e",
+      "6cd27cac5d735c7c77742a7fb8f373b47ea94148641a10ea328c3310ab617972"
+    ],
+    "before": [
+      "d430c565e23312389e41697ba01d0a40ea2e394ccfe8b949322c2580506ef94e",
+      "6cd27cac5d735c7c77742a7fb8f373b47ea94148641a10ea328c3310ab617972"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 52,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 3060
+    }
+  },
+  "10b": {
+    "after": [
+      "4bc9d6aca042605d93511755d13644b5e5f0cda4a4246b66a15c54ac6f5fe75f",
+      "096b8d8a1c657452e4b1a687f67b34efab9f6130d0b1aeb5288a5ceea06a6a35"
+    ],
+    "before": [
+      "4bc9d6aca042605d93511755d13644b5e5f0cda4a4246b66a15c54ac6f5fe75f",
+      "096b8d8a1c657452e4b1a687f67b34efab9f6130d0b1aeb5288a5ceea06a6a35"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 82,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 3179
+    }
+  },
+  "11a": {
+    "after": [
+      "0e2fc000a27600952806c4f6454fdacbdf13be7cdb8c79b70f56324f5f894e50"
+    ],
+    "before": [
+      "0e2fc000a27600952806c4f6454fdacbdf13be7cdb8c79b70f56324f5f894e50"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 39,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2722
+    }
+  },
+  "11b": {
+    "after": [
+      "599952f6fa25c10c78bd7224de75d888b6be1877339b17aad9f68890c07f942b"
+    ],
+    "before": [
+      "599952f6fa25c10c78bd7224de75d888b6be1877339b17aad9f68890c07f942b"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 43,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2329
+    }
+  },
+  "12a": {
+    "after": [
+      "0929a0aa610c682d5e2d0da9fda8f4da1cacd597c905e5b06cf809abedabcb45"
+    ],
+    "before": [
+      "0929a0aa610c682d5e2d0da9fda8f4da1cacd597c905e5b06cf809abedabcb45"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 43,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2779
+    }
+  },
+  "12b": {
+    "after": [
+      "fcedbfab2935adbd99d73a64b6ab7671c5b69d80ce101b1a0439823a7f508387",
+      "3d3240c6e98a21b23cd3144a4a9da0525242d331fa4af90de527fc71a193b137"
+    ],
+    "before": [
+      "fcedbfab2935adbd99d73a64b6ab7671c5b69d80ce101b1a0439823a7f508387",
+      "3d3240c6e98a21b23cd3144a4a9da0525242d331fa4af90de527fc71a193b137"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 64,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2742
+    }
+  },
+  "13a": {
+    "after": [
+      "c892b4f108c0027b5745dfdef14f5872e2c488f718295a018f2dc10b5471e77b"
+    ],
+    "before": [
+      "c892b4f108c0027b5745dfdef14f5872e2c488f718295a018f2dc10b5471e77b"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 56,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2901
+    }
+  },
+  "13b": {
+    "after": [
+      "354375a270f9a723172d44d03dcd3ddb655b92cc9e5a0996756a6919933002dc"
+    ],
+    "before": [
+      "354375a270f9a723172d44d03dcd3ddb655b92cc9e5a0996756a6919933002dc"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 41,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2635
+    }
+  },
+  "14a": {
+    "after": [
+      "12eddfb255cb70be44bcdb047649d5edd84771078f016788aacd9f8fa520b4b4"
+    ],
+    "before": [
+      "12eddfb255cb70be44bcdb047649d5edd84771078f016788aacd9f8fa520b4b4"
+    ],
+    "study": {
+      "counters": [],
+      "notes": 54,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 1,
+      "words": 2215
+    }
+  },
+  "14b": {
+    "after": [
+      "71e76bf73541d46ca451817439752216f0f50300a349951a73a26bc42b04ac53"
+    ],
+    "before": [
+      "71e76bf73541d46ca451817439752216f0f50300a349951a73a26bc42b04ac53"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 50,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2287
+    }
+  },
+  "15a": {
+    "after": [
+      "1942ed29e098a664c68fd69cad90cd26c10c1f5826403282715aa088beb5b317"
+    ],
+    "before": [
+      "1942ed29e098a664c68fd69cad90cd26c10c1f5826403282715aa088beb5b317"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 53,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2513
+    }
+  },
+  "15b": {
+    "after": [
+      "aa888c9a9acaceaa7227c69477acfb61cacd325fe85312991db39a2fc4eb5144"
+    ],
+    "before": [
+      "aa888c9a9acaceaa7227c69477acfb61cacd325fe85312991db39a2fc4eb5144"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 27,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2625
+    }
+  },
+  "16a": {
+    "after": [
+      "9c03955657c8977a1986f5808bf679ae87ef5ab377fd2636b5114c210fd6c6ca"
+    ],
+    "before": [
+      "9c03955657c8977a1986f5808bf679ae87ef5ab377fd2636b5114c210fd6c6ca"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 45,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2311
+    }
+  },
+  "16b": {
+    "after": [
+      "acf867137a6257eec8d27501707fdd38250680899e64dbf2421126950d751420"
+    ],
+    "before": [
+      "acf867137a6257eec8d27501707fdd38250680899e64dbf2421126950d751420"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 39,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2431
+    }
+  },
+  "17a": {
+    "after": [
+      "4550b22076b8bc85c9d841c125b895c0974d9559f60e5fcb279e61d9cb45cbb2"
+    ],
+    "before": [
+      "4550b22076b8bc85c9d841c125b895c0974d9559f60e5fcb279e61d9cb45cbb2"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 44,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2227
+    }
+  },
+  "17b": {
+    "after": [
+      "adb55a464954c8b58c6437bc601ad9fa951acf9ddde5667e6220d4f139d6697f"
+    ],
+    "before": [
+      "adb55a464954c8b58c6437bc601ad9fa951acf9ddde5667e6220d4f139d6697f"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 54,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2398
+    }
+  },
+  "18a": {
+    "after": [
+      "fa829d6cc3494cb21500388d4d918eb989db3f5b05214a1be51446180e241dc2"
+    ],
+    "before": [
+      "fa829d6cc3494cb21500388d4d918eb989db3f5b05214a1be51446180e241dc2"
+    ],
+    "study": {
+      "counters": [],
+      "notes": 58,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 1,
+      "words": 1971
+    }
+  },
+  "18b": {
+    "after": [
+      "4613f3bc18df479fb8502b05d3492de1527a7a1ca69d162b869dcaaecd603555"
+    ],
+    "before": [
+      "4613f3bc18df479fb8502b05d3492de1527a7a1ca69d162b869dcaaecd603555"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 15,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2533
+    }
+  },
+  "19a": {
+    "after": [
+      "c97adf64ff8c7e506a447865d40937fe9d5e2edad1dff8cdf9290db5d795c327"
+    ],
+    "before": [
+      "c97adf64ff8c7e506a447865d40937fe9d5e2edad1dff8cdf9290db5d795c327"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 66,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2720
+    }
+  },
+  "19b": {
+    "after": [
+      "4cc83179027c0dcaedb5f2ab24010476926fbfcde4c51e8ad04222667fa42104"
+    ],
+    "before": [
+      "4cc83179027c0dcaedb5f2ab24010476926fbfcde4c51e8ad04222667fa42104"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 67,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2896
+    }
+  },
+  "20a": {
+    "after": [
+      "d26399e732ca7d643dcc15b6dee3191450185c937b3e5aa12c573f109669fa1c"
+    ],
+    "before": [
+      "d26399e732ca7d643dcc15b6dee3191450185c937b3e5aa12c573f109669fa1c"
+    ],
+    "study": {
+      "counters": [],
+      "notes": 28,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 1,
+      "words": 1834
+    }
+  },
+  "20b": {
+    "after": [
+      "baee47d5370626619ab8b22d99b7a5d3f5d172d0de1f18195b1508d9f3d5473b",
+      "fce9fb339ecaf3ed8ba961277521515f425d09a74d535e2b297fa7276ac80048"
+    ],
+    "before": [
+      "baee47d5370626619ab8b22d99b7a5d3f5d172d0de1f18195b1508d9f3d5473b",
+      "fce9fb339ecaf3ed8ba961277521515f425d09a74d535e2b297fa7276ac80048"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 95,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2592
+    }
+  },
+  "21a": {
+    "after": [
+      "7bab45d2f05999716aae3467230dd970bf6ea365f086c0dbf1f0b09bf3ebbe69"
+    ],
+    "before": [
+      "7bab45d2f05999716aae3467230dd970bf6ea365f086c0dbf1f0b09bf3ebbe69"
+    ],
+    "study": {
+      "counters": [],
+      "notes": 46,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 1,
+      "words": 2214
+    }
+  },
+  "21b": {
+    "after": [
+      "fa3c54e66254de8f3accbebc9979ca4b558ce39fa8d070d1622ac7b0642e42da"
+    ],
+    "before": [
+      "fa3c54e66254de8f3accbebc9979ca4b558ce39fa8d070d1622ac7b0642e42da"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 46,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2611
+    }
+  },
+  "22a": {
+    "after": [
+      "7d7696a0f6699585f178d5771ca2bdcb58c618e09586e25bf10476b625733322"
+    ],
+    "before": [
+      "7d7696a0f6699585f178d5771ca2bdcb58c618e09586e25bf10476b625733322"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 65,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2747
+    }
+  },
+  "22b": {
+    "after": [
+      "373a26ee8bb4b6b85ec49ada27e7d68b24bbb559b12bb04a2fd3905717b70b59"
+    ],
+    "before": [
+      "373a26ee8bb4b6b85ec49ada27e7d68b24bbb559b12bb04a2fd3905717b70b59"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 26,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2294
+    }
+  },
+  "23a": {
+    "after": [
+      "114a755e6071d90332066fc19a543f818ffb3c572b9a745cd3d8f53069af13a7"
+    ],
+    "before": [
+      "114a755e6071d90332066fc19a543f818ffb3c572b9a745cd3d8f53069af13a7"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 29,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2433
+    }
+  },
+  "23b": {
+    "after": [
+      "01f0ae19257ceee5d360d5e21764c46a71d2e38c92dbdf4c4532f62d32301581"
+    ],
+    "before": [
+      "01f0ae19257ceee5d360d5e21764c46a71d2e38c92dbdf4c4532f62d32301581"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 35,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2508
+    }
+  },
+  "24a": {
+    "after": [
+      "176cfd374c7e51d051cbb94e9719fd0e95cffa88275eeb4db45b617ea68783ba",
+      "f59597054cd178e3c5752a26b4df7189e60f519f322a6a897a555c2bdab09093"
+    ],
+    "before": [
+      "176cfd374c7e51d051cbb94e9719fd0e95cffa88275eeb4db45b617ea68783ba",
+      "f59597054cd178e3c5752a26b4df7189e60f519f322a6a897a555c2bdab09093"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 83,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2502
+    }
+  },
+  "24b": {
+    "after": [
+      "18f037fa542658b92cad57be9557409eefd4fb65a47bed5dcc3b1c8a3c22e248"
+    ],
+    "before": [
+      "18f037fa542658b92cad57be9557409eefd4fb65a47bed5dcc3b1c8a3c22e248"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 60,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2355
+    }
+  },
+  "25a": {
+    "after": [
+      "67670222e245e75a3fbe6ebc7034703052db387b66c2fa69fa15febe104d1648"
+    ],
+    "before": [
+      "67670222e245e75a3fbe6ebc7034703052db387b66c2fa69fa15febe104d1648"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 49,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 3046
+    }
+  },
+  "25b": {
+    "after": [
+      "2d2bfc6fbe20664a25315d0130498aef79690100fb539aabedd9d2fbb5a99637"
+    ],
+    "before": [
+      "2d2bfc6fbe20664a25315d0130498aef79690100fb539aabedd9d2fbb5a99637"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 60,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2771
+    }
+  },
+  "26a": {
+    "after": [
+      "1a9130a02ab3cc316e881cbadfdda00ab97a7f14025f56da18fc797302d8ee6c"
+    ],
+    "before": [
+      "1a9130a02ab3cc316e881cbadfdda00ab97a7f14025f56da18fc797302d8ee6c"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 54,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2502
+    }
+  },
+  "26b": {
+    "after": [
+      "e4e40f2696153e4742e7a83c1df9a5c9d3b8de59475b0c9a2e6a22c438c8a40b"
+    ],
+    "before": [
+      "e4e40f2696153e4742e7a83c1df9a5c9d3b8de59475b0c9a2e6a22c438c8a40b"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 51,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2309
+    }
+  },
+  "27a": {
+    "after": [
+      "36c9ee93bcd9deb64e9751b61c71731c2bc55a9e8fc57098423c25dc3cb86c7a"
+    ],
+    "before": [
+      "36c9ee93bcd9deb64e9751b61c71731c2bc55a9e8fc57098423c25dc3cb86c7a"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 47,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2665
+    }
+  },
+  "27b": {
+    "after": [
+      "b4d0a962c290118621031eebc48a0f2a9d8ae180c81c3f867a7f6cb222abf159"
+    ],
+    "before": [
+      "b4d0a962c290118621031eebc48a0f2a9d8ae180c81c3f867a7f6cb222abf159"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 58,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2464
+    }
+  },
+  "28a": {
+    "after": [
+      "77f2e1842ee6c8cb99d3c149722351a4818886dd2a65b65cd6a3f6aee7e1a716"
+    ],
+    "before": [
+      "77f2e1842ee6c8cb99d3c149722351a4818886dd2a65b65cd6a3f6aee7e1a716"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 46,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 3021
+    }
+  },
+  "28b": {
+    "after": [
+      "b14d7f32fa52a8f62b0a3095305dd46cb24751b6f4131284db85f8f7f31f2274"
+    ],
+    "before": [
+      "b14d7f32fa52a8f62b0a3095305dd46cb24751b6f4131284db85f8f7f31f2274"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 60,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2673
+    }
+  },
+  "29a": {
+    "after": [
+      "0ace049616ec468c56a1d502932e7b61763b94aa4d1ae27fd5a53ed84e547c9b"
+    ],
+    "before": [
+      "0ace049616ec468c56a1d502932e7b61763b94aa4d1ae27fd5a53ed84e547c9b"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 38,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2630
+    }
+  },
+  "29b": {
+    "after": [
+      "762a347c80304d567dfc8055051cfe7b64c5acf7db96b36b713e8d221c571ba5"
+    ],
+    "before": [
+      "762a347c80304d567dfc8055051cfe7b64c5acf7db96b36b713e8d221c571ba5"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 36,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2248
+    }
+  },
+  "2a": {
+    "after": [
+      "a5be7dc382c2a98e7f5882a2b6f0a9e8bdb7670c45a71315adc1aa53ddd9e8e9"
+    ],
+    "before": [
+      "a5be7dc382c2a98e7f5882a2b6f0a9e8bdb7670c45a71315adc1aa53ddd9e8e9"
+    ],
+    "study": {
+      "counters": [],
+      "notes": 44,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 1,
+      "words": 2134
+    }
+  },
+  "2b": {
+    "after": [
+      "16193c6caa40b2f9e4cf7294bdd6f1d6c5e9b2731e05bcd9483aff14218d54de"
+    ],
+    "before": [
+      "16193c6caa40b2f9e4cf7294bdd6f1d6c5e9b2731e05bcd9483aff14218d54de"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 13,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2455
+    }
+  },
+  "30a": {
+    "after": [
+      "5c43808e30dbb52223345159a003d92fee8dc1add98ea4a3b136ca25c611f487"
+    ],
+    "before": [
+      "5c43808e30dbb52223345159a003d92fee8dc1add98ea4a3b136ca25c611f487"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 47,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2580
+    }
+  },
+  "30b": {
+    "after": [
+      "004e5e12a94ec9af5013532798bdf5a1416dfca70f572347c54a77fa34780000"
+    ],
+    "before": [
+      "004e5e12a94ec9af5013532798bdf5a1416dfca70f572347c54a77fa34780000"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 61,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2644
+    }
+  },
+  "31a": {
+    "after": [
+      "d0cede64863ce03d2e212059e4d4f2634bdcc656375c83da669e0626513e4d2a"
+    ],
+    "before": [
+      "d0cede64863ce03d2e212059e4d4f2634bdcc656375c83da669e0626513e4d2a"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 87,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2988
+    }
+  },
+  "31b": {
+    "after": [
+      "9d23696e3f3193cb1ed32e0e37aba7e7e9c78b3ff2e6087874db43a10de5fd63"
+    ],
+    "before": [
+      "9d23696e3f3193cb1ed32e0e37aba7e7e9c78b3ff2e6087874db43a10de5fd63"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 61,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2834
+    }
+  },
+  "32a": {
+    "after": [
+      "2451724cb8af36670434362d40e284deff2d6bf8c92576988ad3cf4acd5f2c40",
+      "ae65e0e7216a2d2e00f2412b08d61c0c80edee06e9d5148b3390285991d1da20"
+    ],
+    "before": [
+      "2451724cb8af36670434362d40e284deff2d6bf8c92576988ad3cf4acd5f2c40",
+      "ae65e0e7216a2d2e00f2412b08d61c0c80edee06e9d5148b3390285991d1da20"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 45,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2938
+    }
+  },
+  "32b": {
+    "after": [
+      "d817fb9e05917eca850efb7b47efb4d97b07020ca2da9766b30e7f3614ed5783",
+      "7ba71183ee5209ceb490156bd4c2d739c06b0b8dc1d6ce7f7e212d1fcfaae23e"
+    ],
+    "before": [
+      "d817fb9e05917eca850efb7b47efb4d97b07020ca2da9766b30e7f3614ed5783",
+      "7ba71183ee5209ceb490156bd4c2d739c06b0b8dc1d6ce7f7e212d1fcfaae23e"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 70,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2628
+    }
+  },
+  "33a": {
+    "after": [
+      "f34e8c80e70405b1a19740e6721ca9c4c769e371477dccfdcd2033e7575853c5"
+    ],
+    "before": [
+      "f34e8c80e70405b1a19740e6721ca9c4c769e371477dccfdcd2033e7575853c5"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 73,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2875
+    }
+  },
+  "33b": {
+    "after": [
+      "8b3e10339476945d0dcb215b41d52e299e7f4393001c0a57532e635cb39ceb3b"
+    ],
+    "before": [
+      "8b3e10339476945d0dcb215b41d52e299e7f4393001c0a57532e635cb39ceb3b"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 47,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2744
+    }
+  },
+  "34a": {
+    "after": [
+      "cf8cec4eccf324dc7fc8535abd92124d98974d804826737fa585a4441740cc95"
+    ],
+    "before": [
+      "cf8cec4eccf324dc7fc8535abd92124d98974d804826737fa585a4441740cc95"
+    ],
+    "study": {
+      "counters": [],
+      "notes": 55,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 1,
+      "words": 2133
+    }
+  },
+  "34b": {
+    "after": [
+      "973a323dec848381b27b8ed475f08cbf15de20c8809a732cfc8f065a757d0fcb"
+    ],
+    "before": [
+      "973a323dec848381b27b8ed475f08cbf15de20c8809a732cfc8f065a757d0fcb"
+    ],
+    "study": {
+      "counters": [],
+      "notes": 0,
+      "ready": true,
+      "reason": "profile-uncertified",
+      "sheets": 1,
+      "words": 0
+    }
+  },
+  "35a": {
+    "after": [
+      "0c7a1292af1ff1c5179080645109ba63247031a4d763a08f7d83419466dc8010"
+    ],
+    "before": [
+      "0c7a1292af1ff1c5179080645109ba63247031a4d763a08f7d83419466dc8010"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 84,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2717
+    }
+  },
+  "35b": {
+    "after": [
+      "7586b13786c97d0507c44e819869d723e34f301054eedf09f276138ba6bf0501",
+      "49f91f6e901c75e1d5d0aad96bee5020e8049e7761419dea250589e1ac8e074b"
+    ],
+    "before": [
+      "7586b13786c97d0507c44e819869d723e34f301054eedf09f276138ba6bf0501",
+      "49f91f6e901c75e1d5d0aad96bee5020e8049e7761419dea250589e1ac8e074b"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 74,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2803
+    }
+  },
+  "36a": {
+    "after": [
+      "8f2655d5d9aec4f1be5c97365cafddec441aed2a90a73d3beb0c4f1db3329a0f"
+    ],
+    "before": [
+      "8f2655d5d9aec4f1be5c97365cafddec441aed2a90a73d3beb0c4f1db3329a0f"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 60,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2832
+    }
+  },
+  "36b": {
+    "after": [
+      "d6421aa9d595ac8eca85435bafc1d9b10f671b53bc7f9a9897751a751b6033a9"
+    ],
+    "before": [
+      "d6421aa9d595ac8eca85435bafc1d9b10f671b53bc7f9a9897751a751b6033a9"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 51,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2665
+    }
+  },
+  "37a": {
+    "after": [
+      "8b75a99f162aa060276ee2492b13f7f58067ac41dd574169061a2592c298f33c"
+    ],
+    "before": [
+      "8b75a99f162aa060276ee2492b13f7f58067ac41dd574169061a2592c298f33c"
+    ],
+    "study": {
+      "counters": [],
+      "notes": 28,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 1,
+      "words": 2186
+    }
+  },
+  "37b": {
+    "after": [
+      "c335dcf914b386240219142e3e7fa051b4949bcd5116f4ed7a37fa0b70c71fdb"
+    ],
+    "before": [
+      "c335dcf914b386240219142e3e7fa051b4949bcd5116f4ed7a37fa0b70c71fdb"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 36,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2478
+    }
+  },
+  "38a": {
+    "after": [
+      "f8838b34b16955fc29fe3fb5aaf4eba71b0ef7f03b1d8701638adc59ef8393d7"
+    ],
+    "before": [
+      "f8838b34b16955fc29fe3fb5aaf4eba71b0ef7f03b1d8701638adc59ef8393d7"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 49,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2245
+    }
+  },
+  "38b": {
+    "after": [
+      "f1fc2822762fbaa11ee9dc0bad2eb8a964215348d5f35cd1064d294c8286d280"
+    ],
+    "before": [
+      "f1fc2822762fbaa11ee9dc0bad2eb8a964215348d5f35cd1064d294c8286d280"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 36,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2297
+    }
+  },
+  "39a": {
+    "after": [
+      "97350f2c6b6d339a15ae9166d1a9e2738cdc2921ad02b6c4adda1b9c504a8abe"
+    ],
+    "before": [
+      "97350f2c6b6d339a15ae9166d1a9e2738cdc2921ad02b6c4adda1b9c504a8abe"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 28,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2357
+    }
+  },
+  "39b": {
+    "after": [
+      "600143af7907912d106fe5be5001688b12218b60639f4858488132aec734096c"
+    ],
+    "before": [
+      "600143af7907912d106fe5be5001688b12218b60639f4858488132aec734096c"
+    ],
+    "study": {
+      "counters": [],
+      "notes": 40,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 1,
+      "words": 2092
+    }
+  },
+  "3a": {
+    "after": [
+      "bb8d73b8e4fe639b918405aa2afe270d8114b8566380311c2f74cf3e602f7715"
+    ],
+    "before": [
+      "bb8d73b8e4fe639b918405aa2afe270d8114b8566380311c2f74cf3e602f7715"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 30,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2252
+    }
+  },
+  "3b": {
+    "after": [
+      "ed06e1a9c8f4faa890e1527842a4f152f647032acd0d5243ff4c10c34943ea7e"
+    ],
+    "before": [
+      "ed06e1a9c8f4faa890e1527842a4f152f647032acd0d5243ff4c10c34943ea7e"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 32,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2762
+    }
+  },
+  "40a": {
+    "after": [
+      "4760258156845550d378ee987b2690e063ba203939739cbbf41c6e31582f1706"
+    ],
+    "before": [
+      "4760258156845550d378ee987b2690e063ba203939739cbbf41c6e31582f1706"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 82,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2565
+    }
+  },
+  "40b": {
+    "after": [
+      "799baf9a03d048371590e43cc6844daec88da1f4243ccd8c70e860c23d676c54"
+    ],
+    "before": [
+      "799baf9a03d048371590e43cc6844daec88da1f4243ccd8c70e860c23d676c54"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 71,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2687
+    }
+  },
+  "41a": {
+    "after": [
+      "f0786bcc5e11b06f2b0a5f23177c21443899a9c434dcd735038248f8c1ff6d18"
+    ],
+    "before": [
+      "f0786bcc5e11b06f2b0a5f23177c21443899a9c434dcd735038248f8c1ff6d18"
+    ],
+    "study": {
+      "counters": [],
+      "notes": 27,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 1,
+      "words": 2212
+    }
+  },
+  "41b": {
+    "after": [
+      "c801570073d61987a758b1109cd9dbf82a231f918168e5b3d7c20f70f4e7ab09"
+    ],
+    "before": [
+      "c801570073d61987a758b1109cd9dbf82a231f918168e5b3d7c20f70f4e7ab09"
+    ],
+    "study": {
+      "counters": [],
+      "notes": 41,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 1,
+      "words": 2015
+    }
+  },
+  "42a": {
+    "after": [
+      "5542fbc2461a9b3240182324ddab1462a15edc6dc606f788f58416c33261c06a"
+    ],
+    "before": [
+      "5542fbc2461a9b3240182324ddab1462a15edc6dc606f788f58416c33261c06a"
+    ],
+    "study": {
+      "counters": [],
+      "notes": 53,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 1,
+      "words": 1932
+    }
+  },
+  "42b": {
+    "after": [
+      "30ab4e9d5ec85c2822a39a885aaee6b93f782b07dd664836ec33e804fc3a6104"
+    ],
+    "before": [
+      "30ab4e9d5ec85c2822a39a885aaee6b93f782b07dd664836ec33e804fc3a6104"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 21,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2732
+    }
+  },
+  "43a": {
+    "after": [
+      "c5aecacdf3095da7334d4afdfc164a918e3f40be3829cf200be6a7c670bea7a6"
+    ],
+    "before": [
+      "c5aecacdf3095da7334d4afdfc164a918e3f40be3829cf200be6a7c670bea7a6"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 37,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2380
+    }
+  },
+  "43b": {
+    "after": [
+      "e5ef23a04f94e8f9152f3d1918282691dc50f247529cc76f33109ea894e483f4"
+    ],
+    "before": [
+      "e5ef23a04f94e8f9152f3d1918282691dc50f247529cc76f33109ea894e483f4"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 66,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2638
+    }
+  },
+  "44a": {
+    "after": [
+      "ce62409ff65b064e637f04768db0a23aaa13f696bdc82917627c299619fafd10"
+    ],
+    "before": [
+      "ce62409ff65b064e637f04768db0a23aaa13f696bdc82917627c299619fafd10"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 42,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2414
+    }
+  },
+  "44b": {
+    "after": [
+      "78e2a162e24a38712757a22c8652d61d27e9d631efbb6e2b66278b638cc3942c"
+    ],
+    "before": [
+      "78e2a162e24a38712757a22c8652d61d27e9d631efbb6e2b66278b638cc3942c"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 31,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2473
+    }
+  },
+  "45a": {
+    "after": [
+      "caf44c824bef72a3c87cd7371e6501250416104632fb630a4f657d98d1b4064c"
+    ],
+    "before": [
+      "caf44c824bef72a3c87cd7371e6501250416104632fb630a4f657d98d1b4064c"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 66,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2085
+    }
+  },
+  "45b": {
+    "after": [
+      "4663fd291a118e2525e882ae7ebe3b1d6071f763aba97561724391fdf6f207a6"
+    ],
+    "before": [
+      "4663fd291a118e2525e882ae7ebe3b1d6071f763aba97561724391fdf6f207a6"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 55,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2329
+    }
+  },
+  "46a": {
+    "after": [
+      "f4145c2e8d8b533106fe6d4e13c5460059bb5636be6dbd2f91ed2e38d909fa42"
+    ],
+    "before": [
+      "f4145c2e8d8b533106fe6d4e13c5460059bb5636be6dbd2f91ed2e38d909fa42"
+    ],
+    "study": {
+      "counters": [],
+      "notes": 28,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 1,
+      "words": 2018
+    }
+  },
+  "46b": {
+    "after": [
+      "73b1555e31e109be0296071c8a8bf8e2b7d9d50e9de33c3ccec20ffadc5918f1"
+    ],
+    "before": [
+      "73b1555e31e109be0296071c8a8bf8e2b7d9d50e9de33c3ccec20ffadc5918f1"
+    ],
+    "study": {
+      "counters": [],
+      "notes": 30,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 1,
+      "words": 2067
+    }
+  },
+  "47a": {
+    "after": [
+      "2f236ac2f7cf54b10b4a7214d4d1e9f6117478c99f7a9279612c29930c3e5b7b"
+    ],
+    "before": [
+      "2f236ac2f7cf54b10b4a7214d4d1e9f6117478c99f7a9279612c29930c3e5b7b"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 65,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2297
+    }
+  },
+  "47b": {
+    "after": [
+      "07d6476ac275f5ac0aca4a281c1726f9b3f3e9c4f7d3c982595be5c14724327f"
+    ],
+    "before": [
+      "07d6476ac275f5ac0aca4a281c1726f9b3f3e9c4f7d3c982595be5c14724327f"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 63,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2758
+    }
+  },
+  "48a": {
+    "after": [
+      "69fba15943494fb06e3bf6d9b30488ac2901046d82467c6456314e55f38ec9f3"
+    ],
+    "before": [
+      "69fba15943494fb06e3bf6d9b30488ac2901046d82467c6456314e55f38ec9f3"
+    ],
+    "study": {
+      "counters": [],
+      "notes": 21,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 1,
+      "words": 2236
+    }
+  },
+  "48b": {
+    "after": [
+      "50309d8ed8cb2ac429d86cd66231395c1adee4e50aa2d5aefb65cfb3b6bf2386"
+    ],
+    "before": [
+      "50309d8ed8cb2ac429d86cd66231395c1adee4e50aa2d5aefb65cfb3b6bf2386"
+    ],
+    "study": {
+      "counters": [],
+      "notes": 51,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 1,
+      "words": 1940
+    }
+  },
+  "49a": {
+    "after": [
+      "4d23e740bf932046a49c8054018e57aebbcd132cb0086a7edaa43080b135ff88"
+    ],
+    "before": [
+      "4d23e740bf932046a49c8054018e57aebbcd132cb0086a7edaa43080b135ff88"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 38,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2537
+    }
+  },
+  "49b": {
+    "after": [
+      "ff9bc7f91ab34c79d43e93930831b022f1779f847bb5b47535ae3463f40e3ea8"
+    ],
+    "before": [
+      "ff9bc7f91ab34c79d43e93930831b022f1779f847bb5b47535ae3463f40e3ea8"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 44,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2395
+    }
+  },
+  "4a": {
+    "after": [
+      "41560b482ad5b9010a64ca0bda53a5ec3e355159a658b66180a8d816156d6010"
+    ],
+    "before": [
+      "41560b482ad5b9010a64ca0bda53a5ec3e355159a658b66180a8d816156d6010"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 32,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2429
+    }
+  },
+  "4b": {
+    "after": [
+      "3cc0fcd0ed91759bd1c54de766f7d7c7d5b0346fa92901512287b65695ebf691",
+      "116bfdb92bf888c6fa6450764cda4073a0b031f98b14ea417c113a43b3878166"
+    ],
+    "before": [
+      "3cc0fcd0ed91759bd1c54de766f7d7c7d5b0346fa92901512287b65695ebf691",
+      "116bfdb92bf888c6fa6450764cda4073a0b031f98b14ea417c113a43b3878166"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 78,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2731
+    }
+  },
+  "50a": {
+    "after": [
+      "14224123b21d793dafc20665edc48d2df93af9a510eeadabd75b7fb7e86fdf80"
+    ],
+    "before": [
+      "14224123b21d793dafc20665edc48d2df93af9a510eeadabd75b7fb7e86fdf80"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 43,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2880
+    }
+  },
+  "50b": {
+    "after": [
+      "367b651cd02678a3a0efa2acfadb605cf03c2057e97cad93fddff7446deec486"
+    ],
+    "before": [
+      "367b651cd02678a3a0efa2acfadb605cf03c2057e97cad93fddff7446deec486"
+    ],
+    "study": {
+      "counters": [],
+      "notes": 26,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 1,
+      "words": 2171
+    }
+  },
+  "51a": {
+    "after": [
+      "c2ec7cf77339b6240db09ea24f3826548a8df9bdd30038af0104b60305dda121"
+    ],
+    "before": [
+      "c2ec7cf77339b6240db09ea24f3826548a8df9bdd30038af0104b60305dda121"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 42,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2349
+    }
+  },
+  "51b": {
+    "after": [
+      "e5514c9df5d6b42591abb5c38e07f734b15a62ab5bff0893f444acb60069e8d3"
+    ],
+    "before": [
+      "e5514c9df5d6b42591abb5c38e07f734b15a62ab5bff0893f444acb60069e8d3"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 66,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2273
+    }
+  },
+  "52a": {
+    "after": [
+      "6c5a94eca4b93b8e3de31780f550fab5fb9d982fd479a5cd869e5d64dbcacde2"
+    ],
+    "before": [
+      "6c5a94eca4b93b8e3de31780f550fab5fb9d982fd479a5cd869e5d64dbcacde2"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 24,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2367
+    }
+  },
+  "52b": {
+    "after": [
+      "fda1bbb989bdb06ef324b350f14a72013bd96ee06d65ad15c533e7da6baa6ab0"
+    ],
+    "before": [
+      "fda1bbb989bdb06ef324b350f14a72013bd96ee06d65ad15c533e7da6baa6ab0"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 36,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2779
+    }
+  },
+  "53a": {
+    "after": [
+      "12af241b914faecc5d1b327813182d93b7a936536364e62ad0b68beaf7d2b68b"
+    ],
+    "before": [
+      "12af241b914faecc5d1b327813182d93b7a936536364e62ad0b68beaf7d2b68b"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 49,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2823
+    }
+  },
+  "53b": {
+    "after": [
+      "72ef06435206820e23a4e24309bf2723d4936759ac4233d6c3c49e8831c851b0"
+    ],
+    "before": [
+      "72ef06435206820e23a4e24309bf2723d4936759ac4233d6c3c49e8831c851b0"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 68,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2535
+    }
+  },
+  "54a": {
+    "after": [
+      "deea5a1e25b4240f3867300842ea4c8153ed6978456cdc8e1b02ac7c061ad402"
+    ],
+    "before": [
+      "deea5a1e25b4240f3867300842ea4c8153ed6978456cdc8e1b02ac7c061ad402"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 59,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2524
+    }
+  },
+  "54b": {
+    "after": [
+      "ca6113902200c3cfde0b437c4d554490a57a84695e961f2a1d6525ca77e49bda",
+      "7b85989d333ce045165273cd8e406b8dd2f7f2fa15f1d34655bab23612f2a39d"
+    ],
+    "before": [
+      "ca6113902200c3cfde0b437c4d554490a57a84695e961f2a1d6525ca77e49bda",
+      "7b85989d333ce045165273cd8e406b8dd2f7f2fa15f1d34655bab23612f2a39d"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 61,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2447
+    }
+  },
+  "55a": {
+    "after": [
+      "ed403247aac3dfde49d44c2b9d06a1479face2209df36e7a71d45adc8fb2b897"
+    ],
+    "before": [
+      "ed403247aac3dfde49d44c2b9d06a1479face2209df36e7a71d45adc8fb2b897"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 58,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2613
+    }
+  },
+  "55b": {
+    "after": [
+      "2331e8575f3f10f3e0e3a60d6fa910930d0101a0bb0cbd2a5c96932bc99a6421",
+      "9ef8058f4368b75e3ebd20a1e82ac1c7cf2dd1ff8405577729da68330e55ceed"
+    ],
+    "before": [
+      "2331e8575f3f10f3e0e3a60d6fa910930d0101a0bb0cbd2a5c96932bc99a6421",
+      "9ef8058f4368b75e3ebd20a1e82ac1c7cf2dd1ff8405577729da68330e55ceed"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 49,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2829
+    }
+  },
+  "56a": {
+    "after": [
+      "fe2e2c408d3494686914dc71ce93281983f04c611dc3d53eeeca9e789a8977ff"
+    ],
+    "before": [
+      "fe2e2c408d3494686914dc71ce93281983f04c611dc3d53eeeca9e789a8977ff"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 11,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2922
+    }
+  },
+  "56b": {
+    "after": [
+      "7abf245a9f5e0bc894d1f22b2d8151e2dcd862044f7bab11bb6168fcf8fb71bc",
+      "4fbd4bb69090f1e731d4b22b55d730b32ef6ad1a9b132bf8ca90ba928fadcb9a"
+    ],
+    "before": [
+      "7abf245a9f5e0bc894d1f22b2d8151e2dcd862044f7bab11bb6168fcf8fb71bc",
+      "4fbd4bb69090f1e731d4b22b55d730b32ef6ad1a9b132bf8ca90ba928fadcb9a"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 39,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2749
+    }
+  },
+  "57a": {
+    "after": [
+      "4d76d532fcef30a9be0eba60b66a982078549a5c2ff806f8912b0d4607480e9f"
+    ],
+    "before": [
+      "4d76d532fcef30a9be0eba60b66a982078549a5c2ff806f8912b0d4607480e9f"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 33,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2830
+    }
+  },
+  "57b": {
+    "after": [
+      "69d6b229e4ae5a21895b847fea842e502f58584fe67a2a7ec815119ae855fc50"
+    ],
+    "before": [
+      "69d6b229e4ae5a21895b847fea842e502f58584fe67a2a7ec815119ae855fc50"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 41,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2575
+    }
+  },
+  "58a": {
+    "after": [
+      "cd3ff9c83479db91eccb26199c5cbe683a1f4aa29b80f3ca95dac6673da1a03a",
+      "642ef231b486aca62120ede28da3c6d721208a3ee3282c1a9b755e0d570eca92"
+    ],
+    "before": [
+      "cd3ff9c83479db91eccb26199c5cbe683a1f4aa29b80f3ca95dac6673da1a03a",
+      "642ef231b486aca62120ede28da3c6d721208a3ee3282c1a9b755e0d570eca92"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 53,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2628
+    }
+  },
+  "58b": {
+    "after": [
+      "a346376e0ed27bb2342c409044492027c9519b0e471f0f20f0ff28667bf347e4"
+    ],
+    "before": [
+      "a346376e0ed27bb2342c409044492027c9519b0e471f0f20f0ff28667bf347e4"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 46,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2537
+    }
+  },
+  "59a": {
+    "after": [
+      "107d6df71fdf11af6e752dfc29f890dcee514ffef4432223363152dbbff76fb8"
+    ],
+    "before": [
+      "107d6df71fdf11af6e752dfc29f890dcee514ffef4432223363152dbbff76fb8"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 30,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2511
+    }
+  },
+  "59b": {
+    "after": [
+      "32aa81f5ac39756b3c50acf5a0ab4d6d6c9bb3b4de5c7910234a2b09fca35266"
+    ],
+    "before": [
+      "32aa81f5ac39756b3c50acf5a0ab4d6d6c9bb3b4de5c7910234a2b09fca35266"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 62,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2306
+    }
+  },
+  "5a": {
+    "after": [
+      "afad30e91c0099f6c741ac1fd17df17d61f89e882a783fb15eb68a92a36e9de1",
+      "7dc913d17c5f10b6709921b9623495523dac75a625a3c8b491ebaddad9e01d75"
+    ],
+    "before": [
+      "afad30e91c0099f6c741ac1fd17df17d61f89e882a783fb15eb68a92a36e9de1",
+      "7dc913d17c5f10b6709921b9623495523dac75a625a3c8b491ebaddad9e01d75"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 56,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2574
+    }
+  },
+  "5b": {
+    "after": [
+      "469aeedadc8bf6b22471c46c2675f3601ba7c15f272f70bc48931400f8d8a695"
+    ],
+    "before": [
+      "469aeedadc8bf6b22471c46c2675f3601ba7c15f272f70bc48931400f8d8a695"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 38,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 3153
+    }
+  },
+  "60a": {
+    "after": [
+      "2e1ea954fc147fe4b113d671e9ab024b765972ecba42816581b6f891191d8aad"
+    ],
+    "before": [
+      "2e1ea954fc147fe4b113d671e9ab024b765972ecba42816581b6f891191d8aad"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 47,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2777
+    }
+  },
+  "60b": {
+    "after": [
+      "4bb59192b50a6c5f41e43fbadf0bd5b72bab535087932f9cbafa1fb7102d28c5"
+    ],
+    "before": [
+      "4bb59192b50a6c5f41e43fbadf0bd5b72bab535087932f9cbafa1fb7102d28c5"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 67,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2223
+    }
+  },
+  "61a": {
+    "after": [
+      "b2318e3a440cfffb01e6b97af63833b5a8c36a3edcb8b3b2beaafe83da4970b1"
+    ],
+    "before": [
+      "b2318e3a440cfffb01e6b97af63833b5a8c36a3edcb8b3b2beaafe83da4970b1"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 51,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2712
+    }
+  },
+  "61b": {
+    "after": [
+      "abe653d21ddaec7ec5bb591d7ce457454eb2069d05b69592046dd14c1fda9d4a"
+    ],
+    "before": [
+      "abe653d21ddaec7ec5bb591d7ce457454eb2069d05b69592046dd14c1fda9d4a"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 36,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2346
+    }
+  },
+  "62a": {
+    "after": [
+      "9b20f3e1e3ded1b598b435f89a4e95f8f9b6606ddaeaece6ecb3cbc573a6670c"
+    ],
+    "before": [
+      "9b20f3e1e3ded1b598b435f89a4e95f8f9b6606ddaeaece6ecb3cbc573a6670c"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 25,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2354
+    }
+  },
+  "62b": {
+    "after": [
+      "2f74bd3c311caa6ae3b62e153f028a8792e33f9f33da354b75d083c4a9249ccb"
+    ],
+    "before": [
+      "2f74bd3c311caa6ae3b62e153f028a8792e33f9f33da354b75d083c4a9249ccb"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 52,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2781
+    }
+  },
+  "63a": {
+    "after": [
+      "aefeff38ab3a2ac9730dabea456249a0cccff1bb3de120901da0e8b543f47c22"
+    ],
+    "before": [
+      "aefeff38ab3a2ac9730dabea456249a0cccff1bb3de120901da0e8b543f47c22"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 53,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2576
+    }
+  },
+  "63b": {
+    "after": [
+      "5cf472c005a4460230a09ffcf31171372c3e95d17b06a4d066d3c22219f49e74"
+    ],
+    "before": [
+      "5cf472c005a4460230a09ffcf31171372c3e95d17b06a4d066d3c22219f49e74"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 37,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2424
+    }
+  },
+  "64a": {
+    "after": [
+      "3c61fbdaeab9e8eb6c69c90e14e37e72195a9c44e092da224f8a8cf51b8a9344"
+    ],
+    "before": [
+      "3c61fbdaeab9e8eb6c69c90e14e37e72195a9c44e092da224f8a8cf51b8a9344"
+    ],
+    "study": {
+      "counters": [],
+      "notes": 39,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 1,
+      "words": 1224
+    }
+  },
+  "6a": {
+    "after": [
+      "63c69d2c2b6987937617d7a4fde519c5642724c1301272d74808e61e2739b4c5"
+    ],
+    "before": [
+      "63c69d2c2b6987937617d7a4fde519c5642724c1301272d74808e61e2739b4c5"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 50,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2587
+    }
+  },
+  "6b": {
+    "after": [
+      "a41b63e3d1d01270da6d794abaa8eceab220da4426865c0becce2815b2a0f2ed",
+      "70b2ce2b03a777e1877dcdadf53fcf87d2fc4a4ea12babca7fdcbad78cad8335"
+    ],
+    "before": [
+      "a41b63e3d1d01270da6d794abaa8eceab220da4426865c0becce2815b2a0f2ed",
+      "70b2ce2b03a777e1877dcdadf53fcf87d2fc4a4ea12babca7fdcbad78cad8335"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 76,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2918
+    }
+  },
+  "7a": {
+    "after": [
+      "2ede44ac924d12eb7a318e2cd6c26be2a004c7c01bc08bfc834c500a33656636"
+    ],
+    "before": [
+      "2ede44ac924d12eb7a318e2cd6c26be2a004c7c01bc08bfc834c500a33656636"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 52,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 3241
+    }
+  },
+  "7b": {
+    "after": [
+      "b3bc8902643ccdb05745c69b536993e5f85d0978795b76bfe77fed45df166fc0"
+    ],
+    "before": [
+      "b3bc8902643ccdb05745c69b536993e5f85d0978795b76bfe77fed45df166fc0"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 36,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2813
+    }
+  },
+  "8a": {
+    "after": [
+      "7917ccf571fc0136a5991cdd366d8681f1e54e30ecf1a926d0827e33d5368af4"
+    ],
+    "before": [
+      "7917ccf571fc0136a5991cdd366d8681f1e54e30ecf1a926d0827e33d5368af4"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 76,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2906
+    }
+  },
+  "8b": {
+    "after": [
+      "5d3d60c0228784bbe6db693d7370e79e61867e35a9354592e89922ed3ec38c88"
+    ],
+    "before": [
+      "5d3d60c0228784bbe6db693d7370e79e61867e35a9354592e89922ed3ec38c88"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 52,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2432
+    }
+  },
+  "9a": {
+    "after": [
+      "2be2a95ed817e0c5e1c24c2f06d4a13a1fb342c86a55661c88622bc957710d80"
+    ],
+    "before": [
+      "2be2a95ed817e0c5e1c24c2f06d4a13a1fb342c86a55661c88622bc957710d80"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 35,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2876
+    }
+  },
+  "9b": {
+    "after": [
+      "f63677aaa0e56688de33ad4d81e99650042fd968475049bebf01b7731f3f2654",
+      "495e17163b1d06a122d311929a6f3001ae3c02c9311f4ff603281d1fb7be7f7c"
+    ],
+    "before": [
+      "f63677aaa0e56688de33ad4d81e99650042fd968475049bebf01b7731f3f2654",
+      "495e17163b1d06a122d311929a6f3001ae3c02c9311f4ff603281d1fb7be7f7c"
+    ],
+    "study": {
+      "counters": [
+        "1 / 2",
+        "2 / 2"
+      ],
+      "notes": 74,
+      "ready": true,
+      "reason": "hebrew-study",
+      "sheets": 2,
+      "words": 2906
+    }
+  }
+}

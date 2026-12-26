@@ -1,0 +1,325 @@
+{
+  "Berachot.13a.ko": {
+    "narrow": [
+      [
+        "0.85707",
+        "457.25275146",
+        "559.91025",
+        "\uac70\uc8fc\ud558\uc600\ub290\ub2c8\ub77c\u00bb(\uc5ec\ud638\uc218\uc544",
+        0
+      ]
+    ],
+    "reason": "translation-layout",
+    "stats": {
+      "gemara": 627,
+      "rashi": 416,
+      "tosafot": 480,
+      "gemara@13b": 7
+    },
+    "sheets": 3,
+    "keys": 56,
+    "missing": 0,
+    "collisions": 0,
+    "samples": [],
+    "minScale": 0.85707,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "gaps": 0,
+    "offSheet": 0,
+    "notes": 56,
+    "duplicateNotes": 0,
+    "expected": {
+      "gemara": 627,
+      "rashi": 416,
+      "tosafot": 480,
+      "gemara@13b": 7
+    },
+    "expectedNotes": 56,
+    "missingAnchors": 0
+  },
+  "Berachot.15b.ru": {
+    "narrow": [
+      [
+        "0.89965",
+        "134.91599000000002",
+        "235.4144976",
+        "\u043d\u0435\u0441\u043e\u0432\u0435\u0440\u0448\u0435\u043d\u043d\u043e\u043b\u0435\u0442\u043d\u0435\u0433\u043e\u201c\u00bb",
+        0
+      ]
+    ],
+    "reason": "translation-layout",
+    "stats": {
+      "gemara": 1112,
+      "rashi": 718,
+      "tosafot": 173,
+      "gemara@16a": 3
+    },
+    "sheets": 3,
+    "keys": 27,
+    "missing": 0,
+    "collisions": 0,
+    "samples": [],
+    "minScale": 0.89965,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "gaps": 0,
+    "offSheet": 0,
+    "notes": 27,
+    "duplicateNotes": 0,
+    "expected": {
+      "gemara": 1112,
+      "rashi": 718,
+      "tosafot": 173,
+      "gemara@16a": 3
+    },
+    "expectedNotes": 27,
+    "missingAnchors": 0
+  },
+  "Berachot.30b.ko": {
+    "narrow": [
+      [
+        "0.83998",
+        "457.33496559",
+        "559.91025",
+        "\u00ab\u00ab\uc601\ud654\ub85c[\ubca0\ud558\ub4dc\ub77c\ud2b8]\u00bb\ub85c",
+        0
+      ],
+      [
+        "0.82462",
+        "457.33496559",
+        "559.91025",
+        "\u00ab\ub5a8\ub9bc\uc73c\ub85c[\ubca0\ud5e4\ub974\ub2e4\ud2b8]\u00bb\ub85c",
+        0
+      ]
+    ],
+    "reason": "translation-layout",
+    "stats": {
+      "gemara": 586,
+      "rashi": 281,
+      "tosafot": 573,
+      "gemara@31a": 5
+    },
+    "sheets": 3,
+    "keys": 61,
+    "missing": 0,
+    "collisions": 0,
+    "samples": [],
+    "minScale": 0.82462,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "gaps": 0,
+    "offSheet": 0,
+    "notes": 61,
+    "duplicateNotes": 0,
+    "expected": {
+      "gemara": 586,
+      "rashi": 281,
+      "tosafot": 573,
+      "gemara@31a": 5
+    },
+    "expectedNotes": 61,
+    "missingAnchors": 0
+  },
+  "Berachot.43b.ko": {
+    "narrow": [
+      [
+        "0.77209",
+        "134.85180200000002",
+        "235.36699848",
+        "\u00ab\ube44\uc62c\ub808\ud2b8\u00bb(\uc81c\ube44\uaf43)\uc785\ub2c8\ub2e4.",
+        0
+      ],
+      [
+        "0.66361",
+        "134.85180200000002",
+        "235.36699848",
+        "\u00ab\ucf54\ub450\uc544\ub2c8\uc5d0\u00bb(\ub9c8\ub974\uba5c\ub85c)\uc785\ub2c8\ub2e4.",
+        0
+      ]
+    ],
+    "reason": "translation-layout",
+    "stats": {
+      "gemara": 898,
+      "rashi": 410,
+      "tosafot": 90,
+      "gemara@44a": 8
+    },
+    "sheets": 3,
+    "keys": 66,
+    "missing": 0,
+    "collisions": 0,
+    "samples": [],
+    "minScale": 0.66361,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "gaps": 0,
+    "offSheet": 0,
+    "notes": 66,
+    "duplicateNotes": 0,
+    "expected": {
+      "gemara": 898,
+      "rashi": 410,
+      "tosafot": 90,
+      "gemara@44a": 8
+    },
+    "expectedNotes": 66,
+    "missingAnchors": 0
+  },
+  "Berachot.50b.ko": {
+    "narrow": [
+      [
+        "0.89247",
+        "134.78761400000002",
+        "237.44511254000003",
+        "\u300c\uc544\ubbf8\ub2c8\uc2a4\ud2b8\ub9ac\uc200\u300d\uc774\ub77c",
+        0
+      ]
+    ],
+    "reason": "translation-layout",
+    "stats": {
+      "gemara": 408,
+      "rashi": 500,
+      "tosafot": 702,
+      "gemara@51a": 5
+    },
+    "sheets": 3,
+    "keys": 26,
+    "missing": 0,
+    "collisions": 0,
+    "samples": [],
+    "minScale": 0.89247,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "gaps": 0,
+    "offSheet": 0,
+    "notes": 26,
+    "duplicateNotes": 0,
+    "expected": {
+      "gemara": 408,
+      "rashi": 500,
+      "tosafot": 702,
+      "gemara@51a": 5
+    },
+    "expectedNotes": 26,
+    "missingAnchors": 0
+  },
+  "Berachot.62b.ko": {
+    "narrow": [
+      [
+        "0.87427",
+        "135.04436600000002",
+        "235.50949584000003",
+        "\u00ab\ud0c0\ube0c\ud558\uc57c\u00bb(tav\u1e25aya)\ub77c",
+        0
+      ]
+    ],
+    "reason": "translation-layout",
+    "stats": {
+      "gemara": 923,
+      "rashi": 453,
+      "gemara@63a": 4
+    },
+    "sheets": 3,
+    "keys": 52,
+    "missing": 0,
+    "collisions": 0,
+    "samples": [],
+    "minScale": 0.87427,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "gaps": 0,
+    "offSheet": 0,
+    "notes": 52,
+    "duplicateNotes": 0,
+    "expected": {
+      "gemara": 923,
+      "rashi": 453,
+      "gemara@63a": 4
+    },
+    "expectedNotes": 52,
+    "missingAnchors": 0
+  },
+  "Berachot.64a.ru": {
+    "narrow": [
+      [
+        "0.88937",
+        "459.47571644000004",
+        "559.91025",
+        "\u00ab\u043f\u0440\u043e\u0449\u0430\u044e\u0449\u0438\u043c\u0438\u0441\u044f\u00bb,",
+        0
+      ]
+    ],
+    "reason": "translation-layout",
+    "stats": {
+      "gemara": 533,
+      "rashi": 270
+    },
+    "sheets": 2,
+    "keys": 39,
+    "missing": 0,
+    "collisions": 0,
+    "samples": [],
+    "minScale": 0.88937,
+    "apparatus": {
+      "unplaced": 0,
+      "duplicated": 0,
+      "offSheet": 0,
+      "overlap": 0,
+      "ornamentCross": 0,
+      "marginTextUnplaced": 0,
+      "marginTextDuplicated": 0
+    },
+    "gaps": 0,
+    "offSheet": 0,
+    "notes": 39,
+    "duplicateNotes": 0,
+    "expected": {
+      "gemara": 533,
+      "rashi": 270
+    },
+    "expectedNotes": 39,
+    "missingAnchors": 0
+  }
+}
