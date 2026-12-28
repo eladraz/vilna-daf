@@ -1,5 +1,5 @@
 {
-  "revision": "6f1834ae2164801e19cbcefc",
+  "revision": "7d8b996c0727b3f96e2b954d",
   "shell": [
     "LICENSE.md",
     "assets/app-icon-192.png",
@@ -44,7 +44,7 @@
   ],
   "tractates": {
     "Arachin": {
-      "bytes": 4480487,
+      "bytes": 4537340,
       "dirs": {
         "data/offline/Arachin": [
           "10a.json.gz",
@@ -571,10 +571,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "b393a4141e4b68bf7c911cf9"
+      "revision": "2e66cc1be2b6557ce8ebdd7c"
     },
     "Avodah Zarah": {
-      "bytes": 11865012,
+      "bytes": 11966533,
       "dirs": {
         "data/offline/Avodah Zarah": [
           "10a.json.gz",
@@ -1781,10 +1781,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "9adef26ce504c5b783ac32fd"
+      "revision": "c52ffb814edf5b7ded551e45"
     },
     "Bava Batra": {
-      "bytes": 21676576,
+      "bytes": 21720973,
       "dirs": {
         "data/offline/Bava Batra": [
           "100a.json.gz",
@@ -4591,10 +4591,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "ba8fd8d4f5e9074c9e137209"
+      "revision": "a92a128fd478269497e5f5c7"
     },
     "Bava Kamma": {
-      "bytes": 18508502,
+      "bytes": 18675871,
       "dirs": {
         "data/offline/Bava Kamma": [
           "100a.json.gz",
@@ -6489,10 +6489,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "aa473ce6f087b649a7128f5d"
+      "revision": "4a9fa13cebd526e4675b605e"
     },
     "Bava Metzia": {
-      "bytes": 17844018,
+      "bytes": 17844775,
       "dirs": {
         "data/offline/Bava Metzia": [
           "100a.json.gz",
@@ -8379,10 +8379,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "4b98788981eb47befaf678b9"
+      "revision": "5173b1fb31e0623d96c3cc46"
     },
     "Bechorot": {
-      "bytes": 8122957,
+      "bytes": 8123301,
       "dirs": {
         "data/offline/Bechorot": [
           "10a.json.gz",
@@ -9341,10 +9341,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "81f27fc3eb5a213b9ed98aad"
+      "revision": "6209f49e82598ede9b11edd5"
     },
     "Beitzah": {
-      "bytes": 6166158,
+      "bytes": 6166431,
       "dirs": {
         "data/offline/Beitzah": [
           "10a.json.gz",
@@ -9975,10 +9975,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "4197125594de1c4c958da55f"
+      "revision": "a7e0d266534d1dc0f7972e35"
     },
     "Berachot": {
-      "bytes": 12205138,
+      "bytes": 12205292,
       "dirs": {
         "data/offline/Berachot": [
           "10a.json.gz",
@@ -10985,10 +10985,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "fb945931e6e298eb3d618bad"
+      "revision": "fe26d3924d9967f218edad22"
     },
     "Chagigah": {
-      "bytes": 4267069,
+      "bytes": 4267519,
       "dirs": {
         "data/offline/Chagigah": [
           "10a.json.gz",
@@ -11403,10 +11403,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "5f0cb1351f217fc6d639786c"
+      "revision": "22e8aa73eaa4b7b5c1db8354"
     },
     "Chullin": {
-      "bytes": 20771600,
+      "bytes": 20773945,
       "dirs": {
         "data/offline/Chullin": [
           "100a.json.gz",
@@ -13661,10 +13661,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "815493bb29cbfd2f7ab0d205"
+      "revision": "51d21963e4dfdd4817d98c2e"
     },
     "Eiruvin": {
-      "bytes": 16848680,
+      "bytes": 16850223,
       "dirs": {
         "data/offline/Eiruvin": [
           "100a.json.gz",
@@ -15327,10 +15327,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "40231dbe5a4198c45354d8c8"
+      "revision": "c6be773605f0d59ed3ddada2"
     },
     "Gittin": {
-      "bytes": 14442135,
+      "bytes": 14443626,
       "dirs": {
         "data/offline/Gittin": [
           "10a.json.gz",
@@ -16761,10 +16761,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "7eaeb639ab12f8d81ffc0444"
+      "revision": "a2652652ca5f2be4302c74c4"
     },
     "Horayot": {
-      "bytes": 2254766,
+      "bytes": 2271076,
       "dirs": {
         "data/offline/Horayot": [
           "10a.json.gz",
@@ -16971,10 +16971,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "c049198e54ae5ab3a3621bf4"
+      "revision": "72d95e1f34d23e9a95815bce"
     },
     "Keritot": {
-      "bytes": 4250478,
+      "bytes": 4251010,
       "dirs": {
         "data/offline/Keritot": [
           "10a.json.gz",
@@ -17413,10 +17413,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "5799553681b81270faf2789d"
+      "revision": "a40c3a9abb57eac4f1b84abf"
     },
     "Ketubot": {
-      "bytes": 16825817,
+      "bytes": 16827874,
       "dirs": {
         "data/offline/Ketubot": [
           "100a.json.gz",
@@ -19199,10 +19199,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "53f5d82e60ff7e9fc017b7fc"
+      "revision": "18d69b683da65f8d68d5bea5"
     },
     "Kiddushin": {
-      "bytes": 12105976,
+      "bytes": 12148262,
       "dirs": {
         "data/offline/Kiddushin": [
           "10a.json.gz",
@@ -20505,10 +20505,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "a474ad766dd8760eba8d62ed"
+      "revision": "a3979ee8ea4368593d09d55c"
     },
     "Makkot": {
-      "bytes": 3704244,
+      "bytes": 3704865,
       "dirs": {
         "data/offline/Makkot": [
           "10a.json.gz",
@@ -20883,10 +20883,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "5e12fe05a2b6dcc46c5112f0"
+      "revision": "0380e65c6565556b96ab4ade"
     },
     "Megillah": {
-      "bytes": 6396403,
+      "bytes": 6396803,
       "dirs": {
         "data/offline/Megillah": [
           "10a.json.gz",
@@ -21381,10 +21381,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "ab59779b25cccd6d1fa1553a"
+      "revision": "5c9859a4cf563608f6354589"
     },
     "Meilah": {
-      "bytes": 2636377,
+      "bytes": 2636660,
       "dirs": {
         "data/offline/Meilah": [
           "10a.json.gz",
@@ -21719,10 +21719,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "c277e2a17a8e9f0943aeb6da"
+      "revision": "c2932641b821ca07ececcad4"
     },
     "Menachot": {
-      "bytes": 17815274,
+      "bytes": 17865289,
       "dirs": {
         "data/offline/Menachot": [
           "100a.json.gz",
@@ -23465,10 +23465,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "68364f28590ea1bb72d39c2e"
+      "revision": "f995c3524986a08907096f2a"
     },
     "Moed Katan": {
-      "bytes": 4343956,
+      "bytes": 4344538,
       "dirs": {
         "data/offline/Moed Katan": [
           "10a.json.gz",
@@ -23915,10 +23915,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "1c1dfda7ba279de3b45409ef"
+      "revision": "f96aa218135baa0b0b04515f"
     },
     "Nazir": {
-      "bytes": 8237676,
+      "bytes": 8238383,
       "dirs": {
         "data/offline/Nazir": [
           "10a.json.gz",
@@ -24958,10 +24958,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "68199683d449621446a9f922"
+      "revision": "c0c5458bcec7bf9a0871d833"
     },
     "Nedarim": {
-      "bytes": 9709277,
+      "bytes": 9720725,
       "dirs": {
         "data/offline/Nedarim": [
           "10a.json.gz",
@@ -26408,10 +26408,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "2bd257b0418dc1cf5da8c070"
+      "revision": "317bcff66bc58cadda6da106"
     },
     "Niddah": {
-      "bytes": 10720939,
+      "bytes": 10721982,
       "dirs": {
         "data/offline/Niddah": [
           "10a.json.gz",
@@ -27562,10 +27562,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "451d2e7172fa29a99d19ee59"
+      "revision": "ab0be4d80ef1909a36cad396"
     },
     "Pesachim": {
-      "bytes": 18585027,
+      "bytes": 18614937,
       "dirs": {
         "data/offline/Pesachim": [
           "100a.json.gz",
@@ -29492,10 +29492,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "34ec59d42c77415e0413465b"
+      "revision": "9409c2e8e16b5b3cd045875f"
     },
     "Rosh Hashanah": {
-      "bytes": 5544512,
+      "bytes": 5544982,
       "dirs": {
         "data/offline/Rosh Hashanah": [
           "10a.json.gz",
@@ -30038,10 +30038,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "048511287d260c9a3d708204"
+      "revision": "01e2ff379d56b7e9b1a6011d"
     },
     "Sanhedrin": {
-      "bytes": 19132498,
+      "bytes": 19134713,
       "dirs": {
         "data/offline/Sanhedrin": [
           "100a.json.gz",
@@ -31840,10 +31840,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "c5b85a8a479e5b93247a8c8f"
+      "revision": "1723bd2656d56337eebe7968"
     },
     "Shabbat": {
-      "bytes": 23603991,
+      "bytes": 23676730,
       "dirs": {
         "data/offline/Shabbat": [
           "100a.json.gz",
@@ -34346,10 +34346,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "9bb0f8ab0ca2d124ccac2b21"
+      "revision": "e06811fb17fbf030266e315c"
     },
     "Shekalim": {
-      "bytes": 2855957,
+      "bytes": 2857183,
       "dirs": {
         "data/offline/Shekalim": [
           "10a.json.gz",
@@ -34650,10 +34650,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "62d566dfd16efdb5ba3e373f"
+      "revision": "dd156d313c9984afa970e02c"
     },
     "Shevuot": {
-      "bytes": 7765281,
+      "bytes": 7788725,
       "dirs": {
         "data/offline/Shevuot": [
           "10a.json.gz",
@@ -35428,10 +35428,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "78c5e4d768c3ddf80050c7fe"
+      "revision": "fe0602c458fac25c6b1531c5"
     },
     "Sotah": {
-      "bytes": 7695214,
+      "bytes": 7714829,
       "dirs": {
         "data/offline/Sotah": [
           "10a.json.gz",
@@ -36206,10 +36206,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "e7963d1a395df476b382ed4e"
+      "revision": "6081c47685fc4c5c41a2e965"
     },
     "Sukkah": {
-      "bytes": 9299103,
+      "bytes": 9300025,
       "dirs": {
         "data/offline/Sukkah": [
           "10a.json.gz",
@@ -37096,10 +37096,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "9f75428713f7de2a520f057d"
+      "revision": "f20887163002ade161ec1ba3"
     },
     "Taanit": {
-      "bytes": 5311271,
+      "bytes": 5311899,
       "dirs": {
         "data/offline/Taanit": [
           "10a.json.gz",
@@ -37578,10 +37578,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "fa8e25f2720c85fc3ef8ef3c"
+      "revision": "89302811b528722a8d7b78df"
     },
     "Temurah": {
-      "bytes": 4834251,
+      "bytes": 4834908,
       "dirs": {
         "data/offline/Temurah": [
           "10a.json.gz",
@@ -38108,10 +38108,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "cb52753e7b2524af591bbdb4"
+      "revision": "05214c1beb29f86f3d47f65a"
     },
     "Yevamot": {
-      "bytes": 17947114,
+      "bytes": 17987210,
       "dirs": {
         "data/offline/Yevamot": [
           "100a.json.gz",
@@ -40054,10 +40054,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "fded87974d4f3571abd5e58e"
+      "revision": "d391ebb3943d9824e2d0175d"
     },
     "Yoma": {
-      "bytes": 13141531,
+      "bytes": 13179280,
       "dirs": {
         "data/offline/Yoma": [
           "10a.json.gz",
@@ -41448,10 +41448,10 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "5ef6fad965a1d97715b0ec94"
+      "revision": "af6799ee2bb17f3b8660c3da"
     },
     "Zevachim": {
-      "bytes": 17679578,
+      "bytes": 17733306,
       "dirs": {
         "data/offline/Zevachim": [
           "100a.json.gz",
@@ -43362,7 +43362,7 @@
           "9b.yi.vlp"
         ]
       },
-      "revision": "bacad2fa94379b1fd8088872"
+      "revision": "e618dd3f3754ee7fadc3c335"
     }
   },
   "version": 1
