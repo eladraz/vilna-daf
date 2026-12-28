@@ -1,0 +1,2187 @@
+{
+  "amudim": 5375,
+  "candidate_segments": 136989,
+  "comments_nonempty_leaves": {
+    "en": {
+      "gilyonHaShas": 2242,
+      "rabbeinuChananel": 3618,
+      "rashi": 78645,
+      "ravNissimGaon": 121,
+      "tosafot": 18897
+    },
+    "es": {
+      "gilyonHaShas": 3194,
+      "rabbeinuChananel": 6931,
+      "rashi": 109841,
+      "ravNissimGaon": 359,
+      "steinsaltz": 2074,
+      "tosafot": 23729
+    },
+    "fr": {
+      "gilyonHaShas": 3194,
+      "rabbeinuChananel": 6931,
+      "rashi": 109840,
+      "ravNissimGaon": 359,
+      "steinsaltz": 2074,
+      "tosafot": 23729
+    },
+    "he": {
+      "gilyonHaShas": 3499,
+      "rabbeinuChananel": 8718,
+      "rashi": 116917,
+      "ravNissimGaon": 359,
+      "steinsaltz": 69701,
+      "tosafot": 26182
+    },
+    "ko": {
+      "gilyonHaShas": 3194,
+      "rabbeinuChananel": 6931,
+      "rashi": 109840,
+      "ravNissimGaon": 359,
+      "steinsaltz": 2074,
+      "tosafot": 23729
+    },
+    "ru": {
+      "gilyonHaShas": 3499,
+      "rabbeinuChananel": 7413,
+      "rashi": 116917,
+      "ravNissimGaon": 359,
+      "steinsaltz": 2074,
+      "tosafot": 26182
+    },
+    "yi": {
+      "gilyonHaShas": 3194,
+      "rabbeinuChananel": 6931,
+      "rashi": 109840,
+      "ravNissimGaon": 359,
+      "steinsaltz": 2074,
+      "tosafot": 23729
+    }
+  },
+  "dapim": 2696,
+  "flags": {
+    "alignment_quarantine": 1243,
+    "broken_markup": 2,
+    "identical_raw_text": 173,
+    "markup_presence_mismatch": 79475,
+    "missing_or_empty": 29856,
+    "missing_target": 29948,
+    "rabbinic_title_candidate": 291,
+    "source_reference_unmatched": 74,
+    "target_numbers_absent_in_source": 42853,
+    "target_reused_for_different_source": 337,
+    "unexpected_hebrew_script": 957,
+    "unexpected_latin_script": 2379,
+    "very_long_target_ratio": 5931
+  },
+  "per_language": {
+    "en": {
+      "alignment_quarantine": 1243,
+      "duplicate_target_occurrences": 76,
+      "eligible": 80569,
+      "missing": 92,
+      "present": 81720,
+      "slots": 81812,
+      "source_tokens": 3812349,
+      "target_tokens": 15032679
+    },
+    "es": {
+      "duplicate_target_occurrences": 196,
+      "eligible": 74348,
+      "missing": 7464,
+      "missing_or_empty": 7464,
+      "present": 74348,
+      "slots": 81812,
+      "source_tokens": 3513910,
+      "target_tokens": 4548892
+    },
+    "fr": {
+      "duplicate_target_occurrences": 198,
+      "eligible": 74348,
+      "missing": 7464,
+      "missing_or_empty": 7464,
+      "present": 74348,
+      "slots": 81812,
+      "source_tokens": 3513910,
+      "target_tokens": 4956609
+    },
+    "ko": {
+      "duplicate_target_occurrences": 147,
+      "eligible": 74348,
+      "missing": 7464,
+      "missing_or_empty": 7464,
+      "present": 74348,
+      "slots": 81812,
+      "source_tokens": 3513910,
+      "target_tokens": 5581586
+    },
+    "ru": {
+      "duplicate_target_occurrences": 183,
+      "eligible": 81812,
+      "missing": 0,
+      "present": 81812,
+      "slots": 81812,
+      "source_tokens": 3869507,
+      "target_tokens": 5657521
+    },
+    "yi": {
+      "duplicate_target_occurrences": 175,
+      "eligible": 74348,
+      "missing": 7464,
+      "missing_or_empty": 7464,
+      "present": 74348,
+      "slots": 81812,
+      "source_tokens": 3513910,
+      "target_tokens": 5705505
+    }
+  },
+  "per_tractate": {
+    "Arachin": {
+      "en": {
+        "alignment_quarantine": 24,
+        "eligible": 1159,
+        "missing": 1,
+        "present": 1182,
+        "slots": 1183,
+        "source_tokens": 48798,
+        "target_tokens": 219580
+      },
+      "es": {
+        "eligible": 1183,
+        "missing": 0,
+        "present": 1183,
+        "slots": 1183,
+        "source_tokens": 49859,
+        "target_tokens": 66502
+      },
+      "fr": {
+        "duplicate_target_occurrences": 4,
+        "eligible": 1183,
+        "missing": 0,
+        "present": 1183,
+        "slots": 1183,
+        "source_tokens": 49859,
+        "target_tokens": 72305
+      },
+      "ko": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 1183,
+        "missing": 0,
+        "present": 1183,
+        "slots": 1183,
+        "source_tokens": 49859,
+        "target_tokens": 81089
+      },
+      "ru": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 1183,
+        "missing": 0,
+        "present": 1183,
+        "slots": 1183,
+        "source_tokens": 49859,
+        "target_tokens": 76176
+      },
+      "yi": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 1183,
+        "missing": 0,
+        "present": 1183,
+        "slots": 1183,
+        "source_tokens": 49859,
+        "target_tokens": 83933
+      }
+    },
+    "Avodah Zarah": {
+      "en": {
+        "alignment_quarantine": 21,
+        "duplicate_target_occurrences": 1,
+        "eligible": 2110,
+        "missing": 2,
+        "present": 2129,
+        "slots": 2131,
+        "source_tokens": 104013,
+        "target_tokens": 382331
+      },
+      "es": {
+        "duplicate_target_occurrences": 6,
+        "eligible": 2131,
+        "missing": 0,
+        "present": 2131,
+        "slots": 2131,
+        "source_tokens": 104993,
+        "target_tokens": 139522
+      },
+      "fr": {
+        "duplicate_target_occurrences": 5,
+        "eligible": 2131,
+        "missing": 0,
+        "present": 2131,
+        "slots": 2131,
+        "source_tokens": 104993,
+        "target_tokens": 154450
+      },
+      "ko": {
+        "duplicate_target_occurrences": 4,
+        "eligible": 2131,
+        "missing": 0,
+        "present": 2131,
+        "slots": 2131,
+        "source_tokens": 104993,
+        "target_tokens": 169754
+      },
+      "ru": {
+        "duplicate_target_occurrences": 5,
+        "eligible": 2131,
+        "missing": 0,
+        "present": 2131,
+        "slots": 2131,
+        "source_tokens": 104993,
+        "target_tokens": 160597
+      },
+      "yi": {
+        "duplicate_target_occurrences": 3,
+        "eligible": 2131,
+        "missing": 0,
+        "present": 2131,
+        "slots": 2131,
+        "source_tokens": 104993,
+        "target_tokens": 179799
+      }
+    },
+    "Bava Batra": {
+      "en": {
+        "alignment_quarantine": 83,
+        "duplicate_target_occurrences": 4,
+        "eligible": 3721,
+        "missing": 5,
+        "present": 3799,
+        "slots": 3804,
+        "source_tokens": 178372,
+        "target_tokens": 689819
+      },
+      "es": {
+        "missing": 3804,
+        "missing_or_empty": 3804,
+        "present": 0,
+        "slots": 3804
+      },
+      "fr": {
+        "missing": 3804,
+        "missing_or_empty": 3804,
+        "present": 0,
+        "slots": 3804
+      },
+      "ko": {
+        "missing": 3804,
+        "missing_or_empty": 3804,
+        "present": 0,
+        "slots": 3804
+      },
+      "ru": {
+        "duplicate_target_occurrences": 8,
+        "eligible": 3804,
+        "missing": 0,
+        "present": 3804,
+        "slots": 3804,
+        "source_tokens": 182562,
+        "target_tokens": 255069
+      },
+      "yi": {
+        "missing": 3804,
+        "missing_or_empty": 3804,
+        "present": 0,
+        "slots": 3804
+      }
+    },
+    "Bava Kamma": {
+      "en": {
+        "alignment_quarantine": 90,
+        "duplicate_target_occurrences": 4,
+        "eligible": 4224,
+        "missing": 5,
+        "present": 4309,
+        "slots": 4314,
+        "source_tokens": 170384,
+        "target_tokens": 745919
+      },
+      "es": {
+        "duplicate_target_occurrences": 19,
+        "eligible": 4314,
+        "missing": 0,
+        "present": 4314,
+        "slots": 4314,
+        "source_tokens": 174081,
+        "target_tokens": 234808
+      },
+      "fr": {
+        "duplicate_target_occurrences": 21,
+        "eligible": 4314,
+        "missing": 0,
+        "present": 4314,
+        "slots": 4314,
+        "source_tokens": 174081,
+        "target_tokens": 251151
+      },
+      "ko": {
+        "duplicate_target_occurrences": 17,
+        "eligible": 4314,
+        "missing": 0,
+        "present": 4314,
+        "slots": 4314,
+        "source_tokens": 174081,
+        "target_tokens": 288305
+      },
+      "ru": {
+        "duplicate_target_occurrences": 15,
+        "eligible": 4314,
+        "missing": 0,
+        "present": 4314,
+        "slots": 4314,
+        "source_tokens": 174081,
+        "target_tokens": 259294
+      },
+      "yi": {
+        "duplicate_target_occurrences": 16,
+        "eligible": 4314,
+        "missing": 0,
+        "present": 4314,
+        "slots": 4314,
+        "source_tokens": 174081,
+        "target_tokens": 298240
+      }
+    },
+    "Bava Metzia": {
+      "en": {
+        "alignment_quarantine": 15,
+        "duplicate_target_occurrences": 9,
+        "eligible": 3645,
+        "missing": 2,
+        "present": 3658,
+        "slots": 3660,
+        "source_tokens": 172304,
+        "target_tokens": 683705
+      },
+      "es": {
+        "missing": 3660,
+        "missing_or_empty": 3660,
+        "present": 0,
+        "slots": 3660
+      },
+      "fr": {
+        "missing": 3660,
+        "missing_or_empty": 3660,
+        "present": 0,
+        "slots": 3660
+      },
+      "ko": {
+        "missing": 3660,
+        "missing_or_empty": 3660,
+        "present": 0,
+        "slots": 3660
+      },
+      "ru": {
+        "duplicate_target_occurrences": 9,
+        "eligible": 3660,
+        "missing": 0,
+        "present": 3660,
+        "slots": 3660,
+        "source_tokens": 173035,
+        "target_tokens": 256419
+      },
+      "yi": {
+        "missing": 3660,
+        "missing_or_empty": 3660,
+        "present": 0,
+        "slots": 3660
+      }
+    },
+    "Bechorot": {
+      "en": {
+        "alignment_quarantine": 32,
+        "duplicate_target_occurrences": 1,
+        "eligible": 1925,
+        "missing": 2,
+        "present": 1955,
+        "slots": 1957,
+        "source_tokens": 83355,
+        "target_tokens": 363004
+      },
+      "es": {
+        "duplicate_target_occurrences": 4,
+        "eligible": 1957,
+        "missing": 0,
+        "present": 1957,
+        "slots": 1957,
+        "source_tokens": 84576,
+        "target_tokens": 114483
+      },
+      "fr": {
+        "duplicate_target_occurrences": 4,
+        "eligible": 1957,
+        "missing": 0,
+        "present": 1957,
+        "slots": 1957,
+        "source_tokens": 84576,
+        "target_tokens": 122867
+      },
+      "ko": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 1957,
+        "missing": 0,
+        "present": 1957,
+        "slots": 1957,
+        "source_tokens": 84576,
+        "target_tokens": 138775
+      },
+      "ru": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 1957,
+        "missing": 0,
+        "present": 1957,
+        "slots": 1957,
+        "source_tokens": 84576,
+        "target_tokens": 127459
+      },
+      "yi": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 1957,
+        "missing": 0,
+        "present": 1957,
+        "slots": 1957,
+        "source_tokens": 84576,
+        "target_tokens": 139236
+      }
+    },
+    "Beitzah": {
+      "en": {
+        "alignment_quarantine": 19,
+        "eligible": 1132,
+        "missing": 2,
+        "present": 1149,
+        "slots": 1151,
+        "source_tokens": 51173,
+        "target_tokens": 208394
+      },
+      "es": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 1151,
+        "missing": 0,
+        "present": 1151,
+        "slots": 1151,
+        "source_tokens": 51968,
+        "target_tokens": 67296
+      },
+      "fr": {
+        "duplicate_target_occurrences": 3,
+        "eligible": 1151,
+        "missing": 0,
+        "present": 1151,
+        "slots": 1151,
+        "source_tokens": 51968,
+        "target_tokens": 74488
+      },
+      "ko": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 1151,
+        "missing": 0,
+        "present": 1151,
+        "slots": 1151,
+        "source_tokens": 51968,
+        "target_tokens": 85172
+      },
+      "ru": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 1151,
+        "missing": 0,
+        "present": 1151,
+        "slots": 1151,
+        "source_tokens": 51968,
+        "target_tokens": 72845
+      },
+      "yi": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 1151,
+        "missing": 0,
+        "present": 1151,
+        "slots": 1151,
+        "source_tokens": 51968,
+        "target_tokens": 86187
+      }
+    },
+    "Berachot": {
+      "en": {
+        "eligible": 2749,
+        "missing": 0,
+        "present": 2749,
+        "slots": 2749,
+        "source_tokens": 141465,
+        "target_tokens": 436627
+      },
+      "es": {
+        "duplicate_target_occurrences": 6,
+        "eligible": 2749,
+        "missing": 0,
+        "present": 2749,
+        "slots": 2749,
+        "source_tokens": 141465,
+        "target_tokens": 184780
+      },
+      "fr": {
+        "duplicate_target_occurrences": 6,
+        "eligible": 2749,
+        "missing": 0,
+        "present": 2749,
+        "slots": 2749,
+        "source_tokens": 141465,
+        "target_tokens": 201265
+      },
+      "ko": {
+        "duplicate_target_occurrences": 4,
+        "eligible": 2749,
+        "missing": 0,
+        "present": 2749,
+        "slots": 2749,
+        "source_tokens": 141465,
+        "target_tokens": 234218
+      },
+      "ru": {
+        "duplicate_target_occurrences": 4,
+        "eligible": 2749,
+        "missing": 0,
+        "present": 2749,
+        "slots": 2749,
+        "source_tokens": 141465,
+        "target_tokens": 208514
+      },
+      "yi": {
+        "duplicate_target_occurrences": 3,
+        "eligible": 2749,
+        "missing": 0,
+        "present": 2749,
+        "slots": 2749,
+        "source_tokens": 141465,
+        "target_tokens": 242976
+      }
+    },
+    "Chagigah": {
+      "en": {
+        "alignment_quarantine": 9,
+        "eligible": 726,
+        "missing": 1,
+        "present": 734,
+        "slots": 735,
+        "source_tokens": 37191,
+        "target_tokens": 137786
+      },
+      "es": {
+        "eligible": 735,
+        "missing": 0,
+        "present": 735,
+        "slots": 735,
+        "source_tokens": 37631,
+        "target_tokens": 50496
+      },
+      "fr": {
+        "eligible": 735,
+        "missing": 0,
+        "present": 735,
+        "slots": 735,
+        "source_tokens": 37631,
+        "target_tokens": 56982
+      },
+      "ko": {
+        "eligible": 735,
+        "missing": 0,
+        "present": 735,
+        "slots": 735,
+        "source_tokens": 37631,
+        "target_tokens": 62046
+      },
+      "ru": {
+        "eligible": 735,
+        "missing": 0,
+        "present": 735,
+        "slots": 735,
+        "source_tokens": 37631,
+        "target_tokens": 57458
+      },
+      "yi": {
+        "eligible": 735,
+        "missing": 0,
+        "present": 735,
+        "slots": 735,
+        "source_tokens": 37631,
+        "target_tokens": 64843
+      }
+    },
+    "Chullin": {
+      "en": {
+        "alignment_quarantine": 88,
+        "duplicate_target_occurrences": 2,
+        "eligible": 4305,
+        "missing": 5,
+        "present": 4388,
+        "slots": 4393,
+        "source_tokens": 180983,
+        "target_tokens": 786969
+      },
+      "es": {
+        "duplicate_target_occurrences": 15,
+        "eligible": 4393,
+        "missing": 0,
+        "present": 4393,
+        "slots": 4393,
+        "source_tokens": 184490,
+        "target_tokens": 248589
+      },
+      "fr": {
+        "duplicate_target_occurrences": 16,
+        "eligible": 4393,
+        "missing": 0,
+        "present": 4393,
+        "slots": 4393,
+        "source_tokens": 184490,
+        "target_tokens": 269036
+      },
+      "ko": {
+        "duplicate_target_occurrences": 13,
+        "eligible": 4393,
+        "missing": 0,
+        "present": 4393,
+        "slots": 4393,
+        "source_tokens": 184490,
+        "target_tokens": 296032
+      },
+      "ru": {
+        "duplicate_target_occurrences": 11,
+        "eligible": 4393,
+        "missing": 0,
+        "present": 4393,
+        "slots": 4393,
+        "source_tokens": 184490,
+        "target_tokens": 281774
+      },
+      "yi": {
+        "duplicate_target_occurrences": 13,
+        "eligible": 4393,
+        "missing": 0,
+        "present": 4393,
+        "slots": 4393,
+        "source_tokens": 184490,
+        "target_tokens": 313631
+      }
+    },
+    "Eiruvin": {
+      "en": {
+        "alignment_quarantine": 12,
+        "eligible": 3634,
+        "missing": 1,
+        "present": 3645,
+        "slots": 3646,
+        "source_tokens": 139061,
+        "target_tokens": 573976
+      },
+      "es": {
+        "duplicate_target_occurrences": 9,
+        "eligible": 3646,
+        "missing": 0,
+        "present": 3646,
+        "slots": 3646,
+        "source_tokens": 139602,
+        "target_tokens": 168545
+      },
+      "fr": {
+        "duplicate_target_occurrences": 12,
+        "eligible": 3646,
+        "missing": 0,
+        "present": 3646,
+        "slots": 3646,
+        "source_tokens": 139602,
+        "target_tokens": 187699
+      },
+      "ko": {
+        "duplicate_target_occurrences": 5,
+        "eligible": 3646,
+        "missing": 0,
+        "present": 3646,
+        "slots": 3646,
+        "source_tokens": 139602,
+        "target_tokens": 207582
+      },
+      "ru": {
+        "duplicate_target_occurrences": 6,
+        "eligible": 3646,
+        "missing": 0,
+        "present": 3646,
+        "slots": 3646,
+        "source_tokens": 139602,
+        "target_tokens": 200397
+      },
+      "yi": {
+        "duplicate_target_occurrences": 4,
+        "eligible": 3646,
+        "missing": 0,
+        "present": 3646,
+        "slots": 3646,
+        "source_tokens": 139602,
+        "target_tokens": 234408
+      }
+    },
+    "Gittin": {
+      "en": {
+        "alignment_quarantine": 25,
+        "duplicate_target_occurrences": 1,
+        "eligible": 2967,
+        "missing": 2,
+        "present": 2990,
+        "slots": 2992,
+        "source_tokens": 124448,
+        "target_tokens": 505747
+      },
+      "es": {
+        "duplicate_target_occurrences": 9,
+        "eligible": 2992,
+        "missing": 0,
+        "present": 2992,
+        "slots": 2992,
+        "source_tokens": 125641,
+        "target_tokens": 162116
+      },
+      "fr": {
+        "duplicate_target_occurrences": 7,
+        "eligible": 2992,
+        "missing": 0,
+        "present": 2992,
+        "slots": 2992,
+        "source_tokens": 125641,
+        "target_tokens": 176867
+      },
+      "ko": {
+        "duplicate_target_occurrences": 8,
+        "eligible": 2992,
+        "missing": 0,
+        "present": 2992,
+        "slots": 2992,
+        "source_tokens": 125641,
+        "target_tokens": 198279
+      },
+      "ru": {
+        "duplicate_target_occurrences": 9,
+        "eligible": 2992,
+        "missing": 0,
+        "present": 2992,
+        "slots": 2992,
+        "source_tokens": 125641,
+        "target_tokens": 176959
+      },
+      "yi": {
+        "duplicate_target_occurrences": 9,
+        "eligible": 2992,
+        "missing": 0,
+        "present": 2992,
+        "slots": 2992,
+        "source_tokens": 125641,
+        "target_tokens": 212082
+      }
+    },
+    "Horayot": {
+      "en": {
+        "alignment_quarantine": 7,
+        "eligible": 444,
+        "missing": 1,
+        "present": 450,
+        "slots": 451,
+        "source_tokens": 24933,
+        "target_tokens": 96845
+      },
+      "es": {
+        "eligible": 451,
+        "missing": 0,
+        "present": 451,
+        "slots": 451,
+        "source_tokens": 25334,
+        "target_tokens": 35906
+      },
+      "fr": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 451,
+        "missing": 0,
+        "present": 451,
+        "slots": 451,
+        "source_tokens": 25334,
+        "target_tokens": 36117
+      },
+      "ko": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 451,
+        "missing": 0,
+        "present": 451,
+        "slots": 451,
+        "source_tokens": 25334,
+        "target_tokens": 42153
+      },
+      "ru": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 451,
+        "missing": 0,
+        "present": 451,
+        "slots": 451,
+        "source_tokens": 25334,
+        "target_tokens": 39037
+      },
+      "yi": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 451,
+        "missing": 0,
+        "present": 451,
+        "slots": 451,
+        "source_tokens": 25334,
+        "target_tokens": 40873
+      }
+    },
+    "Keritot": {
+      "en": {
+        "alignment_quarantine": 9,
+        "eligible": 1202,
+        "missing": 1,
+        "present": 1210,
+        "slots": 1211,
+        "source_tokens": 53492,
+        "target_tokens": 236131
+      },
+      "es": {
+        "duplicate_target_occurrences": 3,
+        "eligible": 1211,
+        "missing": 0,
+        "present": 1211,
+        "slots": 1211,
+        "source_tokens": 53900,
+        "target_tokens": 69516
+      },
+      "fr": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 1211,
+        "missing": 0,
+        "present": 1211,
+        "slots": 1211,
+        "source_tokens": 53900,
+        "target_tokens": 77417
+      },
+      "ko": {
+        "duplicate_target_occurrences": 3,
+        "eligible": 1211,
+        "missing": 0,
+        "present": 1211,
+        "slots": 1211,
+        "source_tokens": 53900,
+        "target_tokens": 82857
+      },
+      "ru": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 1211,
+        "missing": 0,
+        "present": 1211,
+        "slots": 1211,
+        "source_tokens": 53900,
+        "target_tokens": 80741
+      },
+      "yi": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 1211,
+        "missing": 0,
+        "present": 1211,
+        "slots": 1211,
+        "source_tokens": 53900,
+        "target_tokens": 85566
+      }
+    },
+    "Ketubot": {
+      "en": {
+        "alignment_quarantine": 46,
+        "eligible": 2992,
+        "missing": 4,
+        "present": 3034,
+        "slots": 3038,
+        "source_tokens": 148650,
+        "target_tokens": 567362
+      },
+      "es": {
+        "duplicate_target_occurrences": 5,
+        "eligible": 3038,
+        "missing": 0,
+        "present": 3038,
+        "slots": 3038,
+        "source_tokens": 151470,
+        "target_tokens": 195864
+      },
+      "fr": {
+        "duplicate_target_occurrences": 4,
+        "eligible": 3038,
+        "missing": 0,
+        "present": 3038,
+        "slots": 3038,
+        "source_tokens": 151470,
+        "target_tokens": 215079
+      },
+      "ko": {
+        "duplicate_target_occurrences": 3,
+        "eligible": 3038,
+        "missing": 0,
+        "present": 3038,
+        "slots": 3038,
+        "source_tokens": 151470,
+        "target_tokens": 241998
+      },
+      "ru": {
+        "duplicate_target_occurrences": 5,
+        "eligible": 3038,
+        "missing": 0,
+        "present": 3038,
+        "slots": 3038,
+        "source_tokens": 151470,
+        "target_tokens": 217106
+      },
+      "yi": {
+        "duplicate_target_occurrences": 7,
+        "eligible": 3038,
+        "missing": 0,
+        "present": 3038,
+        "slots": 3038,
+        "source_tokens": 151470,
+        "target_tokens": 250889
+      }
+    },
+    "Kiddushin": {
+      "en": {
+        "alignment_quarantine": 6,
+        "duplicate_target_occurrences": 5,
+        "eligible": 2400,
+        "missing": 1,
+        "present": 2405,
+        "slots": 2406,
+        "source_tokens": 119318,
+        "target_tokens": 483054
+      },
+      "es": {
+        "duplicate_target_occurrences": 4,
+        "eligible": 2406,
+        "missing": 0,
+        "present": 2406,
+        "slots": 2406,
+        "source_tokens": 119809,
+        "target_tokens": 160125
+      },
+      "fr": {
+        "duplicate_target_occurrences": 6,
+        "eligible": 2406,
+        "missing": 0,
+        "present": 2406,
+        "slots": 2406,
+        "source_tokens": 119809,
+        "target_tokens": 176995
+      },
+      "ko": {
+        "duplicate_target_occurrences": 6,
+        "eligible": 2406,
+        "missing": 0,
+        "present": 2406,
+        "slots": 2406,
+        "source_tokens": 119809,
+        "target_tokens": 203157
+      },
+      "ru": {
+        "duplicate_target_occurrences": 7,
+        "eligible": 2406,
+        "missing": 0,
+        "present": 2406,
+        "slots": 2406,
+        "source_tokens": 119809,
+        "target_tokens": 177999
+      },
+      "yi": {
+        "duplicate_target_occurrences": 3,
+        "eligible": 2406,
+        "missing": 0,
+        "present": 2406,
+        "slots": 2406,
+        "source_tokens": 119809,
+        "target_tokens": 203609
+      }
+    },
+    "Makkot": {
+      "en": {
+        "alignment_quarantine": 5,
+        "eligible": 704,
+        "missing": 1,
+        "present": 708,
+        "slots": 709,
+        "source_tokens": 33610,
+        "target_tokens": 145911
+      },
+      "es": {
+        "duplicate_target_occurrences": 3,
+        "eligible": 709,
+        "missing": 0,
+        "present": 709,
+        "slots": 709,
+        "source_tokens": 33943,
+        "target_tokens": 47577
+      },
+      "fr": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 709,
+        "missing": 0,
+        "present": 709,
+        "slots": 709,
+        "source_tokens": 33943,
+        "target_tokens": 51876
+      },
+      "ko": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 709,
+        "missing": 0,
+        "present": 709,
+        "slots": 709,
+        "source_tokens": 33943,
+        "target_tokens": 57063
+      },
+      "ru": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 709,
+        "missing": 0,
+        "present": 709,
+        "slots": 709,
+        "source_tokens": 33943,
+        "target_tokens": 55889
+      },
+      "yi": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 709,
+        "missing": 0,
+        "present": 709,
+        "slots": 709,
+        "source_tokens": 33943,
+        "target_tokens": 54195
+      }
+    },
+    "Megillah": {
+      "en": {
+        "alignment_quarantine": 18,
+        "duplicate_target_occurrences": 1,
+        "eligible": 1195,
+        "missing": 1,
+        "present": 1212,
+        "slots": 1213,
+        "source_tokens": 58837,
+        "target_tokens": 216181
+      },
+      "es": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 1213,
+        "missing": 0,
+        "present": 1213,
+        "slots": 1213,
+        "source_tokens": 59566,
+        "target_tokens": 80105
+      },
+      "fr": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 1213,
+        "missing": 0,
+        "present": 1213,
+        "slots": 1213,
+        "source_tokens": 59566,
+        "target_tokens": 87450
+      },
+      "ko": {
+        "eligible": 1213,
+        "missing": 0,
+        "present": 1213,
+        "slots": 1213,
+        "source_tokens": 59566,
+        "target_tokens": 101126
+      },
+      "ru": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 1213,
+        "missing": 0,
+        "present": 1213,
+        "slots": 1213,
+        "source_tokens": 59566,
+        "target_tokens": 97500
+      },
+      "yi": {
+        "eligible": 1213,
+        "missing": 0,
+        "present": 1213,
+        "slots": 1213,
+        "source_tokens": 59566,
+        "target_tokens": 98565
+      }
+    },
+    "Meilah": {
+      "en": {
+        "alignment_quarantine": 14,
+        "eligible": 501,
+        "missing": 2,
+        "present": 513,
+        "slots": 515,
+        "source_tokens": 17188,
+        "target_tokens": 90843
+      },
+      "es": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 515,
+        "missing": 0,
+        "present": 515,
+        "slots": 515,
+        "source_tokens": 17651,
+        "target_tokens": 24561
+      },
+      "fr": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 515,
+        "missing": 0,
+        "present": 515,
+        "slots": 515,
+        "source_tokens": 17651,
+        "target_tokens": 26980
+      },
+      "ko": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 515,
+        "missing": 0,
+        "present": 515,
+        "slots": 515,
+        "source_tokens": 17651,
+        "target_tokens": 28331
+      },
+      "ru": {
+        "eligible": 515,
+        "missing": 0,
+        "present": 515,
+        "slots": 515,
+        "source_tokens": 17651,
+        "target_tokens": 27456
+      },
+      "yi": {
+        "eligible": 515,
+        "missing": 0,
+        "present": 515,
+        "slots": 515,
+        "source_tokens": 17651,
+        "target_tokens": 29412
+      }
+    },
+    "Menachot": {
+      "en": {
+        "alignment_quarantine": 24,
+        "duplicate_target_occurrences": 5,
+        "eligible": 3759,
+        "missing": 1,
+        "present": 3782,
+        "slots": 3783,
+        "source_tokens": 147498,
+        "target_tokens": 703233
+      },
+      "es": {
+        "duplicate_target_occurrences": 11,
+        "eligible": 3783,
+        "missing": 0,
+        "present": 3783,
+        "slots": 3783,
+        "source_tokens": 148591,
+        "target_tokens": 197919
+      },
+      "fr": {
+        "duplicate_target_occurrences": 11,
+        "eligible": 3783,
+        "missing": 0,
+        "present": 3783,
+        "slots": 3783,
+        "source_tokens": 148591,
+        "target_tokens": 220629
+      },
+      "ko": {
+        "duplicate_target_occurrences": 6,
+        "eligible": 3783,
+        "missing": 0,
+        "present": 3783,
+        "slots": 3783,
+        "source_tokens": 148591,
+        "target_tokens": 244394
+      },
+      "ru": {
+        "duplicate_target_occurrences": 8,
+        "eligible": 3783,
+        "missing": 0,
+        "present": 3783,
+        "slots": 3783,
+        "source_tokens": 148591,
+        "target_tokens": 223101
+      },
+      "yi": {
+        "duplicate_target_occurrences": 11,
+        "eligible": 3783,
+        "missing": 0,
+        "present": 3783,
+        "slots": 3783,
+        "source_tokens": 148591,
+        "target_tokens": 234764
+      }
+    },
+    "Moed Katan": {
+      "en": {
+        "alignment_quarantine": 28,
+        "duplicate_target_occurrences": 2,
+        "eligible": 998,
+        "missing": 2,
+        "present": 1024,
+        "slots": 1026,
+        "source_tokens": 45312,
+        "target_tokens": 163735
+      },
+      "es": {
+        "duplicate_target_occurrences": 6,
+        "eligible": 1026,
+        "missing": 0,
+        "present": 1026,
+        "slots": 1026,
+        "source_tokens": 46549,
+        "target_tokens": 61189
+      },
+      "fr": {
+        "duplicate_target_occurrences": 5,
+        "eligible": 1026,
+        "missing": 0,
+        "present": 1026,
+        "slots": 1026,
+        "source_tokens": 46549,
+        "target_tokens": 66432
+      },
+      "ko": {
+        "duplicate_target_occurrences": 3,
+        "eligible": 1026,
+        "missing": 0,
+        "present": 1026,
+        "slots": 1026,
+        "source_tokens": 46549,
+        "target_tokens": 72286
+      },
+      "ru": {
+        "duplicate_target_occurrences": 5,
+        "eligible": 1026,
+        "missing": 0,
+        "present": 1026,
+        "slots": 1026,
+        "source_tokens": 46549,
+        "target_tokens": 65172
+      },
+      "yi": {
+        "duplicate_target_occurrences": 7,
+        "eligible": 1026,
+        "missing": 0,
+        "present": 1026,
+        "slots": 1026,
+        "source_tokens": 46549,
+        "target_tokens": 78564
+      }
+    },
+    "Nazir": {
+      "en": {
+        "alignment_quarantine": 17,
+        "duplicate_target_occurrences": 1,
+        "eligible": 1282,
+        "missing": 2,
+        "present": 1297,
+        "slots": 1299,
+        "source_tokens": 57826,
+        "target_tokens": 249121
+      },
+      "es": {
+        "eligible": 1299,
+        "missing": 0,
+        "present": 1299,
+        "slots": 1299,
+        "source_tokens": 58564,
+        "target_tokens": 77701
+      },
+      "fr": {
+        "eligible": 1299,
+        "missing": 0,
+        "present": 1299,
+        "slots": 1299,
+        "source_tokens": 58564,
+        "target_tokens": 86299
+      },
+      "ko": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 1299,
+        "missing": 0,
+        "present": 1299,
+        "slots": 1299,
+        "source_tokens": 58564,
+        "target_tokens": 96677
+      },
+      "ru": {
+        "eligible": 1299,
+        "missing": 0,
+        "present": 1299,
+        "slots": 1299,
+        "source_tokens": 58564,
+        "target_tokens": 86673
+      },
+      "yi": {
+        "duplicate_target_occurrences": 3,
+        "eligible": 1299,
+        "missing": 0,
+        "present": 1299,
+        "slots": 1299,
+        "source_tokens": 58564,
+        "target_tokens": 99811
+      }
+    },
+    "Nedarim": {
+      "en": {
+        "alignment_quarantine": 36,
+        "eligible": 1473,
+        "missing": 5,
+        "present": 1504,
+        "slots": 1509,
+        "source_tokens": 70003,
+        "target_tokens": 269361
+      },
+      "es": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 1509,
+        "missing": 0,
+        "present": 1509,
+        "slots": 1509,
+        "source_tokens": 71811,
+        "target_tokens": 97176
+      },
+      "fr": {
+        "duplicate_target_occurrences": 3,
+        "eligible": 1509,
+        "missing": 0,
+        "present": 1509,
+        "slots": 1509,
+        "source_tokens": 71811,
+        "target_tokens": 105775
+      },
+      "ko": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 1509,
+        "missing": 0,
+        "present": 1509,
+        "slots": 1509,
+        "source_tokens": 71811,
+        "target_tokens": 117019
+      },
+      "ru": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 1509,
+        "missing": 0,
+        "present": 1509,
+        "slots": 1509,
+        "source_tokens": 71811,
+        "target_tokens": 108341
+      },
+      "yi": {
+        "eligible": 1509,
+        "missing": 0,
+        "present": 1509,
+        "slots": 1509,
+        "source_tokens": 71811,
+        "target_tokens": 118672
+      }
+    },
+    "Niddah": {
+      "en": {
+        "alignment_quarantine": 73,
+        "duplicate_target_occurrences": 2,
+        "eligible": 2592,
+        "missing": 5,
+        "present": 2660,
+        "slots": 2665,
+        "source_tokens": 102115,
+        "target_tokens": 477466
+      },
+      "es": {
+        "duplicate_target_occurrences": 8,
+        "eligible": 2665,
+        "missing": 0,
+        "present": 2665,
+        "slots": 2665,
+        "source_tokens": 104853,
+        "target_tokens": 136148
+      },
+      "fr": {
+        "duplicate_target_occurrences": 10,
+        "eligible": 2665,
+        "missing": 0,
+        "present": 2665,
+        "slots": 2665,
+        "source_tokens": 104853,
+        "target_tokens": 150552
+      },
+      "ko": {
+        "duplicate_target_occurrences": 6,
+        "eligible": 2665,
+        "missing": 0,
+        "present": 2665,
+        "slots": 2665,
+        "source_tokens": 104853,
+        "target_tokens": 174166
+      },
+      "ru": {
+        "duplicate_target_occurrences": 7,
+        "eligible": 2665,
+        "missing": 0,
+        "present": 2665,
+        "slots": 2665,
+        "source_tokens": 104853,
+        "target_tokens": 147622
+      },
+      "yi": {
+        "duplicate_target_occurrences": 10,
+        "eligible": 2665,
+        "missing": 0,
+        "present": 2665,
+        "slots": 2665,
+        "source_tokens": 104853,
+        "target_tokens": 175550
+      }
+    },
+    "Pesachim": {
+      "en": {
+        "alignment_quarantine": 40,
+        "duplicate_target_occurrences": 2,
+        "eligible": 3479,
+        "missing": 5,
+        "present": 3514,
+        "slots": 3519,
+        "source_tokens": 167452,
+        "target_tokens": 664229
+      },
+      "es": {
+        "duplicate_target_occurrences": 5,
+        "eligible": 3519,
+        "missing": 0,
+        "present": 3519,
+        "slots": 3519,
+        "source_tokens": 169447,
+        "target_tokens": 211550
+      },
+      "fr": {
+        "duplicate_target_occurrences": 5,
+        "eligible": 3519,
+        "missing": 0,
+        "present": 3519,
+        "slots": 3519,
+        "source_tokens": 169447,
+        "target_tokens": 223287
+      },
+      "ko": {
+        "duplicate_target_occurrences": 4,
+        "eligible": 3519,
+        "missing": 0,
+        "present": 3519,
+        "slots": 3519,
+        "source_tokens": 169447,
+        "target_tokens": 248549
+      },
+      "ru": {
+        "duplicate_target_occurrences": 7,
+        "eligible": 3519,
+        "missing": 0,
+        "present": 3519,
+        "slots": 3519,
+        "source_tokens": 169447,
+        "target_tokens": 243143
+      },
+      "yi": {
+        "duplicate_target_occurrences": 19,
+        "eligible": 3519,
+        "missing": 0,
+        "present": 3519,
+        "slots": 3519,
+        "source_tokens": 169447,
+        "target_tokens": 277098
+      }
+    },
+    "Rosh Hashanah": {
+      "en": {
+        "alignment_quarantine": 13,
+        "duplicate_target_occurrences": 1,
+        "eligible": 1012,
+        "missing": 1,
+        "present": 1024,
+        "slots": 1025,
+        "source_tokens": 47392,
+        "target_tokens": 183535
+      },
+      "es": {
+        "duplicate_target_occurrences": 4,
+        "eligible": 1025,
+        "missing": 0,
+        "present": 1025,
+        "slots": 1025,
+        "source_tokens": 47927,
+        "target_tokens": 65205
+      },
+      "fr": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 1025,
+        "missing": 0,
+        "present": 1025,
+        "slots": 1025,
+        "source_tokens": 47927,
+        "target_tokens": 72028
+      },
+      "ko": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 1025,
+        "missing": 0,
+        "present": 1025,
+        "slots": 1025,
+        "source_tokens": 47927,
+        "target_tokens": 78698
+      },
+      "ru": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 1025,
+        "missing": 0,
+        "present": 1025,
+        "slots": 1025,
+        "source_tokens": 47927,
+        "target_tokens": 72186
+      },
+      "yi": {
+        "eligible": 1025,
+        "missing": 0,
+        "present": 1025,
+        "slots": 1025,
+        "source_tokens": 47927,
+        "target_tokens": 86568
+      }
+    },
+    "Sanhedrin": {
+      "en": {
+        "alignment_quarantine": 138,
+        "duplicate_target_occurrences": 9,
+        "eligible": 4033,
+        "missing": 8,
+        "present": 4163,
+        "slots": 4171,
+        "source_tokens": 198656,
+        "target_tokens": 736873
+      },
+      "es": {
+        "duplicate_target_occurrences": 18,
+        "eligible": 4171,
+        "missing": 0,
+        "present": 4171,
+        "slots": 4171,
+        "source_tokens": 205318,
+        "target_tokens": 283883
+      },
+      "fr": {
+        "duplicate_target_occurrences": 15,
+        "eligible": 4171,
+        "missing": 0,
+        "present": 4171,
+        "slots": 4171,
+        "source_tokens": 205318,
+        "target_tokens": 306465
+      },
+      "ko": {
+        "duplicate_target_occurrences": 17,
+        "eligible": 4171,
+        "missing": 0,
+        "present": 4171,
+        "slots": 4171,
+        "source_tokens": 205318,
+        "target_tokens": 343462
+      },
+      "ru": {
+        "duplicate_target_occurrences": 17,
+        "eligible": 4171,
+        "missing": 0,
+        "present": 4171,
+        "slots": 4171,
+        "source_tokens": 205318,
+        "target_tokens": 334479
+      },
+      "yi": {
+        "duplicate_target_occurrences": 16,
+        "eligible": 4171,
+        "missing": 0,
+        "present": 4171,
+        "slots": 4171,
+        "source_tokens": 205318,
+        "target_tokens": 328596
+      }
+    },
+    "Shabbat": {
+      "en": {
+        "alignment_quarantine": 69,
+        "duplicate_target_occurrences": 3,
+        "eligible": 3709,
+        "missing": 5,
+        "present": 3773,
+        "slots": 3778,
+        "source_tokens": 234541,
+        "target_tokens": 832506
+      },
+      "es": {
+        "duplicate_target_occurrences": 10,
+        "eligible": 3778,
+        "missing": 0,
+        "present": 3778,
+        "slots": 3778,
+        "source_tokens": 238048,
+        "target_tokens": 312639
+      },
+      "fr": {
+        "duplicate_target_occurrences": 10,
+        "eligible": 3778,
+        "missing": 0,
+        "present": 3778,
+        "slots": 3778,
+        "source_tokens": 238048,
+        "target_tokens": 339810
+      },
+      "ko": {
+        "duplicate_target_occurrences": 7,
+        "eligible": 3778,
+        "missing": 0,
+        "present": 3778,
+        "slots": 3778,
+        "source_tokens": 238048,
+        "target_tokens": 384284
+      },
+      "ru": {
+        "duplicate_target_occurrences": 11,
+        "eligible": 3778,
+        "missing": 0,
+        "present": 3778,
+        "slots": 3778,
+        "source_tokens": 238048,
+        "target_tokens": 341977
+      },
+      "yi": {
+        "duplicate_target_occurrences": 8,
+        "eligible": 3778,
+        "missing": 0,
+        "present": 3778,
+        "slots": 3778,
+        "source_tokens": 238048,
+        "target_tokens": 390384
+      }
+    },
+    "Shekalim": {
+      "en": {
+        "eligible": 226,
+        "missing": 0,
+        "present": 226,
+        "slots": 226,
+        "source_tokens": 125600,
+        "target_tokens": 126254
+      },
+      "es": {
+        "eligible": 226,
+        "missing": 0,
+        "present": 226,
+        "slots": 226,
+        "source_tokens": 125600,
+        "target_tokens": 46445
+      },
+      "fr": {
+        "eligible": 226,
+        "missing": 0,
+        "present": 226,
+        "slots": 226,
+        "source_tokens": 125600,
+        "target_tokens": 49409
+      },
+      "ko": {
+        "eligible": 226,
+        "missing": 0,
+        "present": 226,
+        "slots": 226,
+        "source_tokens": 125600,
+        "target_tokens": 56260
+      },
+      "ru": {
+        "eligible": 226,
+        "missing": 0,
+        "present": 226,
+        "slots": 226,
+        "source_tokens": 125600,
+        "target_tokens": 49026
+      },
+      "yi": {
+        "eligible": 226,
+        "missing": 0,
+        "present": 226,
+        "slots": 226,
+        "source_tokens": 125600,
+        "target_tokens": 62613
+      }
+    },
+    "Shevuot": {
+      "en": {
+        "alignment_quarantine": 32,
+        "duplicate_target_occurrences": 3,
+        "eligible": 1523,
+        "missing": 2,
+        "present": 1553,
+        "slots": 1555,
+        "source_tokens": 64085,
+        "target_tokens": 278847
+      },
+      "es": {
+        "duplicate_target_occurrences": 8,
+        "eligible": 1555,
+        "missing": 0,
+        "present": 1555,
+        "slots": 1555,
+        "source_tokens": 65592,
+        "target_tokens": 91734
+      },
+      "fr": {
+        "duplicate_target_occurrences": 10,
+        "eligible": 1555,
+        "missing": 0,
+        "present": 1555,
+        "slots": 1555,
+        "source_tokens": 65592,
+        "target_tokens": 97571
+      },
+      "ko": {
+        "duplicate_target_occurrences": 7,
+        "eligible": 1555,
+        "missing": 0,
+        "present": 1555,
+        "slots": 1555,
+        "source_tokens": 65592,
+        "target_tokens": 113593
+      },
+      "ru": {
+        "duplicate_target_occurrences": 6,
+        "eligible": 1555,
+        "missing": 0,
+        "present": 1555,
+        "slots": 1555,
+        "source_tokens": 65592,
+        "target_tokens": 107640
+      },
+      "yi": {
+        "duplicate_target_occurrences": 7,
+        "eligible": 1555,
+        "missing": 0,
+        "present": 1555,
+        "slots": 1555,
+        "source_tokens": 65592,
+        "target_tokens": 107924
+      }
+    },
+    "Sotah": {
+      "en": {
+        "alignment_quarantine": 20,
+        "duplicate_target_occurrences": 1,
+        "eligible": 1615,
+        "missing": 1,
+        "present": 1634,
+        "slots": 1635,
+        "source_tokens": 76588,
+        "target_tokens": 288182
+      },
+      "es": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 1635,
+        "missing": 0,
+        "present": 1635,
+        "slots": 1635,
+        "source_tokens": 77804,
+        "target_tokens": 105861
+      },
+      "fr": {
+        "duplicate_target_occurrences": 4,
+        "eligible": 1635,
+        "missing": 0,
+        "present": 1635,
+        "slots": 1635,
+        "source_tokens": 77804,
+        "target_tokens": 116463
+      },
+      "ko": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 1635,
+        "missing": 0,
+        "present": 1635,
+        "slots": 1635,
+        "source_tokens": 77804,
+        "target_tokens": 133676
+      },
+      "ru": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 1635,
+        "missing": 0,
+        "present": 1635,
+        "slots": 1635,
+        "source_tokens": 77804,
+        "target_tokens": 121945
+      },
+      "yi": {
+        "duplicate_target_occurrences": 3,
+        "eligible": 1635,
+        "missing": 0,
+        "present": 1635,
+        "slots": 1635,
+        "source_tokens": 77804,
+        "target_tokens": 131730
+      }
+    },
+    "Sukkah": {
+      "en": {
+        "alignment_quarantine": 9,
+        "duplicate_target_occurrences": 4,
+        "eligible": 1352,
+        "missing": 1,
+        "present": 1360,
+        "slots": 1361,
+        "source_tokens": 66974,
+        "target_tokens": 270182
+      },
+      "es": {
+        "duplicate_target_occurrences": 3,
+        "eligible": 1361,
+        "missing": 0,
+        "present": 1361,
+        "slots": 1361,
+        "source_tokens": 67605,
+        "target_tokens": 87560
+      },
+      "fr": {
+        "duplicate_target_occurrences": 4,
+        "eligible": 1361,
+        "missing": 0,
+        "present": 1361,
+        "slots": 1361,
+        "source_tokens": 67605,
+        "target_tokens": 94417
+      },
+      "ko": {
+        "duplicate_target_occurrences": 2,
+        "eligible": 1361,
+        "missing": 0,
+        "present": 1361,
+        "slots": 1361,
+        "source_tokens": 67605,
+        "target_tokens": 106361
+      },
+      "ru": {
+        "duplicate_target_occurrences": 4,
+        "eligible": 1361,
+        "missing": 0,
+        "present": 1361,
+        "slots": 1361,
+        "source_tokens": 67605,
+        "target_tokens": 102841
+      },
+      "yi": {
+        "duplicate_target_occurrences": 3,
+        "eligible": 1361,
+        "missing": 0,
+        "present": 1361,
+        "slots": 1361,
+        "source_tokens": 67605,
+        "target_tokens": 108660
+      }
+    },
+    "Taanit": {
+      "en": {
+        "alignment_quarantine": 10,
+        "duplicate_target_occurrences": 1,
+        "eligible": 885,
+        "missing": 1,
+        "present": 894,
+        "slots": 895,
+        "source_tokens": 53051,
+        "target_tokens": 159757
+      },
+      "es": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 895,
+        "missing": 0,
+        "present": 895,
+        "slots": 895,
+        "source_tokens": 53557,
+        "target_tokens": 70214
+      },
+      "fr": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 895,
+        "missing": 0,
+        "present": 895,
+        "slots": 895,
+        "source_tokens": 53557,
+        "target_tokens": 77928
+      },
+      "ko": {
+        "eligible": 895,
+        "missing": 0,
+        "present": 895,
+        "slots": 895,
+        "source_tokens": 53557,
+        "target_tokens": 86804
+      },
+      "ru": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 895,
+        "missing": 0,
+        "present": 895,
+        "slots": 895,
+        "source_tokens": 53557,
+        "target_tokens": 80338
+      },
+      "yi": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 895,
+        "missing": 0,
+        "present": 895,
+        "slots": 895,
+        "source_tokens": 53557,
+        "target_tokens": 92175
+      }
+    },
+    "Temurah": {
+      "en": {
+        "alignment_quarantine": 87,
+        "eligible": 1063,
+        "missing": 4,
+        "present": 1146,
+        "slots": 1150,
+        "source_tokens": 44899,
+        "target_tokens": 202266
+      },
+      "es": {
+        "eligible": 1150,
+        "missing": 0,
+        "present": 1150,
+        "slots": 1150,
+        "source_tokens": 47770,
+        "target_tokens": 64293
+      },
+      "fr": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 1150,
+        "missing": 0,
+        "present": 1150,
+        "slots": 1150,
+        "source_tokens": 47770,
+        "target_tokens": 69812
+      },
+      "ko": {
+        "eligible": 1150,
+        "missing": 0,
+        "present": 1150,
+        "slots": 1150,
+        "source_tokens": 47770,
+        "target_tokens": 79153
+      },
+      "ru": {
+        "duplicate_target_occurrences": 1,
+        "eligible": 1150,
+        "missing": 0,
+        "present": 1150,
+        "slots": 1150,
+        "source_tokens": 47770,
+        "target_tokens": 74730
+      },
+      "yi": {
+        "eligible": 1150,
+        "missing": 0,
+        "present": 1150,
+        "slots": 1150,
+        "source_tokens": 47770,
+        "target_tokens": 75862
+      }
+    },
+    "Yevamot": {
+      "en": {
+        "alignment_quarantine": 56,
+        "duplicate_target_occurrences": 3,
+        "eligible": 3813,
+        "missing": 4,
+        "present": 3865,
+        "slots": 3869,
+        "source_tokens": 170197,
+        "target_tokens": 747943
+      },
+      "es": {
+        "duplicate_target_occurrences": 8,
+        "eligible": 3869,
+        "missing": 0,
+        "present": 3869,
+        "slots": 3869,
+        "source_tokens": 173272,
+        "target_tokens": 238631
+      },
+      "fr": {
+        "duplicate_target_occurrences": 5,
+        "eligible": 3869,
+        "missing": 0,
+        "present": 3869,
+        "slots": 3869,
+        "source_tokens": 173272,
+        "target_tokens": 254618
+      },
+      "ko": {
+        "duplicate_target_occurrences": 9,
+        "eligible": 3869,
+        "missing": 0,
+        "present": 3869,
+        "slots": 3869,
+        "source_tokens": 173272,
+        "target_tokens": 304853
+      },
+      "ru": {
+        "duplicate_target_occurrences": 8,
+        "eligible": 3869,
+        "missing": 0,
+        "present": 3869,
+        "slots": 3869,
+        "source_tokens": 173272,
+        "target_tokens": 263151
+      },
+      "yi": {
+        "duplicate_target_occurrences": 5,
+        "eligible": 3869,
+        "missing": 0,
+        "present": 3869,
+        "slots": 3869,
+        "source_tokens": 173272,
+        "target_tokens": 291384
+      }
+    },
+    "Yoma": {
+      "en": {
+        "alignment_quarantine": 38,
+        "duplicate_target_occurrences": 2,
+        "eligible": 2233,
+        "missing": 3,
+        "present": 2268,
+        "slots": 2271,
+        "source_tokens": 113139,
+        "target_tokens": 436602
+      },
+      "es": {
+        "duplicate_target_occurrences": 9,
+        "eligible": 2271,
+        "missing": 0,
+        "present": 2271,
+        "slots": 2271,
+        "source_tokens": 114977,
+        "target_tokens": 153587
+      },
+      "fr": {
+        "duplicate_target_occurrences": 7,
+        "eligible": 2271,
+        "missing": 0,
+        "present": 2271,
+        "slots": 2271,
+        "source_tokens": 114977,
+        "target_tokens": 166185
+      },
+      "ko": {
+        "duplicate_target_occurrences": 5,
+        "eligible": 2271,
+        "missing": 0,
+        "present": 2271,
+        "slots": 2271,
+        "source_tokens": 114977,
+        "target_tokens": 186051
+      },
+      "ru": {
+        "duplicate_target_occurrences": 6,
+        "eligible": 2271,
+        "missing": 0,
+        "present": 2271,
+        "slots": 2271,
+        "source_tokens": 114977,
+        "target_tokens": 173912
+      },
+      "yi": {
+        "duplicate_target_occurrences": 5,
+        "eligible": 2271,
+        "missing": 0,
+        "present": 2271,
+        "slots": 2271,
+        "source_tokens": 114977,
+        "target_tokens": 188451
+      }
+    },
+    "Zevachim": {
+      "en": {
+        "alignment_quarantine": 30,
+        "duplicate_target_occurrences": 9,
+        "eligible": 3787,
+        "missing": 3,
+        "present": 3814,
+        "slots": 3817,
+        "source_tokens": 139446,
+        "target_tokens": 672403
+      },
+      "es": {
+        "duplicate_target_occurrences": 13,
+        "eligible": 3817,
+        "missing": 0,
+        "present": 3817,
+        "slots": 3817,
+        "source_tokens": 140646,
+        "target_tokens": 196366
+      },
+      "fr": {
+        "duplicate_target_occurrences": 8,
+        "eligible": 3817,
+        "missing": 0,
+        "present": 3817,
+        "slots": 3817,
+        "source_tokens": 140646,
+        "target_tokens": 219905
+      },
+      "ko": {
+        "duplicate_target_occurrences": 5,
+        "eligible": 3817,
+        "missing": 0,
+        "present": 3817,
+        "slots": 3817,
+        "source_tokens": 140646,
+        "target_tokens": 237363
+      },
+      "ru": {
+        "duplicate_target_occurrences": 8,
+        "eligible": 3817,
+        "missing": 0,
+        "present": 3817,
+        "slots": 3817,
+        "source_tokens": 140646,
+        "target_tokens": 232555
+      },
+      "yi": {
+        "duplicate_target_occurrences": 9,
+        "eligible": 3817,
+        "missing": 0,
+        "present": 3817,
+        "slots": 3817,
+        "source_tokens": 140646,
+        "target_tokens": 238255
+      }
+    }
+  },
+  "source_segments": 81812,
+  "tractates": 37
+}

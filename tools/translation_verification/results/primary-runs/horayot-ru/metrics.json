@@ -1,0 +1,38 @@
+{
+  "base_revision": "03f9e9d29",
+  "language": "ru",
+  "tractate": "Horayot",
+  "checked": 451,
+  "jobs": 48,
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "shard_targets": [
+    225,
+    226
+  ],
+  "primary_start_epoch": [
+    1796900168.1728828,
+    1796900177.3127496
+  ],
+  "primary_finish_epoch": [
+    1796900739.3828616,
+    1796900811.0770795
+  ],
+  "primary_worker_seconds": [
+    571.2099788188934,
+    633.7643299102783
+  ],
+  "primary_wall_seconds": 642.9041967391968,
+  "serial_estimate_seconds": 1204.9743087291718,
+  "parallel_over_estimated_serial": 1.874267293386462,
+  "primary_segments_per_minute": 42.090252540344316,
+  "timing_scope": "Primary worker elapsed intervals. Serial estimate sums those two intervals. No separate serial control or audit speedup measurement.",
+  "findings": 374,
+  "flagged_segments": 286,
+  "audits": {
+    "approve": 216,
+    "reject": 62
+  },
+  "api_submissions": 0,
+  "applied_corrections": 0
+}

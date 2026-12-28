@@ -1,0 +1,30 @@
+{
+  "explorer/preparation/analysis": "gpt-6-luna/low",
+  "software_engineering": "gpt-6.2-sol/medium",
+  "benchmark_configurations": [
+    "gpt-6-luna/low",
+    "gpt-6-luna/medium",
+    "gpt-6-luna/high",
+    "gpt-6.1-terra/medium",
+    "gpt-6.2-sol/medium",
+    "gpt-6.2-sol/high"
+  ],
+  "primary_pilot": "gpt-6-luna/medium",
+  "expert": "gpt-6.2-sol/high",
+  "independent_correction_auditor": "gpt-6.2-sol/high",
+  "final_auditor": "gpt-6.2-sol/high",
+  "orchestrator_runtime_model": null,
+  "work_charge": null,
+  "api_jobs": 0,
+  "input_usage": null,
+  "output_usage": null,
+  "reasoning_usage": null,
+  "cached_usage": null,
+  "baseline": "fe568f97de77d71eb8e7b0ec29ea82a69dd75eae",
+  "prompt_sha256": "fcb2e7876b8870a25f7f726c01061bbb0253c63a47203b877c35b9a1fb53c487",
+  "glossary_sha256": "27f7cf4e3c3fa125eab5ec247854d79e3acef4562e51f92fac88a4d475c1ac8b",
+  "runtime_metadata_note": "The primary orchestrator model and its inference usage were not exposed. Agent configuration names are actual assignments. Work counters and invoiced costs are unavailable.",
+  "benchmark_separate_paid_submissions": 0,
+  "benchmark_model_executions": 3600,
+  "retained_baseline_archived_receipts": 48
+}

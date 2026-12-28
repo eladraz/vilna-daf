@@ -1,0 +1,170 @@
+[
+  {
+    "id": "Horayot/12b/gemara/18/fr",
+    "sample": "random",
+    "primary": "pass",
+    "expert": "no_concrete_issue",
+    "expert_issue_count": 0
+  },
+  {
+    "id": "Horayot/6a/gemara/4/fr",
+    "sample": "random",
+    "primary": "issue",
+    "expert": "concrete_issue",
+    "expert_issue_count": 1
+  },
+  {
+    "id": "Horayot/12b/gemara/6/fr",
+    "sample": "random",
+    "primary": "pass",
+    "expert": "concrete_issue",
+    "expert_issue_count": 2
+  },
+  {
+    "id": "Horayot/10a/gemara/0/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "concrete_issue",
+    "expert_issue_count": 1
+  },
+  {
+    "id": "Horayot/10a/gemara/1/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "scope_needs_clarification",
+    "expert_issue_count": 0
+  },
+  {
+    "id": "Horayot/10a/gemara/2/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "scope_needs_clarification",
+    "expert_issue_count": 0
+  },
+  {
+    "id": "Horayot/10a/gemara/3/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "scope_needs_clarification",
+    "expert_issue_count": 0
+  },
+  {
+    "id": "Horayot/10a/gemara/4/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "concrete_issue",
+    "expert_issue_count": 1
+  },
+  {
+    "id": "Horayot/10a/gemara/5/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "no_concrete_issue",
+    "expert_issue_count": 0
+  },
+  {
+    "id": "Horayot/10a/gemara/6/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "concrete_issue",
+    "expert_issue_count": 1
+  },
+  {
+    "id": "Horayot/10a/gemara/7/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "scope_needs_clarification",
+    "expert_issue_count": 0
+  },
+  {
+    "id": "Horayot/10a/gemara/8/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "concrete_issue",
+    "expert_issue_count": 2
+  },
+  {
+    "id": "Horayot/10a/gemara/9/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "scope_needs_clarification",
+    "expert_issue_count": 0
+  },
+  {
+    "id": "Horayot/10a/gemara/10/fr",
+    "sample": "targeted_10a",
+    "primary": "issue",
+    "expert": "concrete_issue",
+    "expert_issue_count": 1
+  },
+  {
+    "id": "Horayot/10a/gemara/11/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "scope_needs_clarification",
+    "expert_issue_count": 0
+  },
+  {
+    "id": "Horayot/10a/gemara/12/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "concrete_issue",
+    "expert_issue_count": 1
+  },
+  {
+    "id": "Horayot/10a/gemara/13/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "no_concrete_issue",
+    "expert_issue_count": 0
+  },
+  {
+    "id": "Horayot/10a/gemara/14/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "interpretive_choice",
+    "expert_issue_count": 0
+  },
+  {
+    "id": "Horayot/10a/gemara/15/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "concrete_issue",
+    "expert_issue_count": 1
+  },
+  {
+    "id": "Horayot/10a/gemara/16/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "concrete_issue",
+    "expert_issue_count": 1
+  },
+  {
+    "id": "Horayot/10a/gemara/17/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "concrete_issue",
+    "expert_issue_count": 2
+  },
+  {
+    "id": "Horayot/10a/gemara/18/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "scope_needs_clarification",
+    "expert_issue_count": 0
+  },
+  {
+    "id": "Horayot/10a/gemara/19/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "concrete_issue",
+    "expert_issue_count": 1
+  },
+  {
+    "id": "Horayot/10a/gemara/20/fr",
+    "sample": "targeted_10a",
+    "primary": "pass",
+    "expert": "concrete_issue",
+    "expert_issue_count": 1
+  }
+]
