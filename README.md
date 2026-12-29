@@ -55,6 +55,7 @@ Automatic uses the layout chosen by the pack. Combined keeps the existing
 combined commentary layout. The sheet counter changes independently of the
 daf and side. Downloading a tractate includes the text and layouts for these views.
 
+See the [Steinsaltz layout guide](layout-steinsaltz.md) for source selection, column geometry, pagination and debugging.
 See the [verification report](layout-evidence/README.md) for coverage and reproduction steps.
 
 ## Library Usage
